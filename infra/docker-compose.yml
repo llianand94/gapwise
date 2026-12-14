@@ -7,7 +7,7 @@ services:
       POSTGRES_PASSWORD: gapwise
       POSTGRES_DB: gapwise
     ports:
-      - "5432:5432"
+      - '5432:5432'
     volumes:
       - gapwise-db-data:/var/lib/postgresql/data
 

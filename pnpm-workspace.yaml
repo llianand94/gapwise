@@ -1,16 +1,16 @@
 packages:
-  - "apps/*"
-  - "packages/*"
+  - 'apps/*'
+  - 'packages/*'
 allowBuilds:
-  "@scarf/scarf": false
+  '@scarf/scarf': false
   esbuild: true
   sharp: false
   unrs-resolver: false
 packageExtensions:
-  "@nestjs/core":
+  '@nestjs/core':
     peerDependencies:
-      class-validator: "*"
-      class-transformer: "*"
+      class-validator: '*'
+      class-transformer: '*'
     peerDependenciesMeta:
       class-validator: { optional: true }
       class-transformer: { optional: true }

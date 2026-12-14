@@ -8,10 +8,7 @@ export class ApplicationsController {
   constructor(private readonly applicationsService: ApplicationsService) {}
 
   @Post('vacancies/:vacancyId/applications')
-  create(
-    @Param('vacancyId', ParseUUIDPipe) vacancyId: string,
-    @Body() dto: CreateApplicationDto,
-  ) {
+  create(@Param('vacancyId', ParseUUIDPipe) vacancyId: string, @Body() dto: CreateApplicationDto) {
     return this.applicationsService.create(vacancyId, dto);
   }
 
