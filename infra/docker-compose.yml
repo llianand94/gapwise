@@ -1,0 +1,15 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: gapwise-db
+    environment:
+      POSTGRES_USER: gapwise
+      POSTGRES_PASSWORD: gapwise
+      POSTGRES_DB: gapwise
+    ports:
+      - "5432:5432"
+    volumes:
+      - gapwise-db-data:/var/lib/postgresql/data
+
+volumes:
+  gapwise-db-data:
