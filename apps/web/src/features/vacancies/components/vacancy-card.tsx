@@ -1,6 +1,7 @@
 import type { JobApplication, Vacancy } from '@gapwise/shared';
-import { ApplicationList } from '@/features/applications/components/application-list';
-import { ApplyButton } from '@/features/applications/components/apply-button';
+import Link from 'next/link';
+import { StatusBadge } from '@/features/applications/components/status-badge';
+import { Card } from '@/components/ui/page';
 
 export function VacancyCard({
   vacancy,
@@ -9,15 +10,25 @@ export function VacancyCard({
   vacancy: Vacancy;
   applications: JobApplication[];
 }) {
+  // applications come newest first from the API
+  const latest = applications[0]?.status ?? null;
+
   return (
-    <li className="space-y-3 rounded border border-zinc-300 p-3">
-      <div className="flex items-baseline justify-between gap-4">
-        <span className="font-medium">
-          {vacancy.title} <span className="text-zinc-500">· {vacancy.company}</span>
-        </span>
-        <ApplyButton vacancyId={vacancy.id} />
-      </div>
-      <ApplicationList applications={applications} />
+    <li>
+      <Link href={`/vacancies/${vacancy.id}`} className="block">
+        <Card className="flex items-center justify-between gap-4 hover:border-zinc-400">
+          <div>
+            <div className="font-medium">{vacancy.title}</div>
+            <div className="text-sm text-zinc-500">{vacancy.company}</div>
+          </div>
+          <div className="flex items-center gap-2">
+            {applications.length > 1 && (
+              <span className="text-xs text-zinc-500">{applications.length} applications</span>
+            )}
+            <StatusBadge status={latest} />
+          </div>
+        </Card>
+      </Link>
     </li>
   );
 }

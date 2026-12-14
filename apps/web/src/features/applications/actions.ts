@@ -5,9 +5,15 @@ import { revalidatePath } from 'next/cache';
 import { formText } from '@/lib/http';
 import { createApplication, deleteApplication, updateApplication } from './api';
 
+/** Applications show up on the list (status badge) and on the vacancy page. */
+function revalidateVacancyPages() {
+  revalidatePath('/');
+  revalidatePath('/vacancies/[id]', 'page');
+}
+
 export async function applyToVacancy(formData: FormData) {
   await createApplication(formText(formData, 'vacancyId'));
-  revalidatePath('/');
+  revalidateVacancyPages();
 }
 
 export async function changeApplication(formData: FormData) {
@@ -17,10 +23,10 @@ export async function changeApplication(formData: FormData) {
     status,
     notes: formText(formData, 'notes'),
   });
-  revalidatePath('/');
+  revalidateVacancyPages();
 }
 
 export async function removeApplication(formData: FormData) {
   await deleteApplication(formText(formData, 'id'));
-  revalidatePath('/');
+  revalidateVacancyPages();
 }

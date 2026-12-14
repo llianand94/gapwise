@@ -5,7 +5,6 @@ import { addVacancy } from '../actions';
 export function VacancyForm() {
   return (
     <form action={addVacancy} className="space-y-3">
-      <h2 className="text-lg font-medium">Add vacancy</h2>
       <Input name="title" placeholder="Title" required />
       <Input name="company" placeholder="Company" required />
       <Input name="url" type="url" placeholder="Link (optional)" />

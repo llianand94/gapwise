@@ -6,7 +6,6 @@ import { addSkill } from '../actions';
 export function SkillForm() {
   return (
     <form action={addSkill} className="space-y-3">
-      <h2 className="text-lg font-medium">Add skill</h2>
       <div className="flex flex-wrap items-center gap-2">
         <Input name="name" placeholder="Skill, e.g. TypeScript" required className="flex-1" />
         <Input name="years" type="number" min={0} max={60} placeholder="Years" className="w-24" />

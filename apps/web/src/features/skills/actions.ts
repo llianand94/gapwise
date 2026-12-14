@@ -20,7 +20,7 @@ function optionalFields(formData: FormData) {
 
 export async function addSkill(formData: FormData) {
   await createSkill({ name: formText(formData, 'name'), ...optionalFields(formData) });
-  revalidatePath('/');
+  revalidatePath('/skills');
 }
 
 export async function changeSkill(formData: FormData) {
@@ -28,10 +28,10 @@ export async function changeSkill(formData: FormData) {
     name: formText(formData, 'name'),
     ...optionalFields(formData),
   });
-  revalidatePath('/');
+  revalidatePath('/skills');
 }
 
 export async function removeSkill(formData: FormData) {
   await deleteSkill(formText(formData, 'id'));
-  revalidatePath('/');
+  revalidatePath('/skills');
 }
