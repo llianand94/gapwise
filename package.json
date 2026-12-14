@@ -1,0 +1,15 @@
+{
+  "name": "gapwise",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {},  
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.29.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.29.0",
+  "type": "module"
+}
