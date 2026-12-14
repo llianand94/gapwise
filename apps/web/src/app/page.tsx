@@ -18,7 +18,6 @@ async function VacancyList() {
               <span className="font-medium">
                 {v.title} <span className="text-zinc-500">· {v.company}</span>
               </span>
-              <span className="text-sm text-zinc-500">{v.status}</span>
             </div>
           </li>
         ))}

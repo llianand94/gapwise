@@ -1,5 +1,4 @@
-import { VACANCY_STATUSES, type VacancyStatus } from '@gapwise/shared';
-import { IsIn, IsNotEmpty, IsOptional, IsString, IsUrl } from 'class-validator';
+import { IsNotEmpty, IsOptional, IsString, IsUrl } from 'class-validator';
 
 export class CreateVacancyDto {
   @IsString()
@@ -17,8 +16,4 @@ export class CreateVacancyDto {
   @IsOptional()
   @IsUrl()
   url?: string;
-
-  @IsOptional()
-  @IsIn(VACANCY_STATUSES)
-  status?: VacancyStatus;
 }

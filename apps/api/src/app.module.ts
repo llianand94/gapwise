@@ -3,6 +3,7 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { ApplicationsModule } from './applications/applications.module.js';
 import { VacanciesModule } from './vacancies/vacancies.module.js';
 
 @Module({
@@ -18,6 +19,7 @@ import { VacanciesModule } from './vacancies/vacancies.module.js';
       }),
     }),
     VacanciesModule,
+    ApplicationsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -1,4 +1,3 @@
-import type { VacancyStatus } from '@gapwise/shared';
 import {
   Column,
   CreateDateColumn,
@@ -23,9 +22,6 @@ export class Vacancy {
 
   @Column({ type: 'varchar', nullable: true })
   url!: string | null;
-
-  @Column({ type: 'varchar', default: 'saved' })
-  status!: VacancyStatus;
 
   @CreateDateColumn()
   createdAt!: Date;
