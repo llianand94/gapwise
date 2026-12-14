@@ -27,3 +27,18 @@ export interface JobApplication {
   createdAt: string;
   updatedAt: string;
 }
+
+export const SKILL_LEVELS = ['basic', 'working', 'strong'] as const;
+
+export type SkillLevel = (typeof SKILL_LEVELS)[number];
+
+export interface Skill {
+  id: string;
+  name: string;
+  slug: string;
+  years: number | null;
+  level: SkillLevel | null;
+  confirmed: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
