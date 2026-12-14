@@ -2,7 +2,7 @@
   "name": "gapwise",
   "version": "1.0.0",
   "private": true,
-  "scripts": {},  
+  "scripts": {},
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
@@ -11,5 +11,8 @@
     }
   },
   "packageManager": "pnpm@12.29.0",
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "turbo": "^2.11.14"
+  }
 }
