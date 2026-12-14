@@ -1,25 +1,21 @@
 import { Suspense } from 'react';
-import { getVacancies } from '@/lib/api';
+import { getApplications, getVacancies } from '@/lib/api';
 import { addVacancy } from './actions';
+import { VacancyCard } from './vacancy-card';
 
 const field = 'w-full rounded border border-zinc-300 bg-transparent px-3 py-2';
 
 async function VacancyList() {
   const vacancies = await getVacancies();
+  const applications = await Promise.all(vacancies.map((v) => getApplications(v.id)));
 
   return (
     <section className="space-y-3">
       <h2 className="text-lg font-medium">Vacancies ({vacancies.length})</h2>
       {vacancies.length === 0 && <p className="text-zinc-500">No vacancies yet.</p>}
       <ul className="space-y-2">
-        {vacancies.map((v) => (
-          <li key={v.id} className="rounded border border-zinc-300 p-3">
-            <div className="flex items-baseline justify-between gap-4">
-              <span className="font-medium">
-                {v.title} <span className="text-zinc-500">· {v.company}</span>
-              </span>
-            </div>
-          </li>
+        {vacancies.map((v, i) => (
+          <VacancyCard key={v.id} vacancy={v} applications={applications[i]} />
         ))}
       </ul>
     </section>
