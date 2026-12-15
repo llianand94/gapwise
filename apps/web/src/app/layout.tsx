@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import { Suspense } from 'react';
 import { Nav } from '@/components/nav';
+import { ProfileSummary } from '@/features/skills/components/profile-summary';
 import './globals.css';
 
 const geistSans = Geist({
@@ -26,9 +27,14 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <header className="border-b border-zinc-200 bg-white">
           <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-3">
             <span className="text-lg font-semibold">Gapwise</span>
-            <Suspense>
-              <Nav />
-            </Suspense>
+            <div className="flex items-center gap-4">
+              <Suspense>
+                <ProfileSummary />
+              </Suspense>
+              <Suspense>
+                <Nav />
+              </Suspense>
+            </div>
           </div>
         </header>
         <main className="mx-auto w-full max-w-4xl flex-1 px-6 py-8">{children}</main>
