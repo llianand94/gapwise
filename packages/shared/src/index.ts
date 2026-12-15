@@ -52,3 +52,12 @@ export interface VacancyRequirement {
   matched: boolean;
   createdAt: string;
 }
+
+export const SUGGESTION_SOURCES = ['gemini', 'anthropic', 'dictionary'] as const;
+export type SuggestionSource = (typeof SUGGESTION_SOURCES)[number];
+
+/** Requirements proposed from a vacancy description; not saved until the user confirms. */
+export interface RequirementSuggestion {
+  names: string[];
+  source: SuggestionSource;
+}

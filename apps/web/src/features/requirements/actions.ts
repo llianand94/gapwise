@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { formText } from '@/lib/http';
-import { addRequirements, deleteRequirement } from './api';
+import { addRequirements, deleteRequirement, suggestRequirements } from './api';
 
 export async function addRequirementsAction(formData: FormData) {
   // "TypeScript, NestJS, PostgreSQL" or one per line
@@ -19,4 +19,13 @@ export async function addRequirementsAction(formData: FormData) {
 export async function removeRequirement(formData: FormData) {
   await deleteRequirement(formText(formData, 'id'));
   revalidatePath('/vacancies/[id]', 'page');
+}
+
+// Called from a client component, not a form: returns the suggestion or an error message.
+export async function suggestRequirementsAction(vacancyId: string) {
+  try {
+    return { suggestion: await suggestRequirements(vacancyId), error: null };
+  } catch {
+    return { suggestion: null, error: 'Could not get suggestions, add requirements manually.' };
+  }
 }

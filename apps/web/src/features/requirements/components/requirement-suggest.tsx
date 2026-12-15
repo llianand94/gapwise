@@ -1,0 +1,88 @@
+'use client';
+
+import type { RequirementSuggestion } from '@gapwise/shared';
+import { useState, useTransition } from 'react';
+import { Button } from '@/components/ui/button';
+import { addRequirementsAction, suggestRequirementsAction } from '../actions';
+
+export function RequirementSuggest({ vacancyId }: { vacancyId: string }) {
+  const [suggestion, setSuggestion] = useState<RequirementSuggestion | null>(null);
+  const [selected, setSelected] = useState<string[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, startTransition] = useTransition();
+
+  function suggest() {
+    setError(null);
+    startTransition(async () => {
+      const result = await suggestRequirementsAction(vacancyId);
+      if (!result.suggestion) return setError(result.error);
+      setSuggestion(result.suggestion);
+      setSelected(result.suggestion.names);
+    });
+  }
+
+  function save(formData: FormData) {
+    startTransition(async () => {
+      await addRequirementsAction(formData);
+      setSuggestion(null);
+    });
+  }
+
+  return (
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <Button type="button" onClick={suggest} disabled={pending}>
+          {pending && !suggestion ? 'Suggesting…' : 'Suggest from description'}
+        </Button>
+        <span className="text-sm text-zinc-500">
+          Reads the vacancy description below, nothing to type here.
+        </span>
+      </div>
+      {error && <p className="text-sm text-red-600">{error}</p>}
+
+      {suggestion && (
+        <form action={save} className="space-y-2 rounded border border-zinc-200 p-3">
+          <input type="hidden" name="vacancyId" value={vacancyId} />
+          <input type="hidden" name="names" value={selected.join('\n')} />
+          <p className="text-sm text-zinc-500">
+            Suggested by {suggestion.source}. Remove what is wrong, then save.
+          </p>
+          {selected.length === 0 ? (
+            <p className="text-sm text-zinc-500">
+              {suggestion.names.length === 0
+                ? 'Nothing found in the description.'
+                : 'Nothing left to save.'}
+            </p>
+          ) : (
+            <ul className="flex flex-wrap gap-2">
+              {selected.map((name) => (
+                <li
+                  key={name}
+                  className="flex items-center gap-1 rounded-full border border-zinc-300 px-3 py-1 text-sm"
+                >
+                  {name}
+                  <button
+                    type="button"
+                    aria-label={`Drop ${name}`}
+                    onClick={() => setSelected(selected.filter((n) => n !== name))}
+                    className="text-zinc-400 hover:text-zinc-900"
+                  >
+                    ×
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="flex gap-2">
+            <Button variant="primary" disabled={pending || selected.length === 0}>
+              Save {selected.length}
+            </Button>
+            <Button type="button" onClick={() => setSuggestion(null)}>
+              Cancel
+            </Button>
+          </div>
+        </form>
+      )}
+    </div>
+  );
+}

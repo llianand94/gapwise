@@ -6,6 +6,7 @@ import { ApplicationList } from '@/features/applications/components/application-
 import { ApplyButton } from '@/features/applications/components/apply-button';
 import { getRequirements } from '@/features/requirements/api';
 import { RequirementForm } from '@/features/requirements/components/requirement-form';
+import { RequirementSuggest } from '@/features/requirements/components/requirement-suggest';
 import { RequirementList } from '@/features/requirements/components/requirement-list';
 import { getVacancy } from '../api';
 
@@ -50,6 +51,7 @@ export async function VacancyDetails({ id }: { id: string }) {
         <h2 className="text-lg font-medium">Requirements</h2>
         <RequirementList requirements={requirements} />
         <RequirementForm vacancyId={vacancy.id} />
+        <RequirementSuggest vacancyId={vacancy.id} />
       </Card>
 
       <Card className="space-y-2">
