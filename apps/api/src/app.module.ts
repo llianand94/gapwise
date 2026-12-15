@@ -4,6 +4,7 @@ import { AppService } from './app.service.js';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ApplicationsModule } from './applications/applications.module.js';
+import { RequirementsModule } from './requirements/requirements.module.js';
 import { SkillsModule } from './skills/skills.module.js';
 import { VacanciesModule } from './vacancies/vacancies.module.js';
 
@@ -22,6 +23,7 @@ import { VacanciesModule } from './vacancies/vacancies.module.js';
     VacanciesModule,
     ApplicationsModule,
     SkillsModule,
+    RequirementsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

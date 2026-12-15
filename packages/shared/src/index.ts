@@ -42,3 +42,13 @@ export interface Skill {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface VacancyRequirement {
+  id: string;
+  vacancyId: string;
+  name: string;
+  slug: string;
+  /** True when a confirmed skill with the same slug exists in the profile. */
+  matched: boolean;
+  createdAt: string;
+}
