@@ -40,15 +40,24 @@ export function SkillForm({ skill, onDone }: { skill?: Skill; onDone?: () => voi
           </option>
         ))}
       </Select>
-      <label className="flex items-center gap-1 text-sm">
-        <input type="checkbox" name="confirmed" defaultChecked={skill?.confirmed} /> Confirmed
-      </label>
-      <Button variant="primary">{skill ? 'Save' : 'Add'}</Button>
-      {onDone && (
-        <Button type="button" size="md" onClick={onDone}>
-          Cancel
-        </Button>
-      )}
+      {/* ml-auto keeps the group at the right edge of the last line, also when the row wraps */}
+      <div className="ml-auto flex items-center gap-2">
+        <label className="flex cursor-pointer select-none items-center gap-2 px-1 text-sm">
+          <input
+            type="checkbox"
+            name="confirmed"
+            defaultChecked={skill?.confirmed}
+            className="size-4 accent-accent"
+          />
+          Confirmed
+        </label>
+        <Button variant="primary">{skill ? 'Save' : 'Add'}</Button>
+        {onDone && (
+          <Button type="button" size="md" onClick={onDone}>
+            Cancel
+          </Button>
+        )}
+      </div>
     </form>
   );
 }
