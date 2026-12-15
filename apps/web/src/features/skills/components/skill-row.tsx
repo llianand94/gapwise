@@ -6,7 +6,12 @@ import { changeSkill, removeSkill } from '../actions';
 export function SkillRow({ skill }: { skill: Skill }) {
   return (
     <li className="flex flex-wrap items-center gap-2">
-      <form action={changeSkill} className="flex flex-1 flex-wrap items-center gap-2">
+      {/* key: remount after an update, an uncontrolled <select> ignores a new defaultValue */}
+      <form
+        key={`${skill.name}|${skill.years}|${skill.level}|${skill.confirmed}`}
+        action={changeSkill}
+        className="flex flex-1 flex-wrap items-center gap-2"
+      >
         <input type="hidden" name="id" value={skill.id} />
         <Input compact name="name" defaultValue={skill.name} required className="flex-1" />
         <Input

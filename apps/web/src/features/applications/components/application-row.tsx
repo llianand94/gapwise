@@ -6,7 +6,12 @@ import { changeApplication, removeApplication } from '../actions';
 export function ApplicationRow({ application }: { application: JobApplication }) {
   return (
     <li className="flex flex-wrap items-center gap-2">
-      <form action={changeApplication} className="flex flex-1 flex-wrap items-center gap-2">
+      {/* key: remount after an update, an uncontrolled <select> ignores a new defaultValue */}
+      <form
+        key={`${application.status}|${application.notes}`}
+        action={changeApplication}
+        className="flex flex-1 flex-wrap items-center gap-2"
+      >
         <input type="hidden" name="id" value={application.id} />
         <Select compact name="status" defaultValue={application.status}>
           {APPLICATION_STATUSES.map((status) => (
