@@ -1,5 +1,5 @@
 import type { Skill, SkillLevel } from '@gapwise/shared';
-import { json, request } from '@/lib/http';
+import { apiFetch } from '@/lib/http';
 
 type SkillInput = {
   name?: string;
@@ -9,17 +9,17 @@ type SkillInput = {
 };
 
 export function getSkills() {
-  return request<Skill[]>('/skills');
+  return apiFetch<Skill[]>('/skills');
 }
 
 export function createSkill(input: SkillInput & { name: string }) {
-  return request<Skill>('/skills', json('POST', input));
+  return apiFetch<Skill>('/skills', { method: 'POST', body: input });
 }
 
 export function updateSkill(id: string, input: SkillInput) {
-  return request<Skill>(`/skills/${id}`, json('PATCH', input));
+  return apiFetch<Skill>(`/skills/${id}`, { method: 'PATCH', body: input });
 }
 
 export function deleteSkill(id: string) {
-  return request<void>(`/skills/${id}`, { method: 'DELETE' });
+  return apiFetch<void>(`/skills/${id}`, { method: 'DELETE' });
 }
