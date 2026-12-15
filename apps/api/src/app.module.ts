@@ -3,6 +3,7 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { ExtractionModule } from './extraction/extraction.module.js';
 import { ApplicationsModule } from './applications/applications.module.js';
 import { RequirementsModule } from './requirements/requirements.module.js';
 import { SkillsModule } from './skills/skills.module.js';
@@ -24,6 +25,7 @@ import { VacanciesModule } from './vacancies/vacancies.module.js';
     ApplicationsModule,
     SkillsModule,
     RequirementsModule,
+    ExtractionModule,
   ],
   controllers: [AppController],
   providers: [AppService],
