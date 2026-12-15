@@ -1,11 +1,11 @@
 import { Button } from '@/components/ui/button';
 import { applyToVacancy } from '../actions';
 
-export function ApplyButton({ vacancyId }: { vacancyId: string }) {
+export function ApplyButton({ vacancyId, label = 'Apply' }: { vacancyId: string; label?: string }) {
   return (
     <form action={applyToVacancy}>
       <input type="hidden" name="vacancyId" value={vacancyId} />
-      <Button>Apply</Button>
+      <Button>{label}</Button>
     </form>
   );
 }

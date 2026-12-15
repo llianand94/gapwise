@@ -6,11 +6,25 @@ export function ApplicationList({ applications }: { applications: JobApplication
     return <p className="text-sm text-zinc-500">Saved, not applied yet.</p>;
   }
 
+  const [latest, ...history] = applications;
+
   return (
-    <ul className="space-y-2">
-      {applications.map((application) => (
-        <ApplicationRow key={application.id} application={application} />
-      ))}
-    </ul>
+    <div className="space-y-3">
+      <ul>
+        <ApplicationRow application={latest} />
+      </ul>
+      {history.length > 0 && (
+        <details className="text-sm">
+          <summary className="cursor-pointer text-zinc-500">
+            Earlier applications ({history.length})
+          </summary>
+          <ul className="mt-2 space-y-2">
+            {history.map((application) => (
+              <ApplicationRow key={application.id} application={application} />
+            ))}
+          </ul>
+        </details>
+      )}
+    </div>
   );
 }

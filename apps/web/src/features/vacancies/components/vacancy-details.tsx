@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Card } from '@/components/ui/page';
+import { Card, Collapsible } from '@/components/ui/page';
 import { getApplications } from '@/features/applications/api';
 import { ApplicationList } from '@/features/applications/components/application-list';
+import { StatusBadge } from '@/features/applications/components/status-badge';
 import { ApplyButton } from '@/features/applications/components/apply-button';
 import { getRequirements } from '@/features/requirements/api';
 import { RequirementForm } from '@/features/requirements/components/requirement-form';
@@ -18,15 +19,20 @@ export async function VacancyDetails({ id }: { id: string }) {
     getRequirements(id),
   ]);
 
+  const matched = requirements.filter((r) => r.matched).length;
+
   return (
     <div className="space-y-6">
       <Link href="/" className="text-sm text-zinc-500 hover:text-zinc-900">
         ← All vacancies
       </Link>
 
-      <div>
-        <h1 className="text-2xl font-semibold">{vacancy.title}</h1>
-        <p className="mt-1 text-zinc-500">
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center gap-3">
+          <h1 className="text-2xl font-semibold">{vacancy.title}</h1>
+          <StatusBadge status={applications[0]?.status ?? null} />
+        </div>
+        <p className="text-zinc-500">
           {vacancy.company}
           {vacancy.url && (
             <>
@@ -37,15 +43,13 @@ export async function VacancyDetails({ id }: { id: string }) {
             </>
           )}
         </p>
+        {requirements.length > 0 && (
+          <p className="text-sm text-zinc-600">
+            You cover <span className="font-medium">{matched}</span> of {requirements.length}{' '}
+            requirements
+          </p>
+        )}
       </div>
-
-      <Card className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-medium">Applications</h2>
-          <ApplyButton vacancyId={vacancy.id} />
-        </div>
-        <ApplicationList applications={applications} />
-      </Card>
 
       <Card className="space-y-3">
         <h2 className="text-lg font-medium">Requirements</h2>
@@ -54,10 +58,20 @@ export async function VacancyDetails({ id }: { id: string }) {
         <RequirementSuggest vacancyId={vacancy.id} />
       </Card>
 
-      <Card className="space-y-2">
-        <h2 className="text-lg font-medium">Description</h2>
-        <p className="whitespace-pre-wrap text-sm leading-6">{vacancy.description}</p>
+      <Card className="space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-medium">Application</h2>
+          <ApplyButton
+            vacancyId={vacancy.id}
+            label={applications.length > 0 ? 'Apply again' : 'Apply'}
+          />
+        </div>
+        <ApplicationList applications={applications} />
       </Card>
+
+      <Collapsible title="Description">
+        <p className="whitespace-pre-wrap text-sm leading-6">{vacancy.description}</p>
+      </Collapsible>
     </div>
   );
 }
