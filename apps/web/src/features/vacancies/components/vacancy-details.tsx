@@ -29,7 +29,7 @@ export async function VacancyDetails({ id }: { id: string }) {
 
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-semibold">{vacancy.title}</h1>
+          <h1 className="text-xl font-semibold">{vacancy.title}</h1>
           <StatusBadge status={applications[0]?.status ?? null} />
         </div>
         <p className="text-zinc-500">

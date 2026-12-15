@@ -27,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <body className="flex min-h-full flex-col bg-zinc-50">
         <header className="border-b border-zinc-200 bg-white">
           <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-3">
-            <Link href="/" className="text-lg font-semibold">
+            <Link href="/" className="text-2xl font-bold tracking-tight">
               Gapwise
             </Link>
             <div className="flex items-center gap-4">
