@@ -1,27 +1,54 @@
-import { SKILL_LEVELS } from '@gapwise/shared';
+'use client';
+
+import { SKILL_LEVELS, type Skill } from '@gapwise/shared';
 import { Button } from '@/components/ui/button';
 import { Input, Select } from '@/components/ui/field';
-import { addSkill } from '../actions';
+import { addSkill, changeSkill } from '../actions';
 
-export function SkillForm() {
+/** Adds a skill, or edits `skill` in place when given; `onDone` closes the editor. */
+export function SkillForm({ skill, onDone }: { skill?: Skill; onDone?: () => void }) {
+  async function submit(formData: FormData) {
+    await (skill ? changeSkill(formData) : addSkill(formData));
+    onDone?.();
+  }
+
   return (
-    <form action={addSkill} className="space-y-3">
-      <div className="flex flex-wrap items-center gap-2">
-        <Input name="name" placeholder="Skill, e.g. TypeScript" required className="flex-1" />
-        <Input name="years" type="number" min={0} max={60} placeholder="Years" className="w-24" />
-        <Select name="level" defaultValue="" className="w-auto">
-          <option value="">Level</option>
-          {SKILL_LEVELS.map((level) => (
-            <option key={level} value={level}>
-              {level}
-            </option>
-          ))}
-        </Select>
-        <label className="flex items-center gap-1 text-sm">
-          <input type="checkbox" name="confirmed" /> Confirmed
-        </label>
-        <Button variant="primary">Add</Button>
-      </div>
+    <form action={submit} className="flex flex-wrap items-center gap-2">
+      {skill && <input type="hidden" name="id" value={skill.id} />}
+      <Input
+        name="name"
+        defaultValue={skill?.name}
+        placeholder="Skill, e.g. TypeScript"
+        required
+        autoFocus={Boolean(skill)}
+        className="flex-1"
+      />
+      <Input
+        name="years"
+        type="number"
+        min={0}
+        max={60}
+        defaultValue={skill?.years ?? ''}
+        placeholder="Years"
+        className="w-24"
+      />
+      <Select name="level" defaultValue={skill?.level ?? ''} className="w-auto">
+        <option value="">Level</option>
+        {SKILL_LEVELS.map((level) => (
+          <option key={level} value={level}>
+            {level}
+          </option>
+        ))}
+      </Select>
+      <label className="flex items-center gap-1 text-sm">
+        <input type="checkbox" name="confirmed" defaultChecked={skill?.confirmed} /> Confirmed
+      </label>
+      <Button variant="primary">{skill ? 'Save' : 'Add'}</Button>
+      {onDone && (
+        <Button type="button" size="md" onClick={onDone}>
+          Cancel
+        </Button>
+      )}
     </form>
   );
 }

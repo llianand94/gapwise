@@ -31,6 +31,11 @@ export async function changeSkill(formData: FormData) {
   revalidatePath('/', 'layout');
 }
 
+export async function confirmSkill(formData: FormData) {
+  await updateSkill(formText(formData, 'id'), { confirmed: true });
+  revalidatePath('/', 'layout');
+}
+
 export async function removeSkill(formData: FormData) {
   await deleteSkill(formText(formData, 'id'));
   revalidatePath('/', 'layout');

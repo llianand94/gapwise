@@ -1,46 +1,51 @@
-import { SKILL_LEVELS, type Skill } from '@gapwise/shared';
+'use client';
+
+import type { Skill } from '@gapwise/shared';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Input, Select } from '@/components/ui/field';
-import { changeSkill, removeSkill } from '../actions';
+import { menuItemClass, RowMenu } from '@/components/ui/menu';
+import { confirmSkill, removeSkill } from '../actions';
+import { SkillForm } from './skill-form';
 
 export function SkillRow({ skill }: { skill: Skill }) {
+  const [editing, setEditing] = useState(false);
+  const details = [skill.level, skill.years != null && `${skill.years} y`].filter(Boolean);
+
+  if (editing) {
+    return (
+      <li className="py-2">
+        <SkillForm skill={skill} onDone={() => setEditing(false)} />
+      </li>
+    );
+  }
+
   return (
-    <li className="flex flex-wrap items-center gap-2">
-      {/* key: remount after an update, an uncontrolled <select> ignores a new defaultValue */}
-      <form
-        key={`${skill.name}|${skill.years}|${skill.level}|${skill.confirmed}`}
-        action={changeSkill}
-        className="flex flex-1 flex-wrap items-center gap-2"
-      >
-        <input type="hidden" name="id" value={skill.id} />
-        <Input compact name="name" defaultValue={skill.name} required className="flex-1" />
-        <Input
-          compact
-          name="years"
-          type="number"
-          min={0}
-          max={60}
-          defaultValue={skill.years ?? ''}
-          placeholder="Years"
-          className="w-20"
-        />
-        <Select compact name="level" defaultValue={skill.level ?? ''}>
-          <option value="">Level</option>
-          {SKILL_LEVELS.map((level) => (
-            <option key={level} value={level}>
-              {level}
-            </option>
-          ))}
-        </Select>
-        <label className="flex items-center gap-1 text-sm">
-          <input type="checkbox" name="confirmed" defaultChecked={skill.confirmed} /> Confirmed
-        </label>
-        <Button>Update</Button>
-      </form>
-      <form action={removeSkill}>
-        <input type="hidden" name="id" value={skill.id} />
-        <Button>Delete</Button>
-      </form>
+    <li className="flex items-center gap-3 py-2">
+      <div className="flex-1">
+        <span className="font-medium">{skill.name}</span>
+        {details.length > 0 && (
+          <span className="ml-2 text-sm text-zinc-500">{details.join(' · ')}</span>
+        )}
+      </div>
+      {skill.confirmed ? (
+        <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-800">
+          confirmed
+        </span>
+      ) : (
+        <form action={confirmSkill}>
+          <input type="hidden" name="id" value={skill.id} />
+          <Button>Confirm</Button>
+        </form>
+      )}
+      <RowMenu label={`Actions for ${skill.name}`}>
+        <button type="button" onClick={() => setEditing(true)} className={menuItemClass}>
+          Edit
+        </button>
+        <form action={removeSkill}>
+          <input type="hidden" name="id" value={skill.id} />
+          <button className={`${menuItemClass} text-red-600`}>Delete</button>
+        </form>
+      </RowMenu>
     </li>
   );
 }
