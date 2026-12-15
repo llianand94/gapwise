@@ -29,6 +29,7 @@ export class ExtractionService {
   async extractRequirements(vacancyId: string): Promise<ExtractionResult> {
     const vacancy = await this.vacancies.findOneBy({ id: vacancyId });
     if (!vacancy) throw new NotFoundException(`Vacancy ${vacancyId} not found`);
+    if (!vacancy.description.trim()) return { names: [], source: this.fallback.source };
 
     try {
       return { names: await this.extractor.extract(vacancy), source: this.extractor.source };
@@ -48,7 +49,7 @@ export class ExtractionService {
     if (provider === 'gemini' && apiKey) {
       return new GeminiExtractor(
         apiKey,
-        config.get<string>('GEMINI_MODEL') || 'gemini-2.5-flash-lite',
+        config.get<string>('GEMINI_MODEL') || 'gemini-3.5-flash-lite',
       );
     }
     if (provider === 'anthropic' && apiKey) {
