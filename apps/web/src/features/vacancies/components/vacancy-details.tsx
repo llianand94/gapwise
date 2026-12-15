@@ -4,12 +4,18 @@ import { Card } from '@/components/ui/page';
 import { getApplications } from '@/features/applications/api';
 import { ApplicationList } from '@/features/applications/components/application-list';
 import { ApplyButton } from '@/features/applications/components/apply-button';
+import { getRequirements } from '@/features/requirements/api';
+import { RequirementForm } from '@/features/requirements/components/requirement-form';
+import { RequirementList } from '@/features/requirements/components/requirement-list';
 import { getVacancy } from '../api';
 
 export async function VacancyDetails({ id }: { id: string }) {
   const vacancy = await getVacancy(id);
   if (!vacancy) notFound();
-  const applications = await getApplications(id);
+  const [applications, requirements] = await Promise.all([
+    getApplications(id),
+    getRequirements(id),
+  ]);
 
   return (
     <div className="space-y-6">
@@ -38,6 +44,12 @@ export async function VacancyDetails({ id }: { id: string }) {
           <ApplyButton vacancyId={vacancy.id} />
         </div>
         <ApplicationList applications={applications} />
+      </Card>
+
+      <Card className="space-y-3">
+        <h2 className="text-lg font-medium">Requirements</h2>
+        <RequirementList requirements={requirements} />
+        <RequirementForm vacancyId={vacancy.id} />
       </Card>
 
       <Card className="space-y-2">
