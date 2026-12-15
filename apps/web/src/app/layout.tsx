@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import Link from 'next/link';
 import { Suspense } from 'react';
 import { Nav } from '@/components/nav';
 import { ProfileSummary } from '@/features/skills/components/profile-summary';
@@ -26,7 +27,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <body className="flex min-h-full flex-col bg-zinc-50">
         <header className="border-b border-zinc-200 bg-white">
           <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-3">
-            <span className="text-lg font-semibold">Gapwise</span>
+            <Link href="/" className="text-lg font-semibold">
+              Gapwise
+            </Link>
             <div className="flex items-center gap-4">
               <Suspense>
                 <ProfileSummary />
