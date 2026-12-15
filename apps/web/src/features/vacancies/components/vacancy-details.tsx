@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { ButtonLink } from '@/components/ui/button';
 import { Card, Collapsible } from '@/components/ui/page';
 import { getApplications } from '@/features/applications/api';
 import { ApplicationList } from '@/features/applications/components/application-list';
@@ -23,9 +23,7 @@ export async function VacancyDetails({ id }: { id: string }) {
 
   return (
     <div className="space-y-6">
-      <Link href="/" className="text-sm text-slate-500 hover:text-slate-900">
-        ← All vacancies
-      </Link>
+      <ButtonLink href="/">← All vacancies</ButtonLink>
 
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-3">
