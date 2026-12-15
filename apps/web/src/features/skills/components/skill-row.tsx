@@ -2,6 +2,7 @@
 
 import type { Skill } from '@gapwise/shared';
 import { useState } from 'react';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { menuItemClass, RowMenu } from '@/components/ui/menu';
 import { confirmSkill, removeSkill } from '../actions';
@@ -28,9 +29,7 @@ export function SkillRow({ skill }: { skill: Skill }) {
         )}
       </div>
       {skill.confirmed ? (
-        <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-800">
-          confirmed
-        </span>
+        <Badge tone="green">confirmed</Badge>
       ) : (
         <form action={confirmSkill}>
           <input type="hidden" name="id" value={skill.id} />

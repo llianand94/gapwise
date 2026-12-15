@@ -1,0 +1,31 @@
+import type { ReactNode } from 'react';
+
+const tones = {
+  blue: 'bg-blue-50 text-blue-700 ring-blue-200',
+  amber: 'bg-amber-50 text-amber-700 ring-amber-200',
+  green: 'bg-green-50 text-green-700 ring-green-200',
+  red: 'bg-red-50 text-red-700 ring-red-200',
+  zinc: 'bg-zinc-50 text-zinc-600 ring-zinc-200',
+};
+
+const dots = {
+  blue: 'bg-blue-500',
+  amber: 'bg-amber-500',
+  green: 'bg-green-500',
+  red: 'bg-red-500',
+  zinc: 'bg-zinc-400',
+};
+
+export type BadgeTone = keyof typeof tones;
+
+/** A small pill with a colored dot. */
+export function Badge({ tone, children }: { tone: BadgeTone; children: ReactNode }) {
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ring-1 ring-inset ${tones[tone]}`}
+    >
+      <span className={`size-1.5 rounded-full ${dots[tone]}`} />
+      {children}
+    </span>
+  );
+}
