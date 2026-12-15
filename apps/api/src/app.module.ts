@@ -5,6 +5,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ExtractionModule } from './extraction/extraction.module.js';
 import { ApplicationsModule } from './applications/applications.module.js';
+import { ProfileFactsModule } from './profile-facts/profile-facts.module.js';
 import { RequirementsModule } from './requirements/requirements.module.js';
 import { SkillsModule } from './skills/skills.module.js';
 import { VacanciesModule } from './vacancies/vacancies.module.js';
@@ -24,6 +25,7 @@ import { VacanciesModule } from './vacancies/vacancies.module.js';
     VacanciesModule,
     ApplicationsModule,
     SkillsModule,
+    ProfileFactsModule,
     RequirementsModule,
     ExtractionModule,
   ],

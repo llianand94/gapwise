@@ -61,3 +61,18 @@ export interface RequirementSuggestion {
   names: string[];
   source: SuggestionSource;
 }
+
+export const PROFILE_FACT_KINDS = ['experience', 'education', 'language', 'other'] as const;
+
+export type ProfileFactKind = (typeof PROFILE_FACT_KINDS)[number];
+
+/** A statement about the user. Only confirmed ones may ground a vacancy analysis. */
+export interface ProfileFact {
+  id: string;
+  kind: ProfileFactKind;
+  title: string;
+  details: string | null;
+  confirmed: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
