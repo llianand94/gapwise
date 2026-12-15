@@ -1,14 +1,37 @@
+import Link from 'next/link';
 import type { ComponentProps } from 'react';
 
 const variants = {
-  primary: 'bg-foreground text-background px-4 py-2',
-  secondary: 'border border-zinc-300 px-3 py-1 text-sm hover:bg-zinc-100',
+  primary: 'bg-foreground text-background',
+  secondary: 'border border-zinc-300 hover:bg-zinc-100',
 };
 
-export function Button({
-  variant = 'secondary',
-  className = '',
+const sizes = {
+  sm: 'px-3 py-1 text-sm',
+  md: 'px-4 py-2',
+};
+
+type Style = {
+  variant?: keyof typeof variants;
+  /** Defaults to md for primary and sm for secondary. */
+  size?: keyof typeof sizes;
+};
+
+function style({ variant = 'secondary', size, className = '' }: Style & { className?: string }) {
+  const resolved = size ?? (variant === 'primary' ? 'md' : 'sm');
+  return `inline-flex items-center justify-center rounded ${variants[variant]} ${sizes[resolved]} ${className}`;
+}
+
+export function Button({ variant, size, className, ...props }: ComponentProps<'button'> & Style) {
+  return <button className={style({ variant, size, className })} {...props} />;
+}
+
+/** A link that looks like a Button. */
+export function ButtonLink({
+  variant,
+  size,
+  className,
   ...props
-}: ComponentProps<'button'> & { variant?: keyof typeof variants }) {
-  return <button className={`rounded ${variants[variant]} ${className}`} {...props} />;
+}: ComponentProps<typeof Link> & Style) {
+  return <Link className={style({ variant, size, className })} {...props} />;
 }

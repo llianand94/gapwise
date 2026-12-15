@@ -1,15 +1,28 @@
-import { Button } from '@/components/ui/button';
+import { Button, ButtonLink } from '@/components/ui/button';
 import { Input, Textarea } from '@/components/ui/field';
 import { addVacancy } from '../actions';
 
 export function VacancyForm() {
   return (
     <form action={addVacancy} className="space-y-3">
-      <Input name="title" placeholder="Title" required />
-      <Input name="company" placeholder="Company" required />
-      <Input name="url" type="url" placeholder="Link (optional)" />
-      <Textarea name="description" placeholder="Paste the vacancy text" required rows={6} />
-      <Button variant="primary">Save</Button>
+      <Textarea
+        name="description"
+        placeholder="Paste the vacancy text"
+        required
+        rows={14}
+        autoFocus
+      />
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Input name="title" placeholder="Title" required />
+        <Input name="company" placeholder="Company" required />
+      </div>
+      <Input name="url" type="url" placeholder="Link to the posting (optional)" />
+      <div className="flex gap-2">
+        <Button variant="primary">Save</Button>
+        <ButtonLink href="/" size="md">
+          Cancel
+        </ButtonLink>
+      </div>
     </form>
   );
 }
