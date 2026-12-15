@@ -1,6 +1,7 @@
 import type { ComponentProps } from 'react';
 
-const base = 'rounded border border-zinc-300 bg-transparent';
+const base =
+  'rounded border border-slate-300 bg-white focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent-ring';
 const regular = `${base} w-full px-3 py-2`;
 const compact = `${base} px-2 py-1 text-sm`;
 

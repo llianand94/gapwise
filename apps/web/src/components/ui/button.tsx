@@ -2,8 +2,8 @@ import Link from 'next/link';
 import type { ComponentProps } from 'react';
 
 const variants = {
-  primary: 'bg-foreground text-background',
-  secondary: 'border border-zinc-300 hover:bg-zinc-100',
+  primary: 'bg-accent text-white hover:bg-accent-hover',
+  secondary: 'border border-slate-300 hover:bg-slate-100',
 };
 
 const sizes = {

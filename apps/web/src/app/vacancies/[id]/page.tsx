@@ -3,7 +3,7 @@ import { VacancyDetails } from '@/features/vacancies/components/vacancy-details'
 
 export default function VacancyPage({ params }: PageProps<'/vacancies/[id]'>) {
   return (
-    <Suspense fallback={<p className="text-zinc-500">Loading...</p>}>
+    <Suspense fallback={<p className="text-slate-500">Loading...</p>}>
       <Vacancy params={params} />
     </Suspense>
   );

@@ -23,7 +23,7 @@ export async function VacancyDetails({ id }: { id: string }) {
 
   return (
     <div className="space-y-6">
-      <Link href="/" className="text-sm text-zinc-500 hover:text-zinc-900">
+      <Link href="/" className="text-sm text-slate-500 hover:text-slate-900">
         ← All vacancies
       </Link>
 
@@ -32,7 +32,7 @@ export async function VacancyDetails({ id }: { id: string }) {
           <h1 className="text-xl font-semibold">{vacancy.title}</h1>
           <StatusBadge status={applications[0]?.status ?? null} />
         </div>
-        <p className="text-zinc-500">
+        <p className="text-slate-500">
           {vacancy.company}
           {vacancy.url && (
             <>
@@ -44,7 +44,7 @@ export async function VacancyDetails({ id }: { id: string }) {
           )}
         </p>
         {requirements.length > 0 && (
-          <p className="text-sm text-zinc-600">
+          <p className="text-sm text-slate-600">
             You cover <span className="font-medium">{matched}</span> of {requirements.length}{' '}
             requirements
           </p>

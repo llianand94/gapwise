@@ -27,7 +27,7 @@ function Chip({ requirement }: { requirement: VacancyRequirement }) {
 export function RequirementList({ requirements }: { requirements: VacancyRequirement[] }) {
   if (requirements.length === 0) {
     return (
-      <p className="text-sm text-zinc-500">
+      <p className="text-sm text-slate-500">
         No requirements yet. Add the skills the posting asks for.
       </p>
     );
@@ -37,7 +37,7 @@ export function RequirementList({ requirements }: { requirements: VacancyRequire
 
   return (
     <div className="space-y-2">
-      <p className="text-sm text-zinc-600">
+      <p className="text-sm text-slate-600">
         You cover <span className="font-medium">{matched}</span> of {requirements.length}.
         {matched < requirements.length && ' Red ones are your gaps.'}
       </p>

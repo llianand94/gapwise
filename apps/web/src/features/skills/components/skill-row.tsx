@@ -25,7 +25,7 @@ export function SkillRow({ skill }: { skill: Skill }) {
       <div className="flex-1">
         <span className="font-medium">{skill.name}</span>
         {details.length > 0 && (
-          <span className="ml-2 text-sm text-zinc-500">{details.join(' · ')}</span>
+          <span className="ml-2 text-sm text-slate-500">{details.join(' · ')}</span>
         )}
       </div>
       {skill.confirmed ? (

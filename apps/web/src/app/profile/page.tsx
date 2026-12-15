@@ -18,7 +18,7 @@ export default function ProfilePage() {
         <Card>
           <SkillForm />
         </Card>
-        <Suspense fallback={<p className="text-zinc-500">Loading...</p>}>
+        <Suspense fallback={<p className="text-slate-500">Loading...</p>}>
           <SkillList />
         </Suspense>
       </section>

@@ -23,7 +23,7 @@ export function Nav() {
             key={href}
             href={href}
             className={`rounded px-3 py-1.5 text-sm font-medium ${
-              active ? 'bg-zinc-900 text-white' : 'text-zinc-600 hover:bg-zinc-100'
+              active ? 'bg-accent-soft text-accent-text' : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
             {label}

@@ -34,21 +34,21 @@ export function RequirementSuggest({ vacancyId }: { vacancyId: string }) {
         <Button type="button" onClick={suggest} disabled={pending}>
           {pending && !suggestion ? 'Suggesting…' : 'Suggest from description'}
         </Button>
-        <span className="text-sm text-zinc-500">
+        <span className="text-sm text-slate-500">
           Reads the vacancy description below, nothing to type here.
         </span>
       </div>
       {error && <p className="text-sm text-red-600">{error}</p>}
 
       {suggestion && (
-        <form action={save} className="space-y-2 rounded border border-zinc-200 p-3">
+        <form action={save} className="space-y-2 rounded border border-slate-200 p-3">
           <input type="hidden" name="vacancyId" value={vacancyId} />
           <input type="hidden" name="names" value={selected.join('\n')} />
-          <p className="text-sm text-zinc-500">
+          <p className="text-sm text-slate-500">
             Suggested by {suggestion.source}. Remove what is wrong, then save.
           </p>
           {selected.length === 0 ? (
-            <p className="text-sm text-zinc-500">
+            <p className="text-sm text-slate-500">
               {suggestion.names.length === 0
                 ? 'Nothing found in the description.'
                 : 'Nothing left to save.'}
@@ -58,14 +58,14 @@ export function RequirementSuggest({ vacancyId }: { vacancyId: string }) {
               {selected.map((name) => (
                 <li
                   key={name}
-                  className="flex items-center gap-1 rounded-full border border-zinc-300 px-3 py-1 text-sm"
+                  className="flex items-center gap-1 rounded-full border border-slate-300 px-3 py-1 text-sm"
                 >
                   {name}
                   <button
                     type="button"
                     aria-label={`Drop ${name}`}
                     onClick={() => setSelected(selected.filter((n) => n !== name))}
-                    className="text-zinc-400 hover:text-zinc-900"
+                    className="text-slate-400 hover:text-slate-900"
                   >
                     ×
                   </button>

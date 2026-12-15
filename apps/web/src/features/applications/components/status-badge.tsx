@@ -6,10 +6,10 @@ const tones: Record<ApplicationStatus, BadgeTone> = {
   interview: 'amber',
   offer: 'green',
   rejected: 'red',
-  withdrawn: 'zinc',
+  withdrawn: 'slate',
 };
 
 export function StatusBadge({ status }: { status: ApplicationStatus | null }) {
-  if (!status) return <Badge tone="zinc">saved</Badge>;
+  if (!status) return <Badge tone="slate">saved</Badge>;
   return <Badge tone={tones[status]}>{status}</Badge>;
 }

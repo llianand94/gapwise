@@ -29,13 +29,13 @@ export function RowMenu({ label, children }: { label: string; children: ReactNod
         aria-label={label}
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="rounded px-3 py-1 text-2xl leading-none text-zinc-500 hover:bg-zinc-100"
+        className="rounded px-3 py-1 text-2xl leading-none text-slate-500 hover:bg-slate-100"
       >
         ⋮
       </button>
       {open && (
         // no close-on-click here: it would unmount a form before the browser submits it
-        <div className="absolute right-0 z-10 mt-1 min-w-32 rounded-lg border border-zinc-200 bg-white py-1 shadow-md">
+        <div className="absolute right-0 z-10 mt-1 min-w-32 rounded-lg border border-slate-200 bg-white py-1 shadow-md">
           {children}
         </div>
       )}
@@ -43,4 +43,4 @@ export function RowMenu({ label, children }: { label: string; children: ReactNod
   );
 }
 
-export const menuItemClass = 'block w-full px-3 py-1.5 text-left text-sm hover:bg-zinc-100';
+export const menuItemClass = 'block w-full px-3 py-1.5 text-left text-sm hover:bg-slate-100';

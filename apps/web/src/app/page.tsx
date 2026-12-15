@@ -14,7 +14,7 @@ export default function VacanciesPage() {
           Add vacancy
         </ButtonLink>
       </PageHeader>
-      <Suspense fallback={<p className="text-zinc-500">Loading...</p>}>
+      <Suspense fallback={<p className="text-slate-500">Loading...</p>}>
         <VacancyList />
       </Suspense>
     </div>

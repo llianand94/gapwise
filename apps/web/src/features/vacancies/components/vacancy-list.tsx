@@ -9,8 +9,8 @@ export async function VacancyList() {
 
   if (vacancies.length === 0) {
     return (
-      <div className="space-y-3 rounded-lg border border-dashed border-zinc-300 p-8 text-center">
-        <p className="text-zinc-500">No vacancies yet. Paste the first posting to start.</p>
+      <div className="space-y-3 rounded-lg border border-dashed border-slate-300 p-8 text-center">
+        <p className="text-slate-500">No vacancies yet. Paste the first posting to start.</p>
         <ButtonLink href="/vacancies/new" variant="primary">
           Add vacancy
         </ButtonLink>

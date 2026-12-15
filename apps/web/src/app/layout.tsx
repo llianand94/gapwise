@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { Nav } from '@/components/nav';
+import { Container } from '@/components/ui/container';
 import { ProfileSummary } from '@/features/skills/components/profile-summary';
 import './globals.css';
 
@@ -24,10 +25,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-zinc-50">
-        <header className="border-b border-zinc-200 bg-white">
-          <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-3">
-            <Link href="/" className="text-2xl font-bold tracking-tight">
+      <body className="flex min-h-full flex-col bg-background">
+        <header className="border-b border-slate-200 bg-white">
+          <Container className="flex items-center justify-between py-3">
+            <Link href="/" className="text-2xl font-bold tracking-tight text-accent-text">
               Gapwise
             </Link>
             <div className="flex items-center gap-4">
@@ -38,9 +39,11 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
                 <Nav />
               </Suspense>
             </div>
-          </div>
+          </Container>
         </header>
-        <main className="mx-auto w-full max-w-4xl flex-1 px-6 py-8">{children}</main>
+        <main className="flex-1 py-8">
+          <Container>{children}</Container>
+        </main>
       </body>
     </html>
   );

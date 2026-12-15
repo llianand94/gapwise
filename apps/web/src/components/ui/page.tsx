@@ -13,7 +13,7 @@ export function PageHeader({
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div>
         <h1 className="text-xl font-semibold">{title}</h1>
-        {description && <p className="mt-1 text-zinc-500">{description}</p>}
+        {description && <p className="mt-1 text-slate-500">{description}</p>}
       </div>
       {children}
     </div>
@@ -22,7 +22,7 @@ export function PageHeader({
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`rounded-lg border border-zinc-200 bg-white p-4 shadow-sm ${className}`}>
+    <div className={`rounded-lg border border-slate-200 bg-white p-4 shadow-sm ${className}`}>
       {children}
     </div>
   );
@@ -31,9 +31,9 @@ export function Card({ children, className = '' }: { children: ReactNode; classN
 /** A form (or any block) hidden behind a summary until the user opens it. */
 export function Collapsible({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <details className="group rounded-lg border border-zinc-200 bg-white shadow-sm">
+    <details className="group rounded-lg border border-slate-200 bg-white shadow-sm">
       <summary className="cursor-pointer select-none px-4 py-3 font-medium">{title}</summary>
-      <div className="border-t border-zinc-200 p-4">{children}</div>
+      <div className="border-t border-slate-200 p-4">{children}</div>
     </details>
   );
 }

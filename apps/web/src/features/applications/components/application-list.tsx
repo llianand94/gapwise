@@ -3,7 +3,7 @@ import { ApplicationRow } from './application-row';
 
 export function ApplicationList({ applications }: { applications: JobApplication[] }) {
   if (applications.length === 0) {
-    return <p className="text-sm text-zinc-500">Saved, not applied yet.</p>;
+    return <p className="text-sm text-slate-500">Saved, not applied yet.</p>;
   }
 
   const [latest, ...history] = applications;
@@ -15,7 +15,7 @@ export function ApplicationList({ applications }: { applications: JobApplication
       </ul>
       {history.length > 0 && (
         <details className="text-sm">
-          <summary className="cursor-pointer text-zinc-500">
+          <summary className="cursor-pointer text-slate-500">
             Earlier applications ({history.length})
           </summary>
           <ul className="mt-2 space-y-2">

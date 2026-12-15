@@ -5,7 +5,7 @@ const tones = {
   amber: 'bg-amber-50 text-amber-700 ring-amber-200',
   green: 'bg-green-50 text-green-700 ring-green-200',
   red: 'bg-red-50 text-red-700 ring-red-200',
-  zinc: 'bg-zinc-50 text-zinc-600 ring-zinc-200',
+  slate: 'bg-slate-50 text-slate-600 ring-slate-200',
 };
 
 const dots = {
@@ -13,7 +13,7 @@ const dots = {
   amber: 'bg-amber-500',
   green: 'bg-green-500',
   red: 'bg-red-500',
-  zinc: 'bg-zinc-400',
+  slate: 'bg-slate-400',
 };
 
 export type BadgeTone = keyof typeof tones;
