@@ -1,38 +1,84 @@
+'use client';
+
 import { APPLICATION_STATUSES, type JobApplication } from '@gapwise/shared';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input, Select } from '@/components/ui/field';
+import { menuItemClass, RowMenu } from '@/components/ui/menu';
 import { changeApplication, removeApplication } from '../actions';
+import { ApplicationStepper } from './application-stepper';
 
-export function ApplicationRow({ application }: { application: JobApplication }) {
+/** `appliedLabel` is formatted on the server so the date does not depend on the browser's timezone. */
+export function ApplicationRow({
+  application,
+  appliedLabel,
+  muted = false,
+}: {
+  application: JobApplication;
+  appliedLabel: string;
+  /** Older applications: white card instead of the tinted one, so the current one stands out. */
+  muted?: boolean;
+}) {
+  const card = `rounded-lg border border-slate-200 px-4 py-3 ${muted ? 'bg-white' : 'bg-slate-50'}`;
+  const [editing, setEditing] = useState(false);
+
+  async function save(formData: FormData) {
+    await changeApplication(formData);
+    setEditing(false);
+  }
+
+  if (editing) {
+    return (
+      <li className={card}>
+        <form action={save} className="flex flex-wrap items-center gap-2">
+          <input type="hidden" name="id" value={application.id} />
+          <Select name="status" defaultValue={application.status} className="w-auto">
+            {APPLICATION_STATUSES.map((status) => (
+              <option key={status} value={status}>
+                {status}
+              </option>
+            ))}
+          </Select>
+          <Input
+            name="notes"
+            defaultValue={application.notes ?? ''}
+            placeholder="Notes"
+            autoFocus
+            className="flex-1"
+          />
+          <div className="ml-auto flex items-center gap-2">
+            <Button variant="primary">Save</Button>
+            <Button type="button" size="md" onClick={() => setEditing(false)}>
+              Cancel
+            </Button>
+          </div>
+        </form>
+      </li>
+    );
+  }
+
   return (
-    <li className="flex flex-wrap items-center gap-2">
-      {/* key: remount after an update, an uncontrolled <select> ignores a new defaultValue */}
-      <form
-        key={`${application.status}|${application.notes}`}
-        action={changeApplication}
-        className="flex flex-1 flex-wrap items-center gap-2"
-      >
-        <input type="hidden" name="id" value={application.id} />
-        <Select compact name="status" defaultValue={application.status}>
-          {APPLICATION_STATUSES.map((status) => (
-            <option key={status} value={status}>
-              {status}
-            </option>
-          ))}
-        </Select>
-        <Input
-          compact
-          name="notes"
-          defaultValue={application.notes ?? ''}
-          placeholder="Notes"
-          className="flex-1"
-        />
-        <Button>Update</Button>
-      </form>
-      <form action={removeApplication}>
-        <input type="hidden" name="id" value={application.id} />
-        <Button>Delete</Button>
-      </form>
+    <li className={`space-y-3 ${card}`}>
+      <div className="flex items-center justify-between gap-3">
+        <ApplicationStepper status={application.status} />
+        <div className="flex items-center gap-2">
+          <span className="text-sm text-slate-500">Applied {appliedLabel}</span>
+          <RowMenu label="Application actions">
+            <button type="button" onClick={() => setEditing(true)} className={menuItemClass}>
+              Edit
+            </button>
+            <form action={removeApplication}>
+              <input type="hidden" name="id" value={application.id} />
+              <button className={`${menuItemClass} text-red-600`}>Delete</button>
+            </form>
+          </RowMenu>
+        </div>
+      </div>
+      {application.notes ? (
+        <p className="whitespace-pre-wrap text-sm text-slate-700">{application.notes}</p>
+      ) : (
+        <p className="text-sm text-slate-400">No notes</p>
+      )}
     </li>
   );
 }
