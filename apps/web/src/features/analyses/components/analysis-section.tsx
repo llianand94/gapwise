@@ -4,17 +4,29 @@ import { AnalysisRun } from './analysis-run';
 import { AnalysisView, formatDate, providerLabel } from './analysis-view';
 import { VerdictBadge } from './verdict-badge';
 
+const normalize = (name: string) => name.trim().toLowerCase();
+
+/** An analysis is outdated once the vacancy's requirements are no longer the ones it covered. */
+function isOutdated(analysis: Analysis, requirementNames: string[]) {
+  const analysed = new Set(analysis.requirements.map((r) => normalize(r.requirement)));
+  const current = new Set(requirementNames.map(normalize));
+  return analysed.size !== current.size || [...current].some((name) => !analysed.has(name));
+}
+
 /** The latest analysis in full, older runs folded into a history. `analyses` is newest first. */
 export function AnalysisSection({
   vacancyId,
   analyses,
-  hasRequirements,
+  requirementNames,
 }: {
   vacancyId: string;
   analyses: Analysis[];
-  hasRequirements: boolean;
+  /** Current requirement names; compared with the ones the latest analysis was run on. */
+  requirementNames: string[];
 }) {
   const [latest, ...history] = analyses;
+  const hasRequirements = requirementNames.length > 0;
+  const outdated = latest ? isOutdated(latest, requirementNames) : false;
 
   return (
     <Card className="space-y-3">
@@ -38,7 +50,13 @@ export function AnalysisSection({
         </p>
       )}
 
-      {latest && <AnalysisView analysis={latest} />}
+      {outdated && (
+        <p className="rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-800 ring-1 ring-inset ring-amber-200">
+          The requirements changed after this analysis. Run it again to get an up-to-date result.
+        </p>
+      )}
+
+      {latest && <AnalysisView analysis={latest} showChips={false} />}
 
       {history.length > 0 && (
         <details className="text-sm">

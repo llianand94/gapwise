@@ -19,12 +19,15 @@ export function AnalysisView({
   analysis,
   showMeta = true,
   showDetails = true,
+  showChips = true,
 }: {
   analysis: Analysis;
   /** Verdict, date and provider; off where the surrounding heading already shows them. */
   showMeta?: boolean;
   /** The per-requirement list behind the chips; off in the history, where chips are enough. */
   showDetails?: boolean;
+  /** Covered/gap chips; off for the latest analysis, where the requirements list shows them. */
+  showChips?: boolean;
 }) {
   return (
     <div className="space-y-3">
@@ -38,20 +41,22 @@ export function AnalysisView({
 
       {analysis.summary && <p className="text-sm">{analysis.summary}</p>}
 
-      <div className="flex flex-wrap gap-1.5">
-        {analysis.requirements.map((r) => (
-          <span
-            key={r.requirement}
-            className={`rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${
-              r.covered
-                ? 'bg-green-50 text-green-700 ring-green-200'
-                : 'bg-red-50 text-red-700 ring-red-200'
-            }`}
-          >
-            {r.covered ? '✓' : '✗'} {r.requirement}
-          </span>
-        ))}
-      </div>
+      {showChips && (
+        <div className="flex flex-wrap gap-1.5">
+          {analysis.requirements.map((r) => (
+            <span
+              key={r.requirement}
+              className={`rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${
+                r.covered
+                  ? 'bg-green-50 text-green-700 ring-green-200'
+                  : 'bg-red-50 text-red-700 ring-red-200'
+              }`}
+            >
+              {r.covered ? '✓' : '✗'} {r.requirement}
+            </span>
+          ))}
+        </div>
+      )}
 
       {showDetails && (
         <details className="text-sm">

@@ -77,7 +77,7 @@ export async function VacancyDetails({ id, tab }: { id: string; tab?: string }) 
           <AnalysisSection
             vacancyId={vacancy.id}
             analyses={analyses}
-            hasRequirements={requirements.length > 0}
+            requirementNames={requirements.map((r) => r.name)}
           />
         </>
       )}
