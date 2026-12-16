@@ -76,3 +76,37 @@ export interface ProfileFact {
   createdAt: string;
   updatedAt: string;
 }
+
+export const ANALYSIS_VERDICTS = ['strong', 'partial', 'weak'] as const;
+
+export type AnalysisVerdict = (typeof ANALYSIS_VERDICTS)[number];
+
+/** `rules` is the non-LLM analysis: confirmed skills matched to requirements by name. */
+export type AnalysisProvider = 'gemini' | 'anthropic' | 'rules';
+
+/** The confirmed profile entry a requirement is covered by. */
+export interface AnalysisEvidence {
+  type: 'skill' | 'fact';
+  id: string;
+  label: string;
+}
+
+export interface AnalysisRequirementResult {
+  requirement: string;
+  covered: boolean;
+  /** Always set when covered, always null when not: no claim without a confirmed entry. */
+  evidence: AnalysisEvidence | null;
+  note: string;
+}
+
+export interface Analysis {
+  id: string;
+  vacancyId: string;
+  provider: AnalysisProvider;
+  verdict: AnalysisVerdict;
+  summary: string;
+  requirements: AnalysisRequirementResult[];
+  gaps: string[];
+  highlights: string[];
+  createdAt: string;
+}
