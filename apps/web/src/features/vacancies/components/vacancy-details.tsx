@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation';
 import { ButtonLink } from '@/components/ui/button';
 import { Card, Collapsible } from '@/components/ui/page';
+import { getAnalyses } from '@/features/analyses/api';
+import { AnalysisSection } from '@/features/analyses/components/analysis-section';
 import { getApplications } from '@/features/applications/api';
 import { ApplicationList } from '@/features/applications/components/application-list';
 import { StatusBadge } from '@/features/applications/components/status-badge';
@@ -14,9 +16,10 @@ import { getVacancy } from '../api';
 export async function VacancyDetails({ id }: { id: string }) {
   const vacancy = await getVacancy(id);
   if (!vacancy) notFound();
-  const [applications, requirements] = await Promise.all([
+  const [applications, requirements, analyses] = await Promise.all([
     getApplications(id),
     getRequirements(id),
+    getAnalyses(id),
   ]);
 
   const matched = requirements.filter((r) => r.matched).length;
@@ -55,6 +58,12 @@ export async function VacancyDetails({ id }: { id: string }) {
         <RequirementForm vacancyId={vacancy.id} />
         <RequirementSuggest vacancyId={vacancy.id} />
       </Card>
+
+      <AnalysisSection
+        vacancyId={vacancy.id}
+        analyses={analyses}
+        hasRequirements={requirements.length > 0}
+      />
 
       <Card className="space-y-3">
         <div className="flex items-center justify-between">
