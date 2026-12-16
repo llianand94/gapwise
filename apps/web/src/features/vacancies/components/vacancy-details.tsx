@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { ButtonLink } from '@/components/ui/button';
-import { Card, Collapsible } from '@/components/ui/page';
+import { Card } from '@/components/ui/page';
 import { getAnalyses } from '@/features/analyses/api';
 import { AnalysisSection } from '@/features/analyses/components/analysis-section';
 import { getApplications } from '@/features/applications/api';
@@ -11,9 +11,12 @@ import { getRequirements } from '@/features/requirements/api';
 import { RequirementForm } from '@/features/requirements/components/requirement-form';
 import { RequirementSuggest } from '@/features/requirements/components/requirement-suggest';
 import { RequirementList } from '@/features/requirements/components/requirement-list';
+import { VerdictBadge } from '@/features/analyses/components/verdict-badge';
 import { getVacancy } from '../api';
+import { VacancyTabs, parseTab } from './vacancy-tabs';
 
-export async function VacancyDetails({ id }: { id: string }) {
+export async function VacancyDetails({ id, tab }: { id: string; tab?: string }) {
+  const active = parseTab(tab);
   const vacancy = await getVacancy(id);
   if (!vacancy) notFound();
   const [applications, requirements, analyses] = await Promise.all([
@@ -32,6 +35,7 @@ export async function VacancyDetails({ id }: { id: string }) {
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="text-xl font-semibold">{vacancy.title}</h1>
           <StatusBadge status={applications[0]?.status ?? null} />
+          {analyses[0] && <VerdictBadge verdict={analyses[0].verdict} />}
         </div>
         <p className="text-slate-500">
           {vacancy.company}
@@ -52,33 +56,44 @@ export async function VacancyDetails({ id }: { id: string }) {
         )}
       </div>
 
-      <Card className="space-y-3">
-        <h2 className="text-lg font-medium">Requirements</h2>
-        <RequirementList requirements={requirements} />
-        <RequirementForm vacancyId={vacancy.id} />
-        <RequirementSuggest vacancyId={vacancy.id} />
-      </Card>
+      <VacancyTabs vacancyId={vacancy.id} active={active} />
 
-      <AnalysisSection
-        vacancyId={vacancy.id}
-        analyses={analyses}
-        hasRequirements={requirements.length > 0}
-      />
+      {active === 'overview' && (
+        <Card>
+          <h2 className="mb-3 text-lg font-medium">Description</h2>
+          <p className="whitespace-pre-wrap text-sm leading-6">{vacancy.description}</p>
+        </Card>
+      )}
 
-      <Card className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-medium">Application</h2>
-          <ApplyButton
+      {active === 'fit' && (
+        <>
+          <Card className="space-y-3">
+            <h2 className="text-lg font-medium">Requirements</h2>
+            <RequirementList requirements={requirements} />
+            <RequirementForm vacancyId={vacancy.id} />
+            <RequirementSuggest vacancyId={vacancy.id} />
+          </Card>
+
+          <AnalysisSection
             vacancyId={vacancy.id}
-            label={applications.length > 0 ? 'Apply again' : 'Apply'}
+            analyses={analyses}
+            hasRequirements={requirements.length > 0}
           />
-        </div>
-        <ApplicationList applications={applications} />
-      </Card>
+        </>
+      )}
 
-      <Collapsible title="Description">
-        <p className="whitespace-pre-wrap text-sm leading-6">{vacancy.description}</p>
-      </Collapsible>
+      {active === 'application' && (
+        <Card className="space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-medium">Application</h2>
+            <ApplyButton
+              vacancyId={vacancy.id}
+              label={applications.length > 0 ? 'Apply again' : 'Apply'}
+            />
+          </div>
+          <ApplicationList applications={applications} />
+        </Card>
+      )}
     </div>
   );
 }

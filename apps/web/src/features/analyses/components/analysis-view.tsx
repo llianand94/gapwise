@@ -18,10 +18,13 @@ const sameName = (a: string, b: string) => a.trim().toLowerCase() === b.trim().t
 export function AnalysisView({
   analysis,
   showMeta = true,
+  showDetails = true,
 }: {
   analysis: Analysis;
   /** Verdict, date and provider; off where the surrounding heading already shows them. */
   showMeta?: boolean;
+  /** The per-requirement list behind the chips; off in the history, where chips are enough. */
+  showDetails?: boolean;
 }) {
   return (
     <div className="space-y-3">
@@ -35,22 +38,44 @@ export function AnalysisView({
 
       {analysis.summary && <p className="text-sm">{analysis.summary}</p>}
 
-      <ul className="divide-y divide-slate-100">
+      <div className="flex flex-wrap gap-1.5">
         {analysis.requirements.map((r) => (
-          <li key={r.requirement} className="flex gap-2 py-1.5 text-sm">
-            <span className={r.covered ? 'text-green-600' : 'text-red-600'}>
-              {r.covered ? '✓' : '✗'}
-            </span>
-            <div>
-              <span className="font-medium">{r.requirement}</span>
-              {r.evidence && !sameName(r.evidence.label, r.requirement) && (
-                <span className="text-slate-500"> · {r.evidence.label}</span>
-              )}
-              {r.note && <p className="text-xs text-slate-500">{r.note}</p>}
-            </div>
-          </li>
+          <span
+            key={r.requirement}
+            className={`rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${
+              r.covered
+                ? 'bg-green-50 text-green-700 ring-green-200'
+                : 'bg-red-50 text-red-700 ring-red-200'
+            }`}
+          >
+            {r.covered ? '✓' : '✗'} {r.requirement}
+          </span>
         ))}
-      </ul>
+      </div>
+
+      {showDetails && (
+        <details className="text-sm">
+          <summary className="cursor-pointer text-slate-500">
+            Details per requirement ({analysis.requirements.length})
+          </summary>
+          <ul className="mt-1 divide-y divide-slate-100">
+            {analysis.requirements.map((r) => (
+              <li key={r.requirement} className="flex gap-2 py-1.5">
+                <span className={r.covered ? 'text-green-600' : 'text-red-600'}>
+                  {r.covered ? '✓' : '✗'}
+                </span>
+                <div>
+                  <span className="font-medium">{r.requirement}</span>
+                  {r.evidence && !sameName(r.evidence.label, r.requirement) && (
+                    <span className="text-slate-500"> · {r.evidence.label}</span>
+                  )}
+                  {r.note && <p className="text-xs text-slate-500">{r.note}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
 
       {analysis.highlights.length > 0 && (
         <div>

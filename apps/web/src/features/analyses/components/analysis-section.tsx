@@ -56,7 +56,7 @@ export function AnalysisSection({
                     </span>
                   </summary>
                   <div className="border-t border-slate-200 p-3">
-                    <AnalysisView analysis={analysis} showMeta={false} />
+                    <AnalysisView analysis={analysis} showMeta={false} showDetails={false} />
                   </div>
                 </details>
               </li>
