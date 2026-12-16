@@ -1,3 +1,5 @@
+import { LlmClient, LlmError } from './llm-client.js';
+
 export interface VacancyText {
   title: string;
   description: string;
@@ -7,9 +9,6 @@ export interface RequirementExtractor {
   readonly source: 'anthropic' | 'gemini' | 'dictionary';
   extract(vacancy: VacancyText): Promise<string[]>;
 }
-
-// Thrown by LLM-backed extractors; the service falls back to the dictionary on it.
-export class ExtractionFailedError extends Error {}
 
 export const SYSTEM_PROMPT = `You extract hiring requirements from a job vacancy text.
 Return only concrete, checkable requirements: technologies, tools, frameworks, languages, methodologies.
@@ -33,10 +32,29 @@ export function parseRequirements(text: string): string[] {
   try {
     parsed = JSON.parse(text) as { requirements?: unknown };
   } catch {
-    throw new ExtractionFailedError('LLM returned invalid JSON');
+    throw new LlmError('LLM returned invalid JSON');
   }
   if (!Array.isArray(parsed.requirements)) {
-    throw new ExtractionFailedError('LLM returned an unexpected shape');
+    throw new LlmError('LLM returned an unexpected shape');
   }
   return parsed.requirements.filter((r): r is string => typeof r === 'string');
+}
+
+/** Extracts requirements with whichever LLM client is configured. */
+export class LlmRequirementExtractor implements RequirementExtractor {
+  constructor(private readonly client: LlmClient) {}
+
+  get source() {
+    return this.client.source;
+  }
+
+  async extract(vacancy: VacancyText) {
+    const text = await this.client.completeJson({
+      system: SYSTEM_PROMPT,
+      prompt: vacancyPrompt(vacancy),
+      schema: OUTPUT_SCHEMA,
+      maxTokens: 2000,
+    });
+    return parseRequirements(text);
+  }
 }

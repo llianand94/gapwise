@@ -1,15 +1,7 @@
 import { GoogleGenAI } from '@google/genai';
-import {
-  ExtractionFailedError,
-  OUTPUT_SCHEMA,
-  parseRequirements,
-  RequirementExtractor,
-  SYSTEM_PROMPT,
-  VacancyText,
-  vacancyPrompt,
-} from './requirement-extractor.js';
+import { JsonRequest, LlmClient, LlmError } from './llm-client.js';
 
-export class GeminiExtractor implements RequirementExtractor {
+export class GeminiClient implements LlmClient {
   readonly source = 'gemini';
   private readonly ai: GoogleGenAI;
 
@@ -20,26 +12,26 @@ export class GeminiExtractor implements RequirementExtractor {
     this.ai = new GoogleGenAI({ apiKey });
   }
 
-  async extract(vacancy: VacancyText): Promise<string[]> {
+  async completeJson({ system, prompt, schema, maxTokens = 2000 }: JsonRequest) {
     let text: string | undefined;
     try {
       const response = await this.ai.models.generateContent({
         model: this.model,
-        contents: vacancyPrompt(vacancy),
+        contents: prompt,
         config: {
-          systemInstruction: SYSTEM_PROMPT,
+          systemInstruction: system,
           responseMimeType: 'application/json',
-          responseJsonSchema: OUTPUT_SCHEMA,
-          maxOutputTokens: 2000,
+          responseJsonSchema: schema,
+          maxOutputTokens: maxTokens,
         },
       });
       text = response.text;
     } catch (error) {
-      throw new ExtractionFailedError(
+      throw new LlmError(
         `Gemini request failed: ${error instanceof Error ? error.message : String(error)}`,
       );
     }
-    if (!text) throw new ExtractionFailedError('Gemini returned no text');
-    return parseRequirements(text);
+    if (!text) throw new LlmError('Gemini returned no text');
+    return text;
   }
 }
