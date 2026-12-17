@@ -1,4 +1,6 @@
 const API_URL = process.env.API_URL ?? 'http://localhost:3000';
+// Shared secret the API expects in x-api-key. Server-side only: never expose it with NEXT_PUBLIC_.
+const API_KEY = process.env.API_KEY;
 
 export class ApiError extends Error {
   constructor(
@@ -39,7 +41,11 @@ export async function apiFetch<T>(
     ...(tags ? { next: { revalidate: CACHE_SECONDS, tags } } : { cache: 'no-store' as const }),
     ...init,
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-    headers: { ...(body === undefined ? {} : { 'content-type': 'application/json' }), ...headers },
+    headers: {
+      ...(API_KEY ? { 'x-api-key': API_KEY } : {}),
+      ...(body === undefined ? {} : { 'content-type': 'application/json' }),
+      ...headers,
+    },
   });
   if (!res.ok) throw new ApiError(res.status, `API error: ${res.status} ${await res.text()}`);
   // DELETE

@@ -1,7 +1,9 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller.js';
+import { ApiKeyGuard } from './auth/api-key.guard.js';
 import { AppService } from './app.service.js';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { APP_GUARD } from '@nestjs/core';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { LlmModule } from './llm/llm.module.js';
 import { ExtractionModule } from './extraction/extraction.module.js';
@@ -36,6 +38,6 @@ import { VacanciesModule } from './vacancies/vacancies.module.js';
     ExtractionModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, { provide: APP_GUARD, useClass: ApiKeyGuard }],
 })
 export class AppModule {}
