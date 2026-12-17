@@ -6,6 +6,8 @@ Paste a vacancy, extract its requirements, and Gapwise compares them with your *
 and facts: what you cover, what you do not, and what is worth emphasising. It can then draft a cover
 letter in which every claim points back to a confirmed skill or fact, so nothing is invented.
 
+**Live demo: https://gapwise-pi.vercel.app/** (synthetic data, see [About the live demo](#about-the-live-demo))
+
 ![Vacancy list](docs/screenshots/01-vacancies.png)
 
 ## How it works
@@ -44,8 +46,10 @@ Hosting: web on Vercel, API on Render, database on Neon, all in Frankfurt.
 The demo runs on free tiers, so a few things behave differently from a paid setup:
 
 - **Cold start.** The API on Render's free plan goes to sleep after about 15 minutes without
-  traffic, and the first request after that can take tens of seconds. A monitor pings `/health` every
-  5 minutes to keep it awake, but if the demo has been idle, give the first page a moment to load.
+  traffic, and the first request after that can take tens of seconds. An
+  [UptimeRobot](https://uptimerobot.com) HTTP monitor checks the public `/health` endpoint every
+  5 minutes to keep the API awake. If the demo has still been idle for a while, give the first page a
+  moment to load.
 - **Database wake-up.** Neon also suspends an idle database. The first query after a pause can take an
   extra second or two. `/health` deliberately does not touch the database, so the pings do not keep
   it awake.
