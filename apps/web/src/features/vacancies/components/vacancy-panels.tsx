@@ -6,6 +6,7 @@ import { getApplications } from '@/features/applications/api';
 import { ApplicationList } from '@/features/applications/components/application-list';
 import { ApplyButton } from '@/features/applications/components/apply-button';
 import { StatusBadge } from '@/features/applications/components/status-badge';
+import { StatusSelect } from '@/features/applications/components/status-select';
 import { getCoverLetters } from '@/features/cover-letters/api';
 import { CoverLetterSection } from '@/features/cover-letters/components/cover-letter-section';
 import { getRequirements } from '@/features/requirements/api';
@@ -22,9 +23,14 @@ export async function HeaderBadges({ vacancyId }: { vacancyId: string }) {
     getApplications(vacancyId),
     getAnalyses(vacancyId),
   ]);
+  const latest = applications[0];
   return (
     <>
-      <StatusBadge status={applications[0]?.status ?? null} />
+      {latest ? (
+        <StatusSelect applicationId={latest.id} status={latest.status} />
+      ) : (
+        <StatusBadge status={null} />
+      )}
       {analyses[0] && <VerdictBadge verdict={analyses[0].verdict} />}
     </>
   );

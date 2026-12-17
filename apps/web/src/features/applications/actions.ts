@@ -26,6 +26,18 @@ export async function changeApplication(formData: FormData) {
   revalidateVacancyPages();
 }
 
+/** Called from the vacancy header select: changes only the status, so notes stay as they are. */
+export async function changeApplicationStatus(id: string, status: ApplicationStatus) {
+  if (!APPLICATION_STATUSES.includes(status)) return 'Invalid status.';
+  try {
+    await updateApplication(id, { status });
+  } catch {
+    return 'Could not change the status.';
+  }
+  revalidateVacancyPages();
+  return null;
+}
+
 export async function removeApplication(formData: FormData) {
   await deleteApplication(formText(formData, 'id'));
   revalidateVacancyPages();
