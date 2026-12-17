@@ -20,7 +20,9 @@
     "migration:create": "tsx ./node_modules/typeorm/cli.js migration:create",
     "migration:run": "tsx ./node_modules/typeorm/cli.js migration:run -d src/data-source.ts",
     "migration:run:remote": "DOTENV_CONFIG_PATH=.env.remote tsx ./node_modules/typeorm/cli.js migration:run -d src/data-source.ts",
-    "migration:revert": "tsx ./node_modules/typeorm/cli.js migration:revert -d src/data-source.ts"
+    "migration:revert": "tsx ./node_modules/typeorm/cli.js migration:revert -d src/data-source.ts",
+    "seed": "tsx src/seed.ts",
+    "seed:remote": "DOTENV_CONFIG_PATH=.env.remote tsx src/seed.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",

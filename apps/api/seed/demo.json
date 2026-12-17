@@ -1,0 +1,156 @@
+{
+  "skills": [
+    { "name": "Node.js", "years": 4, "level": "strong", "confirmed": true },
+    { "name": "TypeScript", "years": 3, "level": "strong", "confirmed": true },
+    { "name": "NestJS", "years": 2, "level": "working", "confirmed": true },
+    { "name": "PostgreSQL", "years": 3, "level": "working", "confirmed": true },
+    { "name": "REST APIs", "years": 4, "level": "strong", "confirmed": true },
+    { "name": "React", "years": 3, "level": "working", "confirmed": true },
+    { "name": "Next.js", "years": 2, "level": "working", "confirmed": true },
+    { "name": "Docker", "years": 2, "level": "working", "confirmed": true },
+    { "name": "Git", "years": 5, "level": "strong", "confirmed": true },
+    { "name": "Jest", "years": 3, "level": "working", "confirmed": true },
+    { "name": "Redis", "years": 1, "level": "basic", "confirmed": true },
+    { "name": "CI/CD", "years": 2, "level": "working", "confirmed": true },
+    { "name": "AWS", "years": 1, "level": "working", "confirmed": false },
+    { "name": "LLM APIs", "years": 1, "level": "basic", "confirmed": false }
+  ],
+  "facts": [
+    {
+      "kind": "experience",
+      "title": "Built an invoicing REST API in NestJS handling 50k requests/day",
+      "details": "Designed and maintained an invoicing REST API in NestJS and PostgreSQL for a fictional B2B billing client, handling about 50k requests per day with OpenAPI docs and Jest coverage on core services.",
+      "confirmed": true
+    },
+    {
+      "kind": "experience",
+      "title": "Four years of full-stack web development",
+      "details": "Worked on product teams building React and Next.js front ends on top of Node.js back ends, covering the full path from database schema to deployed feature.",
+      "confirmed": true
+    },
+    {
+      "kind": "experience",
+      "title": "Migrated an internal dashboard from Create React App to Next.js",
+      "details": "Led the migration of a reporting dashboard, which cut initial page load time and simplified data fetching with server components.",
+      "confirmed": true
+    },
+    {
+      "kind": "experience",
+      "title": "Set up Docker-based CI/CD pipelines",
+      "details": "Wrote Dockerfiles and pipeline configuration that run linting, tests and image builds on every merge request, cutting release time from one day to under one hour.",
+      "confirmed": true
+    },
+    {
+      "kind": "education",
+      "title": "BSc in Computer Science",
+      "details": "Bachelor of Science in Computer Science with a focus on databases and distributed systems.",
+      "confirmed": true
+    },
+    {
+      "kind": "language",
+      "title": "English B2",
+      "details": "Upper-intermediate English, comfortable with written technical communication and remote team meetings.",
+      "confirmed": true
+    },
+    {
+      "kind": "other",
+      "title": "Gave a talk on CI pipelines at a local meetup",
+      "details": "Presented a short talk on structuring CI pipelines for Node.js monorepos.",
+      "confirmed": false
+    }
+  ],
+  "vacancies": [
+    {
+      "title": "Middle Node.js Developer (Ad Tech)",
+      "company": "Northwind Ads",
+      "description": "Northwind Ads builds bidding and reporting infrastructure for digital advertising teams. Our engine processes millions of auction requests per hour, and we are looking for a middle backend developer to help keep it fast, observable and reliable. You will work on Node.js services that read and write campaign data, tune reporting pipelines and debug production issues alongside our platform engineers. Most of the team works remotely and ships small changes every day.\n\nResponsibilities:\n- Build and maintain Node.js services for bid management and reporting\n- Write efficient SQL queries and review execution plans\n- Operate services on Linux servers and troubleshoot over SSH\n- Write automated tests and keep coverage on critical paths\n\nRequirements:\n- 3+ years of Node.js backend development\n- Solid SQL skills with MySQL or PostgreSQL\n- Comfortable with the Linux command line and SSH\n- Experience writing automated tests\n\nNice to have:\n- Familiarity with ad tech or real-time bidding protocols\n- MongoDB or Redis in production\n- Curiosity about using AI tools in daily engineering work",
+      "application": {
+        "status": "applied",
+        "daysAgo": 12,
+        "notes": "Applied through the careers page, referred by a former colleague."
+      }
+    },
+    {
+      "title": "Full Stack Engineer (Node, React)",
+      "company": "Cobalt Labs",
+      "description": "Cobalt Labs makes scheduling software for independent clinics and training centres. We are a small product company with a cloud-native platform, and we need a senior full-stack engineer who can own features end to end, from database queries to polished interfaces. You will work with React and TypeScript on the front end, Node.js services on the back end and Python scripts for data imports, and you will help shape how the team designs and deploys them.\n\nResponsibilities:\n- Own product features from design to production\n- Build React interfaces with Tailwind CSS and shadcn/ui components\n- Design SQL and NoSQL data models for scheduling workflows\n- Deploy and monitor services on cloud infrastructure\n\nRequirements:\n- 4+ years of full-stack development experience\n- Strong TypeScript skills on both client and server\n- Hands-on experience with React and Node.js\n- Working knowledge of SQL and NoSQL databases\n- Experience with cloud-native deployments\n\nNice to have:\n- Python for scripting and data import tooling\n- Experience mentoring other developers",
+      "application": {
+        "status": "applied",
+        "daysAgo": 5,
+        "notes": "Sent tailored cover letter focused on the scheduling side of past work."
+      }
+    },
+    {
+      "title": "Senior AI Backend Engineer (Node.js / NestJS, PostgreSQL)",
+      "company": "Kestrel Agritech",
+      "description": "Kestrel Agritech helps farms plan irrigation, crop rotation and field logistics using satellite data and AI assistants. Our backend handles geospatial data at a national scale, and we are hiring a senior engineer to design the services that connect field data, search and language models. You will lead architecture decisions for a NestJS and PostgreSQL platform, add LLM-powered features with proper evaluation, and mentor engineers across the team. The role is fully remote.\n\nResponsibilities:\n- Design and build NestJS services on top of PostgreSQL and Redis\n- Model geospatial data and optimise queries for large datasets\n- Integrate LLM SDKs and build evaluation suites for their output\n- Run AWS-hosted workloads and keep deployments reproducible\n\nRequirements:\n- 5+ years of Node.js and TypeScript backend development\n- Hands-on experience with NestJS and PostgreSQL\n- Experience with Redis and background jobs\n- Working knowledge of AWS services such as Lambda and S3\n- Automated testing with Jest and CI pipelines\n\nNice to have:\n- PostGIS or GeoJSON experience\n- Experience writing LLM evaluations\n- Team lead or developer experience ownership\n- OpenSearch or Elasticsearch",
+      "application": null
+    },
+    {
+      "title": "Middle Full-Stack Developer (Edutech)",
+      "company": "Brightpath Edu",
+      "description": "Brightpath Edu runs an online learning platform with courses, live cohorts and subscription plans for working adults. We are growing the product team and need a middle full-stack developer who enjoys both user-facing work and the plumbing behind it. You will build features across TypeScript, Node.js and Next.js, work on payment flows and webhooks, and help the team ship reliably on cloud infrastructure.\n\nResponsibilities:\n- Build REST and GraphQL endpoints in Node.js\n- Develop React and Next.js pages for learners and course authors\n- Implement subscriptions, payment callbacks and webhook handlers\n- Maintain background jobs and queues\n\nRequirements:\n- 2+ years of professional full-stack development\n- Strong TypeScript skills\n- Experience with Node.js REST APIs and background processing\n- Familiarity with React or Next.js\n- Working knowledge of SQL and NoSQL databases\n\nNice to have:\n- Experience with LLM APIs such as tool use or retrieval-augmented generation\n- Analytics tools such as Amplitude, or subscription tooling such as RevenueCat\n- React Native",
+      "application": null
+    },
+    {
+      "title": "Full-Stack JavaScript Developer (AI-Native)",
+      "company": "Pinecrest Software",
+      "description": "Pinecrest Software builds a SaaS toolkit for small agencies that manage client websites and hosting. Our team works AI-first: we use coding assistants daily and expect engineers to review their output critically. You will work across the stack, from NestJS APIs and Prisma data models to Next.js and React interfaces, and you will keep the codebase tested, containerised and easy to deploy.\n\nResponsibilities:\n- Build NestJS APIs and Prisma-backed data models\n- Ship React and Next.js features with clear tests\n- Maintain Docker images and CI/CD pipelines\n- Use AI coding tools to speed up delivery without lowering quality\n\nRequirements:\n- 4+ years of JavaScript and TypeScript experience\n- Hands-on work with Node.js, NestJS and React\n- Experience with PostgreSQL or MySQL\n- Docker and CI/CD pipelines\n- Testing with Jest, Vitest or Supertest\n\nNice to have:\n- LLM API integration\n- Model Context Protocol or similar tool integrations\n- Experience with GitHub Actions",
+      "application": {
+        "status": "interview",
+        "daysAgo": 9,
+        "notes": "First interview done; technical round scheduled for next week."
+      }
+    },
+    {
+      "title": "Middle Full-Stack Developer (Next.js, .NET)",
+      "company": "Quillstone Studio",
+      "description": "Quillstone Studio is a digital product studio that builds dashboards and internal tools for mid-sized companies. We mix modern web stacks with enterprise back ends, so you will be comfortable moving between a React front end and a .NET service. In this role you will deliver features in Next.js and GraphQL, maintain services in Node.js and C#, and help the platform team run containers on Kubernetes.\n\nResponsibilities:\n- Build Next.js interfaces with Material UI and Auth.js\n- Develop GraphQL resolvers and Express services\n- Maintain background workers that use Redis and BullMQ\n- Help deploy services with Docker, Helm and Kubernetes\n\nRequirements:\n- Commercial experience with full-stack web applications\n- Strong React and TypeScript skills\n- Experience with Node.js and PostgreSQL\n- Familiarity with Docker and CI pipelines in GitHub Actions\n- Willingness to work with C# and .NET\n\nNice to have:\n- Performance optimisation of front ends and APIs\n- Experience with Scrum or Kanban\n- Storybook for component documentation",
+      "application": null
+    },
+    {
+      "title": "Senior Node.js Developer",
+      "company": "Maplewood Software",
+      "description": "Maplewood Software sells B2B SaaS tools for procurement teams, with customers in regulated industries. Security and compliance matter as much as features for us, and we are looking for a senior Node.js developer who takes both seriously. You will design REST services with OAuth 2.0 and JWT, manage infrastructure as code on a major cloud provider, and help keep our pipelines secure. The role is remote and open to candidates in our partner regions.\n\nResponsibilities:\n- Design and build REST services in Node.js and TypeScript\n- Implement OAuth 2.0 and JWT-based authentication\n- Work with SQL and NoSQL data stores\n- Manage infrastructure with infrastructure-as-code tools\n- Improve CI/CD pipelines and automated test coverage\n\nRequirements:\n- 5+ years of Node.js and TypeScript experience\n- Strong understanding of REST API design\n- Experience with OAuth 2.0 and JWT\n- Hands-on use of Docker and CI/CD\n- Experience with AWS, GCP or Azure\n\nNice to have:\n- Salesforce development with Apex or Lightning Web Components\n- Vue.js 3\n- Experience with SOC 2, HIPAA or GDPR requirements\n- DevSecOps practices",
+      "application": {
+        "status": "rejected",
+        "daysAgo": 30,
+        "notes": "Rejected at final round; the team chose a candidate with Salesforce experience."
+      }
+    },
+    {
+      "title": "Senior Full-Stack TypeScript Developer",
+      "company": "Driftwood Digital",
+      "description": "Driftwood Digital is a small web agency that builds content-driven sites and commerce front ends for brands. We use TypeScript from the database to the browser, and we are looking for a senior full-stack developer who can lead projects and set technical direction. You will work with Next.js on Vercel, content models in Sanity CMS, and services that run behind Cloudflare. We also expect everyone to use AI coding agents thoughtfully and to share what works.\n\nResponsibilities:\n- Lead delivery of client projects built with Next.js and React\n- Design PostgreSQL schemas and Node.js APIs\n- Model content in Sanity CMS and connect it to front ends\n- Configure hosting, caching and edge rules on Vercel and Cloudflare\n\nRequirements:\n- 5+ years of TypeScript development\n- Strong Node.js and React experience\n- Solid PostgreSQL knowledge\n- Experience deploying on Vercel or similar platforms\n- Comfortable using AI coding agents in daily work\n\nNice to have:\n- Fastify or Drizzle ORM\n- Google Cloud services\n- Model Context Protocol tooling\n- React Native with Expo",
+      "application": null
+    },
+    {
+      "title": "Senior Full-Stack Developer (Node/React, Payments)",
+      "company": "Silverline Payments",
+      "description": "Silverline Payments provides a payments platform for online merchants across several markets. Our services are split into event-driven microservices, and we are hiring a senior full-stack developer to work across both the admin tools and the core APIs. You will build React interfaces on top of NestJS services, design event flows between components, and keep the platform stable under heavy transaction volume. The role is fully remote with a flexible schedule.\n\nResponsibilities:\n- Build React admin screens for merchants and operations staff\n- Develop NestJS services that communicate over message queues\n- Design MongoDB and PostgreSQL data models for transactions\n- Operate microservices on AWS and improve their observability\n\nRequirements:\n- 5+ years of Node.js and TypeScript development\n- Experience with NestJS and React\n- Experience with PostgreSQL and MongoDB\n- Hands-on work with Kafka or RabbitMQ\n- Experience with microservice architectures\n\nNice to have:\n- Background in the payments domain\n- Experience with distributed systems and eventual consistency",
+      "application": null
+    },
+    {
+      "title": "Middle Node.js Backend Engineer (TypeScript, FinTech)",
+      "company": "Acme Fintech",
+      "description": "Acme Fintech builds accounting and expense tools for small businesses, with a strong focus on correctness. Every balance and transfer in our system must be traceable, so we care deeply about idempotency, reconciliation and clean ledgers. As a middle backend engineer you will work on NestJS and Express services in TypeScript, maintain PostgreSQL schemas and migrations, and process events from message brokers. The team is fully remote and works in two-week cycles.\n\nResponsibilities:\n- Build and maintain NestJS and Express services in TypeScript\n- Write database migrations and keep the ORM layer clean\n- Process events from RabbitMQ, Kafka or SQS consumers\n- Implement idempotent money movement and reconciliation jobs\n- Maintain unit and integration tests with Jest or Vitest\n\nRequirements:\n- 3+ years of backend development in Node.js\n- Strong TypeScript and PostgreSQL experience\n- Experience with an ORM and schema migrations\n- Familiarity with message queues\n- Docker and CI/CD pipelines\n\nNice to have:\n- Experience with NestJS and GraphQL\n- Understanding of ledgers, double-entry bookkeeping and reconciliation\n- Kubernetes or Terraform\n- Experience building LLM-powered features",
+      "application": null
+    },
+    {
+      "title": "Full Stack Developer",
+      "company": "Lumen Health",
+      "description": "Lumen Health makes a patient scheduling and care-coordination platform for private clinics. Our web app is used by front-desk staff and clinicians every day, so we value clear interfaces and dependable APIs. You will build features across React, Next.js and NestJS, model data in PostgreSQL, and manage authentication with JWT, single sign-on and role-based access control. We work in short sprints and review each other's code carefully.\n\nResponsibilities:\n- Build React and Next.js pages for scheduling and patient records\n- Develop NestJS endpoints backed by PostgreSQL and TypeORM\n- Manage client state with Redux Toolkit and SWR\n- Implement role-based access control and SSO flows\n\nRequirements:\n- 3+ years of JavaScript or TypeScript development\n- Hands-on experience with React and Next.js\n- Experience with Node.js and NestJS\n- Solid PostgreSQL knowledge\n- Experience with JWT or SSO authentication\n\nNice to have:\n- Vite for tooling\n- Progressive web apps and service workers\n- Testing with Vitest, React Testing Library or Supertest\n- Vercel or AWS S3 and EC2 deployments",
+      "application": {
+        "status": "offer",
+        "daysAgo": 7,
+        "notes": "Offer received for the full-time role; reviewing compensation details."
+      }
+    },
+    {
+      "title": "Senior Full-Stack Developer (Fintech)",
+      "company": "Ironleaf Capital",
+      "description": "Ironleaf Capital runs a digital banking product for small lenders and payment providers. Our platform connects with many third-party payment and identity services, and we need a senior full-stack developer to build the integrations and the internal tools that operations teams rely on. You will work with TypeScript on Node.js and React, design PostgreSQL models, and build event-driven flows on Kafka or RabbitMQ. Compliance and auditability shape many of our decisions.\n\nResponsibilities:\n- Build integrations with payment and KYC providers over APIs and webhooks\n- Develop admin panels with role-based access for operations staff\n- Design PostgreSQL schemas for payments and customer records\n- Build event-driven processing with Kafka or RabbitMQ\n\nRequirements:\n- 5+ years of TypeScript and Node.js development\n- Strong React experience\n- Solid PostgreSQL knowledge\n- Experience integrating payment or KYC APIs\n- Experience with message brokers such as Kafka or RabbitMQ\n\nNice to have:\n- Card issuing or acquiring systems\n- Crypto or stablecoin payment flows\n- React Native or Flutter for mobile\n- Docker, CI/CD and cloud infrastructure\n- Experience at an early-stage startup",
+      "application": null
+    }
+  ]
+}
