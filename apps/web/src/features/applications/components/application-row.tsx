@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input, Select } from '@/components/ui/field';
 import { menuItemClass, RowMenu } from '@/components/ui/menu';
+import { useSubmit } from '@/lib/use-submit';
 import { changeApplication, removeApplication } from '../actions';
 import { ApplicationStepper } from './application-stepper';
 
@@ -22,10 +23,7 @@ export function ApplicationRow({
   const card = `rounded-lg border border-slate-200 px-4 py-3 ${muted ? 'bg-white' : 'bg-slate-50'}`;
   const [editing, setEditing] = useState(false);
 
-  async function save(formData: FormData) {
-    await changeApplication(formData);
-    setEditing(false);
-  }
+  const { submit: save, error } = useSubmit(changeApplication, () => setEditing(false));
 
   if (editing) {
     return (
@@ -52,6 +50,7 @@ export function ApplicationRow({
               Cancel
             </Button>
           </div>
+          {error && <p className="w-full text-sm text-red-600">{error}</p>}
         </form>
       </li>
     );

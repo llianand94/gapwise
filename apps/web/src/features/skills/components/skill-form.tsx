@@ -3,14 +3,15 @@
 import { SKILL_LEVELS, type Skill } from '@gapwise/shared';
 import { Button } from '@/components/ui/button';
 import { Input, Select } from '@/components/ui/field';
+import { useSubmit } from '@/lib/use-submit';
 import { addSkill, changeSkill } from '../actions';
 
 /** Adds a skill, or edits `skill` in place when given; `onDone` closes the editor. */
 export function SkillForm({ skill, onDone }: { skill?: Skill; onDone?: () => void }) {
-  async function submit(formData: FormData) {
-    await (skill ? changeSkill(formData) : addSkill(formData));
-    onDone?.();
-  }
+  const { submit, error } = useSubmit(
+    (formData) => (skill ? changeSkill(formData) : addSkill(formData)),
+    onDone,
+  );
 
   return (
     <form action={submit} className="flex flex-wrap items-center gap-2">
@@ -58,6 +59,7 @@ export function SkillForm({ skill, onDone }: { skill?: Skill; onDone?: () => voi
           </Button>
         )}
       </div>
+      {error && <p className="w-full text-sm text-red-600">{error}</p>}
     </form>
   );
 }

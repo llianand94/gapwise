@@ -3,15 +3,16 @@
 import { PROFILE_FACT_KINDS, type ProfileFact } from '@gapwise/shared';
 import { Button } from '@/components/ui/button';
 import { Input, Select, Textarea } from '@/components/ui/field';
+import { useSubmit } from '@/lib/use-submit';
 import { addProfileFact, changeProfileFact } from '../actions';
 import { KIND_LABELS } from '../kinds';
 
 /** Adds a fact, or edits `fact` in place when given; `onDone` closes the editor. */
 export function FactForm({ fact, onDone }: { fact?: ProfileFact; onDone?: () => void }) {
-  async function submit(formData: FormData) {
-    await (fact ? changeProfileFact(formData) : addProfileFact(formData));
-    onDone?.();
-  }
+  const { submit, error } = useSubmit(
+    (formData) => (fact ? changeProfileFact(formData) : addProfileFact(formData)),
+    onDone,
+  );
 
   return (
     <form action={submit} className="flex flex-wrap items-center gap-2">
@@ -55,6 +56,7 @@ export function FactForm({ fact, onDone }: { fact?: ProfileFact; onDone?: () => 
           </Button>
         )}
       </div>
+      {error && <p className="w-full text-sm text-red-600">{error}</p>}
     </form>
   );
 }
