@@ -68,6 +68,7 @@ export function ApplicationRow({
             </button>
             <form action={removeApplication}>
               <input type="hidden" name="id" value={application.id} />
+              <input type="hidden" name="vacancyId" value={application.vacancyId} />
               <button className={`${menuItemClass} text-red-600`}>Delete</button>
             </form>
           </RowMenu>

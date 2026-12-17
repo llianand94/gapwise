@@ -1,7 +1,7 @@
 'use server';
 
 import { invalidateApi } from '@/lib/cache';
-import { ApiError, formText } from '@/lib/http';
+import { ApiError, cacheTag, formText } from '@/lib/http';
 import { createAnalysis, deleteAnalysis } from './api';
 
 // Called from a client component, not a form: returns an error message or null.
@@ -14,11 +14,11 @@ export async function runAnalysisAction(vacancyId: string) {
     }
     return 'Could not run the analysis, try again.';
   }
-  invalidateApi();
+  invalidateApi(cacheTag.vacancy(vacancyId));
   return null;
 }
 
 export async function removeAnalysis(formData: FormData) {
   await deleteAnalysis(formText(formData, 'id'));
-  invalidateApi();
+  invalidateApi(cacheTag.vacancy(formText(formData, 'vacancyId')));
 }

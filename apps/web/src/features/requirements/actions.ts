@@ -1,7 +1,7 @@
 'use server';
 
 import { invalidateApi } from '@/lib/cache';
-import { formText } from '@/lib/http';
+import { cacheTag, formText } from '@/lib/http';
 import { addRequirements, deleteRequirement, suggestRequirements } from './api';
 
 export async function addRequirementsAction(formData: FormData) {
@@ -12,13 +12,14 @@ export async function addRequirementsAction(formData: FormData) {
     .filter(Boolean);
   if (names.length === 0) return;
 
-  await addRequirements(formText(formData, 'vacancyId'), names);
-  invalidateApi();
+  const vacancyId = formText(formData, 'vacancyId');
+  await addRequirements(vacancyId, names);
+  invalidateApi(cacheTag.vacancy(vacancyId));
 }
 
 export async function removeRequirement(formData: FormData) {
   await deleteRequirement(formText(formData, 'id'));
-  invalidateApi();
+  invalidateApi(cacheTag.vacancy(formText(formData, 'vacancyId')));
 }
 
 // Called from a client component, not a form: returns the suggestion or an error message.

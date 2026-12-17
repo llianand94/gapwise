@@ -1,14 +1,14 @@
 import type { Vacancy } from '@gapwise/shared';
-import { ApiError, apiFetch } from '@/lib/http';
+import { ApiError, apiFetch, cacheTag } from '@/lib/http';
 
 export function getVacancies() {
-  return apiFetch<Vacancy[]>('/vacancies', { cached: true });
+  return apiFetch<Vacancy[]>('/vacancies', { tags: [cacheTag.vacancies] });
 }
 
 /** The vacancy, or null when the id is unknown or malformed. */
 export async function getVacancy(id: string) {
   try {
-    return await apiFetch<Vacancy>(`/vacancies/${id}`, { cached: true });
+    return await apiFetch<Vacancy>(`/vacancies/${id}`, { tags: [cacheTag.vacancy(id)] });
   } catch (error) {
     if (error instanceof ApiError && (error.status === 404 || error.status === 400)) return null;
     throw error;

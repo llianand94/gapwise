@@ -70,6 +70,7 @@ export function CoverLetterSection({
 
           <form action={removeCoverLetter} className="text-right">
             <input type="hidden" name="id" value={latest.id} />
+            <input type="hidden" name="vacancyId" value={latest.vacancyId} />
             <Button variant="danger">Delete</Button>
           </form>
         </div>

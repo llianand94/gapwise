@@ -13,6 +13,7 @@ function Chip({ requirement }: { requirement: VacancyRequirement }) {
       </span>
       <form action={removeRequirement}>
         <input type="hidden" name="id" value={requirement.id} />
+        <input type="hidden" name="vacancyId" value={requirement.vacancyId} />
         <button
           aria-label={`Remove ${requirement.name}`}
           className="rounded-full px-1.5 hover:bg-black/10"

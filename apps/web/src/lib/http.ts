@@ -9,26 +9,34 @@ export class ApiError extends Error {
   }
 }
 
-/** Tag on every cached GET; server actions expire it with `invalidateApi` after a change. */
-export const API_TAG = 'api';
+/**
+ * Cache tags for API reads. A page that reads several resources depends on all their tags, so a
+ * server action only needs to expire the tags of what it changed (`invalidateApi`).
+ */
+export const cacheTag = {
+  /** The vacancy list. */
+  vacancies: 'vacancies',
+  /** Skills and facts. Requirements carry it too: their `matched` flag comes from the skills. */
+  profile: 'profile',
+  /** One vacancy and everything under it: requirements, analyses, letters, applications. */
+  vacancy: (id: string) => `vacancy:${id}`,
+};
 /** How long a cached GET may be served before it is refreshed in the background. */
 const CACHE_SECONDS = 60;
 
 type RequestOptions = Omit<RequestInit, 'body'> & {
   /** Any JSON-serialisable value, it is stringified here. */
   body?: unknown;
-  /** Reuse the response from Next's data cache (GET reads only). Default: always fetch. */
-  cached?: boolean;
+  /** Reuse the response from Next's data cache under these tags (GET reads only). Default: always fetch. */
+  tags?: string[];
 };
 
 export async function apiFetch<T>(
   path: string,
-  { body, headers, cached, ...init }: RequestOptions = {},
+  { body, headers, tags, ...init }: RequestOptions = {},
 ) {
   const res = await fetch(`${API_URL}${path}`, {
-    ...(cached
-      ? { next: { revalidate: CACHE_SECONDS, tags: [API_TAG] } }
-      : { cache: 'no-store' as const }),
+    ...(tags ? { next: { revalidate: CACHE_SECONDS, tags } } : { cache: 'no-store' as const }),
     ...init,
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     headers: { ...(body === undefined ? {} : { 'content-type': 'application/json' }), ...headers },

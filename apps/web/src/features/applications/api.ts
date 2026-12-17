@@ -1,10 +1,12 @@
 import type { ApplicationStatus, JobApplication } from '@gapwise/shared';
 import { cache } from 'react';
-import { apiFetch } from '@/lib/http';
+import { apiFetch, cacheTag } from '@/lib/http';
 
 /** Cached per request: several sections of one page ask for the same list. */
 export const getApplications = cache((vacancyId: string) =>
-  apiFetch<JobApplication[]>(`/vacancies/${vacancyId}/applications`, { cached: true }),
+  apiFetch<JobApplication[]>(`/vacancies/${vacancyId}/applications`, {
+    tags: [cacheTag.vacancy(vacancyId)],
+  }),
 );
 
 export function createApplication(

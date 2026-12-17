@@ -1,7 +1,7 @@
 'use server';
 
 import { invalidateApi } from '@/lib/cache';
-import { ApiError, formText } from '@/lib/http';
+import { ApiError, cacheTag, formText } from '@/lib/http';
 import { createCoverLetter, deleteCoverLetter } from './api';
 
 // Called from a client component, not a form: returns an error message or null.
@@ -17,11 +17,11 @@ export async function runCoverLetterAction(vacancyId: string) {
     }
     return 'Could not draft the letter, try again.';
   }
-  invalidateApi();
+  invalidateApi(cacheTag.vacancy(vacancyId));
   return null;
 }
 
 export async function removeCoverLetter(formData: FormData) {
   await deleteCoverLetter(formText(formData, 'id'));
-  invalidateApi();
+  invalidateApi(cacheTag.vacancy(formText(formData, 'vacancyId')));
 }

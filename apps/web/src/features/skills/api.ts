@@ -1,5 +1,5 @@
 import type { Skill, SkillLevel } from '@gapwise/shared';
-import { apiFetch } from '@/lib/http';
+import { apiFetch, cacheTag } from '@/lib/http';
 
 type SkillInput = {
   name?: string;
@@ -9,7 +9,7 @@ type SkillInput = {
 };
 
 export function getSkills() {
-  return apiFetch<Skill[]>('/skills', { cached: true });
+  return apiFetch<Skill[]>('/skills', { tags: [cacheTag.profile] });
 }
 
 export function createSkill(input: SkillInput & { name: string }) {

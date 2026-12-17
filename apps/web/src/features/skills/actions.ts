@@ -2,7 +2,7 @@
 
 import { SKILL_LEVELS, type SkillLevel } from '@gapwise/shared';
 import { invalidateApi } from '@/lib/cache';
-import { formText } from '@/lib/http';
+import { cacheTag, formText } from '@/lib/http';
 import { createSkill, deleteSkill, updateSkill } from './api';
 
 /** Empty form fields become undefined, so the API keeps its defaults. */
@@ -20,7 +20,7 @@ function optionalFields(formData: FormData) {
 
 export async function addSkill(formData: FormData) {
   await createSkill({ name: formText(formData, 'name'), ...optionalFields(formData) });
-  invalidateApi();
+  invalidateApi(cacheTag.profile);
 }
 
 export async function changeSkill(formData: FormData) {
@@ -28,15 +28,15 @@ export async function changeSkill(formData: FormData) {
     name: formText(formData, 'name'),
     ...optionalFields(formData),
   });
-  invalidateApi();
+  invalidateApi(cacheTag.profile);
 }
 
 export async function confirmSkill(formData: FormData) {
   await updateSkill(formText(formData, 'id'), { confirmed: true });
-  invalidateApi();
+  invalidateApi(cacheTag.profile);
 }
 
 export async function removeSkill(formData: FormData) {
   await deleteSkill(formText(formData, 'id'));
-  invalidateApi();
+  invalidateApi(cacheTag.profile);
 }

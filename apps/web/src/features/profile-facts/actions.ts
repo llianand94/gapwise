@@ -2,7 +2,7 @@
 
 import { PROFILE_FACT_KINDS, type ProfileFactKind } from '@gapwise/shared';
 import { invalidateApi } from '@/lib/cache';
-import { formText } from '@/lib/http';
+import { cacheTag, formText } from '@/lib/http';
 import { createProfileFact, deleteProfileFact, updateProfileFact } from './api';
 
 function fields(formData: FormData) {
@@ -19,20 +19,20 @@ function fields(formData: FormData) {
 
 export async function addProfileFact(formData: FormData) {
   await createProfileFact(fields(formData));
-  invalidateApi();
+  invalidateApi(cacheTag.profile);
 }
 
 export async function changeProfileFact(formData: FormData) {
   await updateProfileFact(formText(formData, 'id'), fields(formData));
-  invalidateApi();
+  invalidateApi(cacheTag.profile);
 }
 
 export async function confirmProfileFact(formData: FormData) {
   await updateProfileFact(formText(formData, 'id'), { confirmed: true });
-  invalidateApi();
+  invalidateApi(cacheTag.profile);
 }
 
 export async function removeProfileFact(formData: FormData) {
   await deleteProfileFact(formText(formData, 'id'));
-  invalidateApi();
+  invalidateApi(cacheTag.profile);
 }

@@ -1,5 +1,5 @@
 import type { ProfileFact, ProfileFactKind } from '@gapwise/shared';
-import { apiFetch } from '@/lib/http';
+import { apiFetch, cacheTag } from '@/lib/http';
 
 type FactInput = {
   kind?: ProfileFactKind;
@@ -9,7 +9,7 @@ type FactInput = {
 };
 
 export function getProfileFacts() {
-  return apiFetch<ProfileFact[]>('/profile-facts', { cached: true });
+  return apiFetch<ProfileFact[]>('/profile-facts', { tags: [cacheTag.profile] });
 }
 
 export function createProfileFact(input: FactInput & { kind: ProfileFactKind; title: string }) {
