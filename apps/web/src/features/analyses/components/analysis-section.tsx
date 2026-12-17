@@ -1,5 +1,5 @@
 import type { Analysis } from '@gapwise/shared';
-import { Card } from '@/components/ui/page';
+import { Card, CurrentLabel, historyClass } from '@/components/ui/page';
 import { AnalysisRun } from './analysis-run';
 import { AnalysisView, formatDate, providerLabel } from './analysis-view';
 import { VerdictBadge } from './verdict-badge';
@@ -56,16 +56,21 @@ export function AnalysisSection({
         </p>
       )}
 
-      {latest && <AnalysisView analysis={latest} showChips={false} />}
+      {latest && (
+        <div className="space-y-2">
+          <CurrentLabel />
+          <AnalysisView analysis={latest} showChips={false} />
+        </div>
+      )}
 
       {history.length > 0 && (
-        <details className="text-sm">
+        <details className={historyClass}>
           <summary className="cursor-pointer text-slate-500">
             Earlier analyses ({history.length})
           </summary>
-          <ul className="mt-2 space-y-2">
+          <ul className="mt-3 space-y-2">
             {history.map((analysis) => (
-              <li key={analysis.id} className="rounded border border-slate-200">
+              <li key={analysis.id} className="rounded-lg border border-slate-200 bg-white">
                 <details>
                   <summary className="flex cursor-pointer flex-wrap items-center gap-2 px-3 py-2">
                     <VerdictBadge verdict={analysis.verdict} />

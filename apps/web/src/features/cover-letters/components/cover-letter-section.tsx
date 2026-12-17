@@ -1,6 +1,6 @@
 import type { CoverLetter } from '@gapwise/shared';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/page';
+import { Card, CurrentLabel, historyClass } from '@/components/ui/page';
 import { removeCoverLetter } from '../actions';
 import { formatDate, providerLabel } from '@/features/analyses/components/analysis-view';
 import { LetterBlock } from './letter-block';
@@ -57,6 +57,7 @@ export function CoverLetterSection({
 
       {latest && (
         <div className="space-y-3">
+          <CurrentLabel />
           <LetterBlock letter={latest} />
 
           <details className="text-sm">
@@ -89,13 +90,13 @@ export function CoverLetterSection({
       )}
 
       {history.length > 0 && (
-        <details className="text-sm">
+        <details className={historyClass}>
           <summary className="cursor-pointer text-slate-500">
             Earlier drafts ({history.length})
           </summary>
-          <ul className="mt-2 space-y-2">
+          <ul className="mt-3 space-y-2">
             {history.map((letter) => (
-              <li key={letter.id} className="rounded border border-slate-200">
+              <li key={letter.id} className="rounded-lg border border-slate-200 bg-white">
                 <details>
                   <summary className="cursor-pointer px-3 py-2 text-slate-500">
                     {formatDate(letter.createdAt)} · {providerLabel(letter.provider)}

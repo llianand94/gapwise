@@ -37,3 +37,9 @@ export function Collapsible({ title, children }: { title: string; children: Reac
     </details>
   );
 }
+
+export function CurrentLabel({ children = 'Current' }: { children?: ReactNode }) {
+  return <h3 className="text-xs font-medium uppercase tracking-wide text-slate-500">{children}</h3>;
+}
+
+export const historyClass = 'border-t border-slate-200 pt-3 text-sm';

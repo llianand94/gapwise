@@ -1,4 +1,5 @@
 import type { JobApplication } from '@gapwise/shared';
+import { CurrentLabel, historyClass } from '@/components/ui/page';
 import { ApplicationRow } from './application-row';
 
 const formatDate = (iso: string) =>
@@ -14,13 +15,13 @@ export function ApplicationList({ applications }: { applications: JobApplication
   return (
     <div className="space-y-4">
       <div className="space-y-2">
-        <h3 className="text-xs font-medium uppercase tracking-wide text-slate-500">Current</h3>
+        <CurrentLabel />
         <ul>
           <ApplicationRow application={latest} appliedLabel={formatDate(latest.appliedAt)} />
         </ul>
       </div>
       {history.length > 0 && (
-        <details className="border-t border-slate-200 pt-3 text-sm">
+        <details className={historyClass}>
           <summary className="cursor-pointer text-slate-500">
             Earlier applications ({history.length})
           </summary>
