@@ -39,6 +39,22 @@ letter in which every claim points back to a confirmed skill or fact, so nothing
 
 Hosting: web on Vercel, API on Render, database on Neon, all in Frankfurt.
 
+### About the live demo
+
+The demo runs on free tiers, so a few things behave differently from a paid setup:
+
+- **Cold start.** The API on Render's free plan goes to sleep after about 15 minutes without
+  traffic, and the first request after that can take tens of seconds. A monitor pings `/health` every
+  5 minutes to keep it awake, but if the demo has been idle, give the first page a moment to load.
+- **Database wake-up.** Neon also suspends an idle database. The first query after a pause can take an
+  extra second or two. `/health` deliberately does not touch the database, so the pings do not keep
+  it awake.
+- **AI limits.** Model calls are capped per day and per minute for the whole demo. When the cap is
+  reached, extraction and analysis fall back to the dictionary and rules, and drafting a cover letter
+  shows a "limit used up" message until it resets (UTC midnight).
+- **Shared, synthetic data.** Everyone sees the same fictional profile and vacancies, and changes may
+  be reset at any time.
+
 ## Design choices
 
 - **Grounded in confirmed facts.** Unconfirmed entries are filtered out before a prompt is built. The
