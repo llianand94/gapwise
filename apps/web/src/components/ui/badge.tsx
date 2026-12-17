@@ -22,9 +22,9 @@ export type BadgeTone = keyof typeof tones;
 export function Badge({ tone, children }: { tone: BadgeTone; children: ReactNode }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ring-1 ring-inset ${tones[tone]}`}
+      className={`inline-flex items-center gap-2 rounded-full px-3 py-[3px] text-sm font-medium capitalize ring-1 ring-inset ${tones[tone]}`}
     >
-      <span className={`size-1.5 rounded-full ${dots[tone]}`} />
+      <span className={`size-2 rounded-full ${dots[tone]}`} />
       {children}
     </span>
   );
