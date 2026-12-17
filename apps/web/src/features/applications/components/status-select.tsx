@@ -1,19 +1,13 @@
 'use client';
 
 import { APPLICATION_STATUSES, type ApplicationStatus } from '@gapwise/shared';
-import { useState, useTransition, type ChangeEvent } from 'react';
+import { useState, useTransition } from 'react';
+import { badgeDots, badgeTones } from '@/components/ui/badge';
+import { Dropdown, menuItemClass } from '@/components/ui/menu';
 import { changeApplicationStatus } from '../actions';
+import { statusTones } from './status-badge';
 
-// Same colors as the Badge pill in status-badge.tsx.
-const tones: Record<ApplicationStatus, string> = {
-  applied: 'bg-blue-50 text-blue-700 ring-blue-200',
-  interview: 'bg-amber-50 text-amber-700 ring-amber-200',
-  offer: 'bg-green-50 text-green-700 ring-green-200',
-  rejected: 'bg-red-50 text-red-700 ring-red-200',
-  withdrawn: 'bg-slate-50 text-slate-600 ring-slate-200',
-};
-
-/** Compact status control for the vacancy header. Saves on change. */
+/** Compact status control for the vacancy header: a badge that opens a menu, saves on choice. */
 export function StatusSelect({
   applicationId,
   status,
@@ -22,11 +16,19 @@ export function StatusSelect({
   status: ApplicationStatus;
 }) {
   const [value, setValue] = useState(status);
+  // The status can also change elsewhere (the Application tab) and arrive as a new prop;
+  // useState keeps its first value, so follow the prop when it changes.
+  const [seen, setSeen] = useState(status);
+  if (status !== seen) {
+    setSeen(status);
+    setValue(status);
+  }
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  function handleChange(event: ChangeEvent<HTMLSelectElement>) {
-    const next = event.target.value as ApplicationStatus;
+  function choose(next: ApplicationStatus, close: () => void) {
+    close();
+    if (next === value) return;
     setValue(next);
     setError(null);
     startTransition(async () => {
@@ -40,38 +42,53 @@ export function StatusSelect({
 
   return (
     <span className="inline-flex items-center gap-2">
-      <span
-        className={`relative inline-flex items-center rounded-full ring-1 ring-inset transition hover:ring-2 ${tones[value]} ${isPending ? 'opacity-60' : ''}`}
-      >
-        <select
-          aria-label="Application status"
-          value={value}
-          disabled={isPending}
-          onChange={handleChange}
-          className="cursor-pointer appearance-none rounded-full bg-transparent py-[3px] pr-9 pl-3 text-sm font-medium capitalize focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 disabled:cursor-wait"
-        >
-          {APPLICATION_STATUSES.map((option) => (
-            <option key={option} value={option} className="bg-white text-slate-900">
-              {option}
-            </option>
-          ))}
-        </select>
-        {/* a separate chevron segment, so it is clear the pill opens a list */}
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-y-0 right-0 flex w-7 items-center justify-center rounded-r-full border-l border-current/25 bg-black/5"
-        >
-          <svg
-            viewBox="0 0 12 12"
-            className="size-3"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
+      <Dropdown
+        trigger={({ open, toggle }) => (
+          <button
+            type="button"
+            aria-label="Application status"
+            aria-haspopup="menu"
+            aria-expanded={open}
+            disabled={isPending}
+            onClick={toggle}
+            className={`inline-flex items-center gap-2 rounded-full py-[3px] pr-1.5 pl-3 text-sm font-medium capitalize ring-1 ring-inset transition hover:ring-2 disabled:opacity-60 ${badgeTones[statusTones[value]]}`}
           >
-            <path d="M2.5 4.5 6 8l3.5-3.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </span>
-      </span>
+            <span className={`size-2 rounded-full ${badgeDots[statusTones[value]]}`} />
+            {value}
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-black/5">
+              <svg
+                viewBox="0 0 12 12"
+                className={`size-3 transition-transform ${open ? 'rotate-180' : ''}`}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <path d="M2.5 4.5 6 8l3.5-3.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+          </button>
+        )}
+      >
+        {(close) => (
+          <ul role="menu">
+            {APPLICATION_STATUSES.map((option) => (
+              <li key={option} role="none">
+                <button
+                  type="button"
+                  role="menuitemradio"
+                  aria-checked={option === value}
+                  onClick={() => choose(option, close)}
+                  className={`${menuItemClass} flex items-center gap-2 capitalize`}
+                >
+                  <span className={`size-2 rounded-full ${badgeDots[statusTones[option]]}`} />
+                  <span className="flex-1">{option}</span>
+                  {option === value && <span aria-hidden>✓</span>}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Dropdown>
       {error && <span className="text-xs text-red-600">{error}</span>}
     </span>
   );
