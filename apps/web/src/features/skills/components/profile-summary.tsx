@@ -11,7 +11,7 @@ export async function ProfileSummary() {
   }
 
   return (
-    <Link href="/profile" className="text-sm text-slate-500 hover:text-slate-900">
+    <Link href="/profile" className="text-sm text-slate-600 hover:text-slate-900">
       {confirmed} confirmed {confirmed === 1 ? 'skill' : 'skills'}
     </Link>
   );
