@@ -110,3 +110,22 @@ export interface Analysis {
   highlights: string[];
   createdAt: string;
 }
+
+/** One sentence-level claim of a cover letter, with the confirmed entries that back it. */
+export interface CoverLetterClaim {
+  text: string;
+  evidence: AnalysisEvidence[];
+}
+
+/** A drafted cover letter. `gaps` are copied from the analysis, never produced by the model. */
+export interface CoverLetter {
+  id: string;
+  vacancyId: string;
+  analysisId: string | null;
+  provider: 'gemini' | 'anthropic';
+  /** Full letter, plain text, no citations. */
+  text: string;
+  claims: CoverLetterClaim[];
+  gaps: string[];
+  createdAt: string;
+}

@@ -2,6 +2,8 @@ import { notFound } from 'next/navigation';
 import { ButtonLink } from '@/components/ui/button';
 import { Card } from '@/components/ui/page';
 import { getAnalyses } from '@/features/analyses/api';
+import { getCoverLetters } from '@/features/cover-letters/api';
+import { CoverLetterSection } from '@/features/cover-letters/components/cover-letter-section';
 import { AnalysisSection } from '@/features/analyses/components/analysis-section';
 import { getApplications } from '@/features/applications/api';
 import { ApplicationList } from '@/features/applications/components/application-list';
@@ -19,10 +21,11 @@ export async function VacancyDetails({ id, tab }: { id: string; tab?: string }) 
   const active = parseTab(tab);
   const vacancy = await getVacancy(id);
   if (!vacancy) notFound();
-  const [applications, requirements, analyses] = await Promise.all([
+  const [applications, requirements, analyses, letters] = await Promise.all([
     getApplications(id),
     getRequirements(id),
     getAnalyses(id),
+    getCoverLetters(id),
   ]);
 
   const matched = requirements.filter((r) => r.matched).length;
@@ -78,6 +81,13 @@ export async function VacancyDetails({ id, tab }: { id: string; tab?: string }) 
             vacancyId={vacancy.id}
             analyses={analyses}
             requirementNames={requirements.map((r) => r.name)}
+          />
+
+          <CoverLetterSection
+            vacancyId={vacancy.id}
+            letters={letters}
+            hasAnalysis={analyses.length > 0}
+            latestAnalysisAt={analyses[0]?.createdAt ?? null}
           />
         </>
       )}

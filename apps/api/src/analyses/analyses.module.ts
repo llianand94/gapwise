@@ -12,5 +12,6 @@ import { Analysis } from './analysis.entity.js';
   imports: [TypeOrmModule.forFeature([Analysis, Vacancy, VacancyRequirement, Skill, ProfileFact])],
   controllers: [AnalysesController],
   providers: [AnalysesService],
+  exports: [AnalysesService],
 })
 export class AnalysesModule {}
