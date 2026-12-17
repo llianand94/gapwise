@@ -1,9 +1,11 @@
 import type { ApplicationStatus, JobApplication } from '@gapwise/shared';
+import { cache } from 'react';
 import { apiFetch } from '@/lib/http';
 
-export function getApplications(vacancyId: string) {
-  return apiFetch<JobApplication[]>(`/vacancies/${vacancyId}/applications`);
-}
+/** Cached per request: several sections of one page ask for the same list. */
+export const getApplications = cache((vacancyId: string) =>
+  apiFetch<JobApplication[]>(`/vacancies/${vacancyId}/applications`),
+);
 
 export function createApplication(
   vacancyId: string,

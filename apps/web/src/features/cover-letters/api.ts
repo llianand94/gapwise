@@ -1,10 +1,12 @@
 import type { CoverLetter } from '@gapwise/shared';
+import { cache } from 'react';
 import { apiFetch } from '@/lib/http';
 
 /** Newest first. */
-export function getCoverLetters(vacancyId: string) {
-  return apiFetch<CoverLetter[]>(`/vacancies/${vacancyId}/cover-letters`);
-}
+/** Cached per request: several sections of one page ask for the same list. */
+export const getCoverLetters = cache((vacancyId: string) =>
+  apiFetch<CoverLetter[]>(`/vacancies/${vacancyId}/cover-letters`),
+);
 
 export function createCoverLetter(vacancyId: string) {
   return apiFetch<CoverLetter>(`/vacancies/${vacancyId}/cover-letters`, { method: 'POST' });

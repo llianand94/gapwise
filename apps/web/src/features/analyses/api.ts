@@ -1,10 +1,12 @@
 import type { Analysis } from '@gapwise/shared';
+import { cache } from 'react';
 import { apiFetch } from '@/lib/http';
 
 /** Newest first. */
-export function getAnalyses(vacancyId: string) {
-  return apiFetch<Analysis[]>(`/vacancies/${vacancyId}/analyses`);
-}
+/** Cached per request: several sections of one page ask for the same list. */
+export const getAnalyses = cache((vacancyId: string) =>
+  apiFetch<Analysis[]>(`/vacancies/${vacancyId}/analyses`),
+);
 
 export function createAnalysis(vacancyId: string) {
   return apiFetch<Analysis>(`/vacancies/${vacancyId}/analyses`, { method: 'POST' });

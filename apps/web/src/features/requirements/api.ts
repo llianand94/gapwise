@@ -1,9 +1,11 @@
 import type { RequirementSuggestion, VacancyRequirement } from '@gapwise/shared';
+import { cache } from 'react';
 import { apiFetch } from '@/lib/http';
 
-export function getRequirements(vacancyId: string) {
-  return apiFetch<VacancyRequirement[]>(`/vacancies/${vacancyId}/requirements`);
-}
+/** Cached per request: several sections of one page ask for the same list. */
+export const getRequirements = cache((vacancyId: string) =>
+  apiFetch<VacancyRequirement[]>(`/vacancies/${vacancyId}/requirements`),
+);
 
 export function addRequirements(vacancyId: string, names: string[]) {
   return apiFetch<VacancyRequirement[]>(`/vacancies/${vacancyId}/requirements`, {
