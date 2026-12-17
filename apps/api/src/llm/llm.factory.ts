@@ -3,11 +3,21 @@ import { ConfigService } from '@nestjs/config';
 import { AnthropicClient } from './anthropic.client.js';
 import { GeminiClient } from './gemini.client.js';
 import { LlmClient } from './llm-client.js';
+import type { LlmQuota } from './llm-quota.service.js';
+import { QuotaLlmClient } from './quota-llm-client.js';
 
 const logger = new Logger('Llm');
 
-/** The client picked by LLM_PROVIDER, or null when it is `dictionary`, unknown or has no key. */
-export function createLlmClient(config: ConfigService): LlmClient | null {
+/**
+ * The client picked by LLM_PROVIDER, or null when it is `dictionary`, unknown or has no key.
+ * Every call it makes counts against the quota.
+ */
+export function createLlmClient(config: ConfigService, quota: LlmQuota): LlmClient | null {
+  const client = createProviderClient(config);
+  return client && new QuotaLlmClient(client, quota);
+}
+
+function createProviderClient(config: ConfigService): LlmClient | null {
   const provider = config.get<string>('LLM_PROVIDER') || 'dictionary';
   const apiKey = config.get<string>(provider === 'gemini' ? 'GEMINI_API_KEY' : 'ANTHROPIC_API_KEY');
 

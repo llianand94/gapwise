@@ -4,6 +4,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { DictionaryExtractor } from '../llm/dictionary.extractor.js';
 import { createLlmClient } from '../llm/llm.factory.js';
+import { LlmQuota } from '../llm/llm-quota.service.js';
 import { LlmRequirementExtractor, RequirementExtractor } from '../llm/requirement-extractor.js';
 import { Vacancy } from '../vacancies/vacancy.entity.js';
 
@@ -20,9 +21,10 @@ export class ExtractionService {
 
   constructor(
     config: ConfigService,
+    quota: LlmQuota,
     @InjectRepository(Vacancy) private readonly vacancies: Repository<Vacancy>,
   ) {
-    const client = createLlmClient(config);
+    const client = createLlmClient(config, quota);
     this.extractor = client ? new LlmRequirementExtractor(client) : this.fallback;
   }
 

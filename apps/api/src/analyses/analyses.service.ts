@@ -11,6 +11,7 @@ import {
   RulesFitAnalyzer,
 } from '../llm/fit-analyzer.js';
 import { createLlmClient } from '../llm/llm.factory.js';
+import { LlmQuota } from '../llm/llm-quota.service.js';
 import { ProfileFact } from '../profile-facts/profile-fact.entity.js';
 import { VacancyRequirement } from '../requirements/vacancy-requirement.entity.js';
 import { Skill } from '../skills/skill.entity.js';
@@ -25,6 +26,7 @@ export class AnalysesService {
 
   constructor(
     config: ConfigService,
+    quota: LlmQuota,
     @InjectRepository(Analysis) private readonly analyses: Repository<Analysis>,
     @InjectRepository(Vacancy) private readonly vacancies: Repository<Vacancy>,
     @InjectRepository(VacancyRequirement)
@@ -32,7 +34,7 @@ export class AnalysesService {
     @InjectRepository(Skill) private readonly skills: Repository<Skill>,
     @InjectRepository(ProfileFact) private readonly facts: Repository<ProfileFact>,
   ) {
-    const client = createLlmClient(config);
+    const client = createLlmClient(config, quota);
     this.analyzer = client ? new LlmFitAnalyzer(client) : this.rules;
   }
 

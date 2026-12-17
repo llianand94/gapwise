@@ -1,6 +1,8 @@
 import {
   BadGatewayException,
   BadRequestException,
+  HttpException,
+  HttpStatus,
   Injectable,
   NotFoundException,
   ServiceUnavailableException,
@@ -10,6 +12,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { AnalysesService } from '../analyses/analyses.service.js';
 import { createLlmClient } from '../llm/llm.factory.js';
+import { LlmQuota, LlmQuotaError } from '../llm/llm-quota.service.js';
 import { LlmError } from '../llm/llm-client.js';
 import {
   CoverLetterDraft,
@@ -29,13 +32,14 @@ export class CoverLettersService {
 
   constructor(
     config: ConfigService,
+    quota: LlmQuota,
     private readonly analyses: AnalysesService,
     @InjectRepository(CoverLetter) private readonly letters: Repository<CoverLetter>,
     @InjectRepository(Vacancy) private readonly vacancies: Repository<Vacancy>,
     @InjectRepository(Skill) private readonly skills: Repository<Skill>,
     @InjectRepository(ProfileFact) private readonly facts: Repository<ProfileFact>,
   ) {
-    const client = createLlmClient(config);
+    const client = createLlmClient(config, quota);
     this.writer = client ? new LlmCoverLetterWriter(client) : null;
   }
 
@@ -75,6 +79,9 @@ export class CoverLettersService {
     try {
       draft = await this.writer.draft(input);
     } catch (error) {
+      if (error instanceof LlmQuotaError) {
+        throw new HttpException(error.message, HttpStatus.TOO_MANY_REQUESTS);
+      }
       if (error instanceof LlmError) throw new BadGatewayException(error.message);
       throw error;
     }

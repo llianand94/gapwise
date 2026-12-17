@@ -3,6 +3,7 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { LlmModule } from './llm/llm.module.js';
 import { ExtractionModule } from './extraction/extraction.module.js';
 import { AnalysesModule } from './analyses/analyses.module.js';
 import { CoverLettersModule } from './cover-letters/cover-letters.module.js';
@@ -24,6 +25,7 @@ import { VacanciesModule } from './vacancies/vacancies.module.js';
         uuidExtension: 'pgcrypto',
       }),
     }),
+    LlmModule,
     VacanciesModule,
     ApplicationsModule,
     SkillsModule,
