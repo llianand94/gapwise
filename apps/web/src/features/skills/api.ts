@@ -9,7 +9,7 @@ type SkillInput = {
 };
 
 export function getSkills() {
-  return apiFetch<Skill[]>('/skills');
+  return apiFetch<Skill[]>('/skills', { cached: true });
 }
 
 export function createSkill(input: SkillInput & { name: string }) {

@@ -1,7 +1,7 @@
 'use server';
 
 import { SKILL_LEVELS, type SkillLevel } from '@gapwise/shared';
-import { revalidatePath } from 'next/cache';
+import { invalidateApi } from '@/lib/cache';
 import { formText } from '@/lib/http';
 import { createSkill, deleteSkill, updateSkill } from './api';
 
@@ -20,7 +20,7 @@ function optionalFields(formData: FormData) {
 
 export async function addSkill(formData: FormData) {
   await createSkill({ name: formText(formData, 'name'), ...optionalFields(formData) });
-  revalidatePath('/', 'layout');
+  invalidateApi();
 }
 
 export async function changeSkill(formData: FormData) {
@@ -28,15 +28,15 @@ export async function changeSkill(formData: FormData) {
     name: formText(formData, 'name'),
     ...optionalFields(formData),
   });
-  revalidatePath('/', 'layout');
+  invalidateApi();
 }
 
 export async function confirmSkill(formData: FormData) {
   await updateSkill(formText(formData, 'id'), { confirmed: true });
-  revalidatePath('/', 'layout');
+  invalidateApi();
 }
 
 export async function removeSkill(formData: FormData) {
   await deleteSkill(formText(formData, 'id'));
-  revalidatePath('/', 'layout');
+  invalidateApi();
 }

@@ -1,14 +1,13 @@
 'use server';
 
 import { APPLICATION_STATUSES, type ApplicationStatus } from '@gapwise/shared';
-import { revalidatePath } from 'next/cache';
+import { invalidateApi } from '@/lib/cache';
 import { formText } from '@/lib/http';
 import { createApplication, deleteApplication, updateApplication } from './api';
 
 /** Applications show up on the list (status badge) and on the vacancy page. */
 function revalidateVacancyPages() {
-  revalidatePath('/');
-  revalidatePath('/vacancies/[id]', 'page');
+  invalidateApi();
 }
 
 export async function applyToVacancy(formData: FormData) {

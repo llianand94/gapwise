@@ -4,7 +4,7 @@ import { apiFetch } from '@/lib/http';
 
 /** Cached per request: several sections of one page ask for the same list. */
 export const getRequirements = cache((vacancyId: string) =>
-  apiFetch<VacancyRequirement[]>(`/vacancies/${vacancyId}/requirements`),
+  apiFetch<VacancyRequirement[]>(`/vacancies/${vacancyId}/requirements`, { cached: true }),
 );
 
 export function addRequirements(vacancyId: string, names: string[]) {

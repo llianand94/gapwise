@@ -1,6 +1,6 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { invalidateApi } from '@/lib/cache';
 import { ApiError, formText } from '@/lib/http';
 import { createAnalysis, deleteAnalysis } from './api';
 
@@ -14,11 +14,11 @@ export async function runAnalysisAction(vacancyId: string) {
     }
     return 'Could not run the analysis, try again.';
   }
-  revalidatePath('/vacancies/[id]', 'page');
+  invalidateApi();
   return null;
 }
 
 export async function removeAnalysis(formData: FormData) {
   await deleteAnalysis(formText(formData, 'id'));
-  revalidatePath('/vacancies/[id]', 'page');
+  invalidateApi();
 }

@@ -4,7 +4,7 @@ import { apiFetch } from '@/lib/http';
 
 /** Cached per request: several sections of one page ask for the same list. */
 export const getApplications = cache((vacancyId: string) =>
-  apiFetch<JobApplication[]>(`/vacancies/${vacancyId}/applications`),
+  apiFetch<JobApplication[]>(`/vacancies/${vacancyId}/applications`, { cached: true }),
 );
 
 export function createApplication(

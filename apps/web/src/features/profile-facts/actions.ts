@@ -1,7 +1,7 @@
 'use server';
 
 import { PROFILE_FACT_KINDS, type ProfileFactKind } from '@gapwise/shared';
-import { revalidatePath } from 'next/cache';
+import { invalidateApi } from '@/lib/cache';
 import { formText } from '@/lib/http';
 import { createProfileFact, deleteProfileFact, updateProfileFact } from './api';
 
@@ -19,20 +19,20 @@ function fields(formData: FormData) {
 
 export async function addProfileFact(formData: FormData) {
   await createProfileFact(fields(formData));
-  revalidatePath('/profile', 'layout');
+  invalidateApi();
 }
 
 export async function changeProfileFact(formData: FormData) {
   await updateProfileFact(formText(formData, 'id'), fields(formData));
-  revalidatePath('/profile', 'layout');
+  invalidateApi();
 }
 
 export async function confirmProfileFact(formData: FormData) {
   await updateProfileFact(formText(formData, 'id'), { confirmed: true });
-  revalidatePath('/profile', 'layout');
+  invalidateApi();
 }
 
 export async function removeProfileFact(formData: FormData) {
   await deleteProfileFact(formText(formData, 'id'));
-  revalidatePath('/profile', 'layout');
+  invalidateApi();
 }

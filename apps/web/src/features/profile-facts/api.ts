@@ -9,7 +9,7 @@ type FactInput = {
 };
 
 export function getProfileFacts() {
-  return apiFetch<ProfileFact[]>('/profile-facts');
+  return apiFetch<ProfileFact[]>('/profile-facts', { cached: true });
 }
 
 export function createProfileFact(input: FactInput & { kind: ProfileFactKind; title: string }) {

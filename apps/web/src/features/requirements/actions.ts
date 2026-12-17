@@ -1,6 +1,6 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { invalidateApi } from '@/lib/cache';
 import { formText } from '@/lib/http';
 import { addRequirements, deleteRequirement, suggestRequirements } from './api';
 
@@ -13,12 +13,12 @@ export async function addRequirementsAction(formData: FormData) {
   if (names.length === 0) return;
 
   await addRequirements(formText(formData, 'vacancyId'), names);
-  revalidatePath('/vacancies/[id]', 'page');
+  invalidateApi();
 }
 
 export async function removeRequirement(formData: FormData) {
   await deleteRequirement(formText(formData, 'id'));
-  revalidatePath('/vacancies/[id]', 'page');
+  invalidateApi();
 }
 
 // Called from a client component, not a form: returns the suggestion or an error message.

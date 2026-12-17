@@ -1,6 +1,6 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { invalidateApi } from '@/lib/cache';
 import { ApiError, formText } from '@/lib/http';
 import { createCoverLetter, deleteCoverLetter } from './api';
 
@@ -17,11 +17,11 @@ export async function runCoverLetterAction(vacancyId: string) {
     }
     return 'Could not draft the letter, try again.';
   }
-  revalidatePath('/vacancies/[id]', 'page');
+  invalidateApi();
   return null;
 }
 
 export async function removeCoverLetter(formData: FormData) {
   await deleteCoverLetter(formText(formData, 'id'));
-  revalidatePath('/vacancies/[id]', 'page');
+  invalidateApi();
 }

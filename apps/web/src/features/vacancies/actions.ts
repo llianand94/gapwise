@@ -1,7 +1,7 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { invalidateApi } from '@/lib/cache';
 import { formText } from '@/lib/http';
 import { createVacancy } from './api';
 
@@ -13,7 +13,7 @@ export async function addVacancy(formData: FormData) {
     description: formText(formData, 'description'),
     ...(url ? { url } : {}),
   });
-  revalidatePath('/');
+  invalidateApi();
   // straight to the new vacancy: the next step is extracting its requirements
   redirect(`/vacancies/${vacancy.id}`);
 }
