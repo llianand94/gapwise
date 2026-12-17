@@ -58,24 +58,10 @@ export function CoverLetterSection({
       {latest && (
         <div className="space-y-3">
           <CurrentLabel />
-          <LetterBlock letter={latest} />
-
-          <details className="text-sm">
-            <summary className="cursor-pointer text-slate-500">
-              Sources ({latest.claims.length})
-            </summary>
-            <ul className="mt-2 space-y-2">
-              {latest.claims.map((claim, i) => (
-                <li key={i}>
-                  <span>{claim.text}</span>
-                  <span className="text-slate-500">
-                    {' '}
-                    · {claim.evidence.map((e) => e.label).join(', ')}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </details>
+          <LetterBlock
+            letter={latest}
+            meta={`${formatDate(latest.createdAt)} · ${providerLabel(latest.provider)}`}
+          />
 
           <p className="text-sm text-slate-600">
             <span className="font-medium">Not covered (not mentioned in the letter):</span>{' '}
@@ -102,7 +88,7 @@ export function CoverLetterSection({
                     {formatDate(letter.createdAt)} · {providerLabel(letter.provider)}
                   </summary>
                   <div className="border-t border-slate-200 p-3">
-                    <LetterBlock letter={letter} showMeta={false} />
+                    <LetterBlock letter={letter} meta={null} />
                   </div>
                 </details>
               </li>
