@@ -71,10 +71,9 @@ export async function VacancyDetails({ id, tab }: { id: string; tab?: string }) 
       {active === 'fit' && (
         <>
           <Card className="space-y-3">
-            <h2 className="text-lg font-medium">Requirements</h2>
+            <RequirementSuggest vacancyId={vacancy.id} title="Requirements" />
             <RequirementList requirements={requirements} />
             <RequirementForm vacancyId={vacancy.id} />
-            <RequirementSuggest vacancyId={vacancy.id} />
           </Card>
 
           <AnalysisSection

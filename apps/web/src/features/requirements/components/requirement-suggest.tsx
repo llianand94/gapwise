@@ -5,7 +5,8 @@ import { useState, useTransition } from 'react';
 import { Button } from '@/components/ui/button';
 import { addRequirementsAction, suggestRequirementsAction } from '../actions';
 
-export function RequirementSuggest({ vacancyId }: { vacancyId: string }) {
+/** The card heading with the AI button on its right, and the suggestion to review below it. */
+export function RequirementSuggest({ vacancyId, title }: { vacancyId: string; title: string }) {
   const [suggestion, setSuggestion] = useState<RequirementSuggestion | null>(null);
   const [selected, setSelected] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -30,16 +31,21 @@ export function RequirementSuggest({ vacancyId }: { vacancyId: string }) {
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center gap-3">
-        <Button type="button" onClick={suggest} disabled={pending}>
-          {pending && !suggestion ? 'Suggesting…' : 'Suggest from description'}
-        </Button>
-        <span className="text-sm text-slate-500">
-          Reads the vacancy description below, nothing to type here.
-        </span>
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-lg font-medium">{title}</h2>
+        <div className="flex items-center gap-3">
+          {error && <span className="text-sm text-red-600">{error}</span>}
+          <Button
+            variant="primary"
+            type="button"
+            onClick={suggest}
+            disabled={pending}
+            title="Reads the vacancy description, nothing to type"
+          >
+            {pending && !suggestion ? 'Suggesting…' : 'Suggest from description'}
+          </Button>
+        </div>
       </div>
-      {error && <p className="text-sm text-red-600">{error}</p>}
-
       {suggestion && (
         <form action={save} className="space-y-2 rounded border border-slate-200 p-3">
           <input type="hidden" name="vacancyId" value={vacancyId} />
