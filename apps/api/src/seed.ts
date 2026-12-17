@@ -27,6 +27,7 @@ interface Counter {
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const RESET = process.argv.includes('--reset');
+const WIPE = process.argv.includes('--wipe');
 
 async function loadDemo(): Promise<DemoFile> {
   const path = fileURLToPath(new URL('../seed/demo.json', import.meta.url));
@@ -57,13 +58,25 @@ async function resetDemoRows(m: EntityManager, demo: DemoFile): Promise<void> {
   }
 }
 
+/**
+ * Empties vacancies, skills and facts, whoever added them, so a public demo starts clean.
+ * Requirements, analyses, letters and applications go with their vacancy (ON DELETE CASCADE).
+ * llm_calls stays: resetting the demo must not reset the AI quota.
+ */
+async function wipeAll(m: EntityManager): Promise<void> {
+  for (const entity of [Vacancy, Skill, ProfileFact]) {
+    await m.createQueryBuilder().delete().from(entity).execute();
+  }
+}
+
 async function seed(m: EntityManager, demo: DemoFile) {
   const skills: Counter = { created: 0, skipped: 0 };
   const facts: Counter = { created: 0, skipped: 0 };
   const vacancies: Counter = { created: 0, skipped: 0 };
   const applications: Counter = { created: 0, skipped: 0 };
 
-  if (RESET) await resetDemoRows(m, demo);
+  if (WIPE) await wipeAll(m);
+  else if (RESET) await resetDemoRows(m, demo);
 
   for (const s of demo.skills) {
     const slug = slugify(s.name);
@@ -127,7 +140,16 @@ async function seed(m: EntityManager, demo: DemoFile) {
 async function main(): Promise<void> {
   const demo = await loadDemo();
   console.log(`Database host: ${databaseHost()}`);
-  console.log(`Mode: ${RESET ? 'reset and seed' : 'seed (existing rows are skipped)'}`);
+  // --wipe deletes real data too: never by accident on a local database
+  if (WIPE && process.env.ALLOW_WIPE !== '1') {
+    throw new Error('--wipe deletes all vacancies, skills and facts: set ALLOW_WIPE=1 to confirm');
+  }
+  const mode = WIPE
+    ? 'wipe everything, then seed'
+    : RESET
+      ? 'reset the demo rows, then seed'
+      : 'seed (existing rows are skipped)';
+  console.log(`Mode: ${mode}`);
 
   await dataSource.initialize();
   try {

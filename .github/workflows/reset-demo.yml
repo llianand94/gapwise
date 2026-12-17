@@ -1,0 +1,41 @@
+name: Reset demo data
+
+# Wipes the public demo database and loads the synthetic data again, so anything visitors
+# added or deleted is gone by the next day. Needs the repository secret DEMO_DATABASE_URL:
+# the direct (not pooled) Neon connection string.
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: reset-demo
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # the API entities import runtime constants from the built @gapwise/shared
+      - run: pnpm --filter @gapwise/shared build
+
+      - name: Wipe and seed the demo database
+        run: pnpm --filter @gapwise/api seed --wipe
+        env:
+          DATABASE_URL: ${{ secrets.DEMO_DATABASE_URL }}
+          ALLOW_WIPE: '1'
