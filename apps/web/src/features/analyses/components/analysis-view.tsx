@@ -95,7 +95,7 @@ export function AnalysisView({
 
       <form action={removeAnalysis} className="text-right">
         <input type="hidden" name="id" value={analysis.id} />
-        <Button>Delete</Button>
+        <Button variant="danger">Delete</Button>
       </form>
     </div>
   );
