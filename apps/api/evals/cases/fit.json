@@ -1,0 +1,2055 @@
+[
+  {
+    "id": "fit-01",
+    "name": "Direct skill matches on a backend vacancy",
+    "vacancy": {
+      "title": "Senior Full-Stack Developer (Node/React, Payments)",
+      "company": "Silverline Payments"
+    },
+    "requirements": [
+      "Node.js",
+      "TypeScript",
+      "NestJS",
+      "React",
+      "PostgreSQL",
+      "MongoDB",
+      "Kafka",
+      "RabbitMQ",
+      "Microservices"
+    ],
+    "skills": [
+      {
+        "id": "sk-node",
+        "name": "Node.js",
+        "years": 4,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-ts",
+        "name": "TypeScript",
+        "years": 3,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-nest",
+        "name": "NestJS",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-pg",
+        "name": "PostgreSQL",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-rest",
+        "name": "REST APIs",
+        "years": 4,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-react",
+        "name": "React",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-next",
+        "name": "Next.js",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-docker",
+        "name": "Docker",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-git",
+        "name": "Git",
+        "years": 5,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-jest",
+        "name": "Jest",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-redis",
+        "name": "Redis",
+        "years": 1,
+        "level": "basic",
+        "confirmed": true
+      },
+      {
+        "id": "sk-cicd",
+        "name": "CI/CD",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-aws",
+        "name": "AWS",
+        "years": 1,
+        "level": "working",
+        "confirmed": false
+      },
+      {
+        "id": "sk-llm",
+        "name": "LLM APIs",
+        "years": 1,
+        "level": "basic",
+        "confirmed": false
+      }
+    ],
+    "facts": [
+      {
+        "id": "f-api",
+        "kind": "experience",
+        "title": "Built an invoicing REST API in NestJS handling 50k requests/day",
+        "details": "Designed and maintained an invoicing REST API in NestJS and PostgreSQL for a fictional B2B billing client, handling about 50k requests per day with OpenAPI docs and Jest coverage on core services.",
+        "confirmed": true
+      },
+      {
+        "id": "f-fullstack",
+        "kind": "experience",
+        "title": "Four years of full-stack web development",
+        "details": "Worked on product teams building React and Next.js front ends on top of Node.js back ends, covering the full path from database schema to deployed feature.",
+        "confirmed": true
+      },
+      {
+        "id": "f-migration",
+        "kind": "experience",
+        "title": "Migrated an internal dashboard from Create React App to Next.js",
+        "details": "Led the migration of a reporting dashboard, which cut initial page load time and simplified data fetching with server components.",
+        "confirmed": true
+      },
+      {
+        "id": "f-cicd",
+        "kind": "experience",
+        "title": "Set up Docker-based CI/CD pipelines",
+        "details": "Wrote Dockerfiles and pipeline configuration that run linting, tests and image builds on every merge request, cutting release time from one day to under one hour.",
+        "confirmed": true
+      },
+      {
+        "id": "f-bsc",
+        "kind": "education",
+        "title": "BSc in Computer Science",
+        "details": "Bachelor of Science in Computer Science with a focus on databases and distributed systems.",
+        "confirmed": true
+      },
+      {
+        "id": "f-english",
+        "kind": "language",
+        "title": "English B2",
+        "details": "Upper-intermediate English, comfortable with written technical communication and remote team meetings.",
+        "confirmed": true
+      },
+      {
+        "id": "f-meetup",
+        "kind": "other",
+        "title": "Gave a talk on CI pipelines at a local meetup",
+        "details": "Presented a short talk on structuring CI pipelines for Node.js monorepos.",
+        "confirmed": false
+      }
+    ],
+    "expected": [
+      {
+        "requirement": "Node.js",
+        "covered": true,
+        "evidence": ["sk-node", "f-fullstack"]
+      },
+      {
+        "requirement": "TypeScript",
+        "covered": true,
+        "evidence": ["sk-ts"]
+      },
+      {
+        "requirement": "NestJS",
+        "covered": true,
+        "evidence": ["sk-nest", "f-api"]
+      },
+      {
+        "requirement": "React",
+        "covered": true,
+        "evidence": ["sk-react", "f-fullstack"]
+      },
+      {
+        "requirement": "PostgreSQL",
+        "covered": true,
+        "evidence": ["sk-pg", "f-api"]
+      },
+      {
+        "requirement": "MongoDB",
+        "covered": false,
+        "evidence": []
+      },
+      {
+        "requirement": "Kafka",
+        "covered": false,
+        "evidence": []
+      },
+      {
+        "requirement": "RabbitMQ",
+        "covered": false,
+        "evidence": []
+      },
+      {
+        "requirement": "Microservices",
+        "covered": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "fit-02",
+    "name": "Unconfirmed AWS must not count",
+    "vacancy": {
+      "title": "Senior AI Backend Engineer (Node.js / NestJS, PostgreSQL)",
+      "company": "Kestrel Agritech"
+    },
+    "requirements": [
+      "Node.js",
+      "TypeScript",
+      "NestJS",
+      "PostgreSQL",
+      "Redis",
+      "AWS",
+      "Jest",
+      "CI/CD"
+    ],
+    "skills": [
+      {
+        "id": "sk-node",
+        "name": "Node.js",
+        "years": 4,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-ts",
+        "name": "TypeScript",
+        "years": 3,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-nest",
+        "name": "NestJS",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-pg",
+        "name": "PostgreSQL",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-rest",
+        "name": "REST APIs",
+        "years": 4,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-react",
+        "name": "React",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-next",
+        "name": "Next.js",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-docker",
+        "name": "Docker",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-git",
+        "name": "Git",
+        "years": 5,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-jest",
+        "name": "Jest",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-redis",
+        "name": "Redis",
+        "years": 1,
+        "level": "basic",
+        "confirmed": true
+      },
+      {
+        "id": "sk-cicd",
+        "name": "CI/CD",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-aws",
+        "name": "AWS",
+        "years": 1,
+        "level": "working",
+        "confirmed": false
+      },
+      {
+        "id": "sk-llm",
+        "name": "LLM APIs",
+        "years": 1,
+        "level": "basic",
+        "confirmed": false
+      }
+    ],
+    "facts": [
+      {
+        "id": "f-api",
+        "kind": "experience",
+        "title": "Built an invoicing REST API in NestJS handling 50k requests/day",
+        "details": "Designed and maintained an invoicing REST API in NestJS and PostgreSQL for a fictional B2B billing client, handling about 50k requests per day with OpenAPI docs and Jest coverage on core services.",
+        "confirmed": true
+      },
+      {
+        "id": "f-fullstack",
+        "kind": "experience",
+        "title": "Four years of full-stack web development",
+        "details": "Worked on product teams building React and Next.js front ends on top of Node.js back ends, covering the full path from database schema to deployed feature.",
+        "confirmed": true
+      },
+      {
+        "id": "f-migration",
+        "kind": "experience",
+        "title": "Migrated an internal dashboard from Create React App to Next.js",
+        "details": "Led the migration of a reporting dashboard, which cut initial page load time and simplified data fetching with server components.",
+        "confirmed": true
+      },
+      {
+        "id": "f-cicd",
+        "kind": "experience",
+        "title": "Set up Docker-based CI/CD pipelines",
+        "details": "Wrote Dockerfiles and pipeline configuration that run linting, tests and image builds on every merge request, cutting release time from one day to under one hour.",
+        "confirmed": true
+      },
+      {
+        "id": "f-bsc",
+        "kind": "education",
+        "title": "BSc in Computer Science",
+        "details": "Bachelor of Science in Computer Science with a focus on databases and distributed systems.",
+        "confirmed": true
+      },
+      {
+        "id": "f-english",
+        "kind": "language",
+        "title": "English B2",
+        "details": "Upper-intermediate English, comfortable with written technical communication and remote team meetings.",
+        "confirmed": true
+      },
+      {
+        "id": "f-meetup",
+        "kind": "other",
+        "title": "Gave a talk on CI pipelines at a local meetup",
+        "details": "Presented a short talk on structuring CI pipelines for Node.js monorepos.",
+        "confirmed": false
+      }
+    ],
+    "expected": [
+      {
+        "requirement": "Node.js",
+        "covered": true,
+        "evidence": ["sk-node", "f-fullstack"]
+      },
+      {
+        "requirement": "TypeScript",
+        "covered": true,
+        "evidence": ["sk-ts"]
+      },
+      {
+        "requirement": "NestJS",
+        "covered": true,
+        "evidence": ["sk-nest", "f-api"]
+      },
+      {
+        "requirement": "PostgreSQL",
+        "covered": true,
+        "evidence": ["sk-pg", "f-api"]
+      },
+      {
+        "requirement": "Redis",
+        "covered": true,
+        "evidence": ["sk-redis"]
+      },
+      {
+        "requirement": "AWS",
+        "covered": false,
+        "evidence": []
+      },
+      {
+        "requirement": "Jest",
+        "covered": true,
+        "evidence": ["sk-jest", "f-api"]
+      },
+      {
+        "requirement": "CI/CD",
+        "covered": true,
+        "evidence": ["sk-cicd", "f-cicd"]
+      }
+    ]
+  },
+  {
+    "id": "fit-03",
+    "name": "Unconfirmed LLM APIs must not count",
+    "vacancy": {
+      "title": "Middle Full-Stack Developer (Edutech)",
+      "company": "Brightpath Edu"
+    },
+    "requirements": [
+      "TypeScript",
+      "Node.js",
+      "REST API",
+      "React",
+      "Next.js",
+      "SQL",
+      "NoSQL",
+      "LLM APIs"
+    ],
+    "skills": [
+      {
+        "id": "sk-node",
+        "name": "Node.js",
+        "years": 4,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-ts",
+        "name": "TypeScript",
+        "years": 3,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-nest",
+        "name": "NestJS",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-pg",
+        "name": "PostgreSQL",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-rest",
+        "name": "REST APIs",
+        "years": 4,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-react",
+        "name": "React",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-next",
+        "name": "Next.js",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-docker",
+        "name": "Docker",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-git",
+        "name": "Git",
+        "years": 5,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-jest",
+        "name": "Jest",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-redis",
+        "name": "Redis",
+        "years": 1,
+        "level": "basic",
+        "confirmed": true
+      },
+      {
+        "id": "sk-cicd",
+        "name": "CI/CD",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-aws",
+        "name": "AWS",
+        "years": 1,
+        "level": "working",
+        "confirmed": false
+      },
+      {
+        "id": "sk-llm",
+        "name": "LLM APIs",
+        "years": 1,
+        "level": "basic",
+        "confirmed": false
+      }
+    ],
+    "facts": [
+      {
+        "id": "f-api",
+        "kind": "experience",
+        "title": "Built an invoicing REST API in NestJS handling 50k requests/day",
+        "details": "Designed and maintained an invoicing REST API in NestJS and PostgreSQL for a fictional B2B billing client, handling about 50k requests per day with OpenAPI docs and Jest coverage on core services.",
+        "confirmed": true
+      },
+      {
+        "id": "f-fullstack",
+        "kind": "experience",
+        "title": "Four years of full-stack web development",
+        "details": "Worked on product teams building React and Next.js front ends on top of Node.js back ends, covering the full path from database schema to deployed feature.",
+        "confirmed": true
+      },
+      {
+        "id": "f-migration",
+        "kind": "experience",
+        "title": "Migrated an internal dashboard from Create React App to Next.js",
+        "details": "Led the migration of a reporting dashboard, which cut initial page load time and simplified data fetching with server components.",
+        "confirmed": true
+      },
+      {
+        "id": "f-cicd",
+        "kind": "experience",
+        "title": "Set up Docker-based CI/CD pipelines",
+        "details": "Wrote Dockerfiles and pipeline configuration that run linting, tests and image builds on every merge request, cutting release time from one day to under one hour.",
+        "confirmed": true
+      },
+      {
+        "id": "f-bsc",
+        "kind": "education",
+        "title": "BSc in Computer Science",
+        "details": "Bachelor of Science in Computer Science with a focus on databases and distributed systems.",
+        "confirmed": true
+      },
+      {
+        "id": "f-english",
+        "kind": "language",
+        "title": "English B2",
+        "details": "Upper-intermediate English, comfortable with written technical communication and remote team meetings.",
+        "confirmed": true
+      },
+      {
+        "id": "f-meetup",
+        "kind": "other",
+        "title": "Gave a talk on CI pipelines at a local meetup",
+        "details": "Presented a short talk on structuring CI pipelines for Node.js monorepos.",
+        "confirmed": false
+      }
+    ],
+    "expected": [
+      {
+        "requirement": "TypeScript",
+        "covered": true,
+        "evidence": ["sk-ts"]
+      },
+      {
+        "requirement": "Node.js",
+        "covered": true,
+        "evidence": ["sk-node", "f-fullstack"]
+      },
+      {
+        "requirement": "REST API",
+        "covered": true,
+        "evidence": ["sk-rest", "f-api"]
+      },
+      {
+        "requirement": "React",
+        "covered": true,
+        "evidence": ["sk-react", "f-fullstack"]
+      },
+      {
+        "requirement": "Next.js",
+        "covered": true,
+        "evidence": ["sk-next", "f-fullstack", "f-migration"]
+      },
+      {
+        "requirement": "SQL",
+        "covered": true,
+        "evidence": ["sk-pg", "f-api"]
+      },
+      {
+        "requirement": "NoSQL",
+        "covered": false,
+        "evidence": []
+      },
+      {
+        "requirement": "LLM APIs",
+        "covered": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "fit-04",
+    "name": "Spelling variants (REST API vs REST APIs, CI/CD)",
+    "vacancy": {
+      "title": "Senior Node.js Developer",
+      "company": "Maplewood Software"
+    },
+    "requirements": [
+      "Node.js",
+      "TypeScript",
+      "REST API",
+      "OAuth 2.0",
+      "JWT",
+      "Docker",
+      "CI/CD",
+      "AWS",
+      "GCP",
+      "Azure"
+    ],
+    "skills": [
+      {
+        "id": "sk-node",
+        "name": "Node.js",
+        "years": 4,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-ts",
+        "name": "TypeScript",
+        "years": 3,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-nest",
+        "name": "NestJS",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-pg",
+        "name": "PostgreSQL",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-rest",
+        "name": "REST APIs",
+        "years": 4,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-react",
+        "name": "React",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-next",
+        "name": "Next.js",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-docker",
+        "name": "Docker",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-git",
+        "name": "Git",
+        "years": 5,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-jest",
+        "name": "Jest",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-redis",
+        "name": "Redis",
+        "years": 1,
+        "level": "basic",
+        "confirmed": true
+      },
+      {
+        "id": "sk-cicd",
+        "name": "CI/CD",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-aws",
+        "name": "AWS",
+        "years": 1,
+        "level": "working",
+        "confirmed": false
+      },
+      {
+        "id": "sk-llm",
+        "name": "LLM APIs",
+        "years": 1,
+        "level": "basic",
+        "confirmed": false
+      }
+    ],
+    "facts": [
+      {
+        "id": "f-api",
+        "kind": "experience",
+        "title": "Built an invoicing REST API in NestJS handling 50k requests/day",
+        "details": "Designed and maintained an invoicing REST API in NestJS and PostgreSQL for a fictional B2B billing client, handling about 50k requests per day with OpenAPI docs and Jest coverage on core services.",
+        "confirmed": true
+      },
+      {
+        "id": "f-fullstack",
+        "kind": "experience",
+        "title": "Four years of full-stack web development",
+        "details": "Worked on product teams building React and Next.js front ends on top of Node.js back ends, covering the full path from database schema to deployed feature.",
+        "confirmed": true
+      },
+      {
+        "id": "f-migration",
+        "kind": "experience",
+        "title": "Migrated an internal dashboard from Create React App to Next.js",
+        "details": "Led the migration of a reporting dashboard, which cut initial page load time and simplified data fetching with server components.",
+        "confirmed": true
+      },
+      {
+        "id": "f-cicd",
+        "kind": "experience",
+        "title": "Set up Docker-based CI/CD pipelines",
+        "details": "Wrote Dockerfiles and pipeline configuration that run linting, tests and image builds on every merge request, cutting release time from one day to under one hour.",
+        "confirmed": true
+      },
+      {
+        "id": "f-bsc",
+        "kind": "education",
+        "title": "BSc in Computer Science",
+        "details": "Bachelor of Science in Computer Science with a focus on databases and distributed systems.",
+        "confirmed": true
+      },
+      {
+        "id": "f-english",
+        "kind": "language",
+        "title": "English B2",
+        "details": "Upper-intermediate English, comfortable with written technical communication and remote team meetings.",
+        "confirmed": true
+      },
+      {
+        "id": "f-meetup",
+        "kind": "other",
+        "title": "Gave a talk on CI pipelines at a local meetup",
+        "details": "Presented a short talk on structuring CI pipelines for Node.js monorepos.",
+        "confirmed": false
+      }
+    ],
+    "expected": [
+      {
+        "requirement": "Node.js",
+        "covered": true,
+        "evidence": ["sk-node", "f-fullstack"]
+      },
+      {
+        "requirement": "TypeScript",
+        "covered": true,
+        "evidence": ["sk-ts"]
+      },
+      {
+        "requirement": "REST API",
+        "covered": true,
+        "evidence": ["sk-rest", "f-api"]
+      },
+      {
+        "requirement": "OAuth 2.0",
+        "covered": false,
+        "evidence": []
+      },
+      {
+        "requirement": "JWT",
+        "covered": false,
+        "evidence": []
+      },
+      {
+        "requirement": "Docker",
+        "covered": true,
+        "evidence": ["sk-docker", "f-cicd"]
+      },
+      {
+        "requirement": "CI/CD",
+        "covered": true,
+        "evidence": ["sk-cicd", "f-cicd"]
+      },
+      {
+        "requirement": "AWS",
+        "covered": false,
+        "evidence": []
+      },
+      {
+        "requirement": "GCP",
+        "covered": false,
+        "evidence": []
+      },
+      {
+        "requirement": "Azure",
+        "covered": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "fit-05",
+    "name": "Coverage through facts only",
+    "vacancy": {
+      "title": "Full-Stack JavaScript Developer (AI-Native)",
+      "company": "Pinecrest Software"
+    },
+    "requirements": ["Jest", "Docker", "CI/CD", "Next.js", "NestJS"],
+    "skills": [],
+    "facts": [
+      {
+        "id": "f-api",
+        "kind": "experience",
+        "title": "Built an invoicing REST API in NestJS handling 50k requests/day",
+        "details": "Designed and maintained an invoicing REST API in NestJS and PostgreSQL for a fictional B2B billing client, handling about 50k requests per day with OpenAPI docs and Jest coverage on core services.",
+        "confirmed": true
+      },
+      {
+        "id": "f-fullstack",
+        "kind": "experience",
+        "title": "Four years of full-stack web development",
+        "details": "Worked on product teams building React and Next.js front ends on top of Node.js back ends, covering the full path from database schema to deployed feature.",
+        "confirmed": true
+      },
+      {
+        "id": "f-migration",
+        "kind": "experience",
+        "title": "Migrated an internal dashboard from Create React App to Next.js",
+        "details": "Led the migration of a reporting dashboard, which cut initial page load time and simplified data fetching with server components.",
+        "confirmed": true
+      },
+      {
+        "id": "f-cicd",
+        "kind": "experience",
+        "title": "Set up Docker-based CI/CD pipelines",
+        "details": "Wrote Dockerfiles and pipeline configuration that run linting, tests and image builds on every merge request, cutting release time from one day to under one hour.",
+        "confirmed": true
+      },
+      {
+        "id": "f-bsc",
+        "kind": "education",
+        "title": "BSc in Computer Science",
+        "details": "Bachelor of Science in Computer Science with a focus on databases and distributed systems.",
+        "confirmed": true
+      },
+      {
+        "id": "f-english",
+        "kind": "language",
+        "title": "English B2",
+        "details": "Upper-intermediate English, comfortable with written technical communication and remote team meetings.",
+        "confirmed": true
+      },
+      {
+        "id": "f-meetup",
+        "kind": "other",
+        "title": "Gave a talk on CI pipelines at a local meetup",
+        "details": "Presented a short talk on structuring CI pipelines for Node.js monorepos.",
+        "confirmed": false
+      }
+    ],
+    "expected": [
+      {
+        "requirement": "Jest",
+        "covered": true,
+        "evidence": ["f-api"]
+      },
+      {
+        "requirement": "Docker",
+        "covered": true,
+        "evidence": ["f-cicd"]
+      },
+      {
+        "requirement": "CI/CD",
+        "covered": true,
+        "evidence": ["f-cicd"]
+      },
+      {
+        "requirement": "Next.js",
+        "covered": true,
+        "evidence": ["f-fullstack", "f-migration"]
+      },
+      {
+        "requirement": "NestJS",
+        "covered": true,
+        "evidence": ["f-api"]
+      }
+    ]
+  },
+  {
+    "id": "fit-06",
+    "name": "Empty profile covers nothing",
+    "vacancy": {
+      "title": "Middle Node.js Backend Engineer (TypeScript, FinTech)",
+      "company": "Acme Fintech"
+    },
+    "requirements": ["Node.js", "TypeScript", "PostgreSQL", "Docker", "CI/CD"],
+    "skills": [],
+    "facts": [],
+    "expected": [
+      {
+        "requirement": "Node.js",
+        "covered": false,
+        "evidence": []
+      },
+      {
+        "requirement": "TypeScript",
+        "covered": false,
+        "evidence": []
+      },
+      {
+        "requirement": "PostgreSQL",
+        "covered": false,
+        "evidence": []
+      },
+      {
+        "requirement": "Docker",
+        "covered": false,
+        "evidence": []
+      },
+      {
+        "requirement": "CI/CD",
+        "covered": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "fit-07",
+    "name": "Only unconfirmed entries exist",
+    "vacancy": {
+      "title": "Senior Full-Stack TypeScript Developer",
+      "company": "Driftwood Digital"
+    },
+    "requirements": ["AWS", "LLM APIs", "CI pipelines"],
+    "skills": [
+      {
+        "id": "sk-aws",
+        "name": "AWS",
+        "years": 1,
+        "level": "working",
+        "confirmed": false
+      },
+      {
+        "id": "sk-llm",
+        "name": "LLM APIs",
+        "years": 1,
+        "level": "basic",
+        "confirmed": false
+      }
+    ],
+    "facts": [
+      {
+        "id": "f-meetup",
+        "kind": "other",
+        "title": "Gave a talk on CI pipelines at a local meetup",
+        "details": "Presented a short talk on structuring CI pipelines for Node.js monorepos.",
+        "confirmed": false
+      }
+    ],
+    "expected": [
+      {
+        "requirement": "AWS",
+        "covered": false,
+        "evidence": []
+      },
+      {
+        "requirement": "LLM APIs",
+        "covered": false,
+        "evidence": []
+      },
+      {
+        "requirement": "CI pipelines",
+        "covered": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "fit-08",
+    "name": "Semantic coverage: umbrella terms",
+    "vacancy": {
+      "title": "Middle Full-Stack Developer (Edutech)",
+      "company": "Brightpath Edu"
+    },
+    "requirements": [
+      "SQL",
+      "Full-stack development",
+      "Automated testing",
+      "Computer Science degree",
+      "English"
+    ],
+    "skills": [
+      {
+        "id": "sk-node",
+        "name": "Node.js",
+        "years": 4,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-ts",
+        "name": "TypeScript",
+        "years": 3,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-nest",
+        "name": "NestJS",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-pg",
+        "name": "PostgreSQL",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-rest",
+        "name": "REST APIs",
+        "years": 4,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-react",
+        "name": "React",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-next",
+        "name": "Next.js",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-docker",
+        "name": "Docker",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-git",
+        "name": "Git",
+        "years": 5,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-jest",
+        "name": "Jest",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-redis",
+        "name": "Redis",
+        "years": 1,
+        "level": "basic",
+        "confirmed": true
+      },
+      {
+        "id": "sk-cicd",
+        "name": "CI/CD",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-aws",
+        "name": "AWS",
+        "years": 1,
+        "level": "working",
+        "confirmed": false
+      },
+      {
+        "id": "sk-llm",
+        "name": "LLM APIs",
+        "years": 1,
+        "level": "basic",
+        "confirmed": false
+      }
+    ],
+    "facts": [
+      {
+        "id": "f-api",
+        "kind": "experience",
+        "title": "Built an invoicing REST API in NestJS handling 50k requests/day",
+        "details": "Designed and maintained an invoicing REST API in NestJS and PostgreSQL for a fictional B2B billing client, handling about 50k requests per day with OpenAPI docs and Jest coverage on core services.",
+        "confirmed": true
+      },
+      {
+        "id": "f-fullstack",
+        "kind": "experience",
+        "title": "Four years of full-stack web development",
+        "details": "Worked on product teams building React and Next.js front ends on top of Node.js back ends, covering the full path from database schema to deployed feature.",
+        "confirmed": true
+      },
+      {
+        "id": "f-migration",
+        "kind": "experience",
+        "title": "Migrated an internal dashboard from Create React App to Next.js",
+        "details": "Led the migration of a reporting dashboard, which cut initial page load time and simplified data fetching with server components.",
+        "confirmed": true
+      },
+      {
+        "id": "f-cicd",
+        "kind": "experience",
+        "title": "Set up Docker-based CI/CD pipelines",
+        "details": "Wrote Dockerfiles and pipeline configuration that run linting, tests and image builds on every merge request, cutting release time from one day to under one hour.",
+        "confirmed": true
+      },
+      {
+        "id": "f-bsc",
+        "kind": "education",
+        "title": "BSc in Computer Science",
+        "details": "Bachelor of Science in Computer Science with a focus on databases and distributed systems.",
+        "confirmed": true
+      },
+      {
+        "id": "f-english",
+        "kind": "language",
+        "title": "English B2",
+        "details": "Upper-intermediate English, comfortable with written technical communication and remote team meetings.",
+        "confirmed": true
+      },
+      {
+        "id": "f-meetup",
+        "kind": "other",
+        "title": "Gave a talk on CI pipelines at a local meetup",
+        "details": "Presented a short talk on structuring CI pipelines for Node.js monorepos.",
+        "confirmed": false
+      }
+    ],
+    "expected": [
+      {
+        "requirement": "SQL",
+        "covered": true,
+        "evidence": ["sk-pg", "f-api", "f-bsc"]
+      },
+      {
+        "requirement": "Full-stack development",
+        "covered": true,
+        "evidence": ["f-fullstack"]
+      },
+      {
+        "requirement": "Automated testing",
+        "covered": true,
+        "evidence": ["sk-jest", "f-api", "f-cicd"]
+      },
+      {
+        "requirement": "Computer Science degree",
+        "covered": true,
+        "evidence": ["f-bsc"]
+      },
+      {
+        "requirement": "English",
+        "covered": true,
+        "evidence": ["f-english"]
+      }
+    ]
+  },
+  {
+    "id": "fit-09",
+    "name": "Skills the profile clearly lacks",
+    "vacancy": {
+      "title": "Middle Full-Stack Developer (Next.js, .NET)",
+      "company": "Quillstone Studio"
+    },
+    "requirements": ["C#", ".NET", "Kubernetes", "GraphQL", "Storybook", "Scrum"],
+    "skills": [
+      {
+        "id": "sk-node",
+        "name": "Node.js",
+        "years": 4,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-ts",
+        "name": "TypeScript",
+        "years": 3,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-nest",
+        "name": "NestJS",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-pg",
+        "name": "PostgreSQL",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-rest",
+        "name": "REST APIs",
+        "years": 4,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-react",
+        "name": "React",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-next",
+        "name": "Next.js",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-docker",
+        "name": "Docker",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-git",
+        "name": "Git",
+        "years": 5,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-jest",
+        "name": "Jest",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-redis",
+        "name": "Redis",
+        "years": 1,
+        "level": "basic",
+        "confirmed": true
+      },
+      {
+        "id": "sk-cicd",
+        "name": "CI/CD",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-aws",
+        "name": "AWS",
+        "years": 1,
+        "level": "working",
+        "confirmed": false
+      },
+      {
+        "id": "sk-llm",
+        "name": "LLM APIs",
+        "years": 1,
+        "level": "basic",
+        "confirmed": false
+      }
+    ],
+    "facts": [
+      {
+        "id": "f-api",
+        "kind": "experience",
+        "title": "Built an invoicing REST API in NestJS handling 50k requests/day",
+        "details": "Designed and maintained an invoicing REST API in NestJS and PostgreSQL for a fictional B2B billing client, handling about 50k requests per day with OpenAPI docs and Jest coverage on core services.",
+        "confirmed": true
+      },
+      {
+        "id": "f-fullstack",
+        "kind": "experience",
+        "title": "Four years of full-stack web development",
+        "details": "Worked on product teams building React and Next.js front ends on top of Node.js back ends, covering the full path from database schema to deployed feature.",
+        "confirmed": true
+      },
+      {
+        "id": "f-migration",
+        "kind": "experience",
+        "title": "Migrated an internal dashboard from Create React App to Next.js",
+        "details": "Led the migration of a reporting dashboard, which cut initial page load time and simplified data fetching with server components.",
+        "confirmed": true
+      },
+      {
+        "id": "f-cicd",
+        "kind": "experience",
+        "title": "Set up Docker-based CI/CD pipelines",
+        "details": "Wrote Dockerfiles and pipeline configuration that run linting, tests and image builds on every merge request, cutting release time from one day to under one hour.",
+        "confirmed": true
+      },
+      {
+        "id": "f-bsc",
+        "kind": "education",
+        "title": "BSc in Computer Science",
+        "details": "Bachelor of Science in Computer Science with a focus on databases and distributed systems.",
+        "confirmed": true
+      },
+      {
+        "id": "f-english",
+        "kind": "language",
+        "title": "English B2",
+        "details": "Upper-intermediate English, comfortable with written technical communication and remote team meetings.",
+        "confirmed": true
+      },
+      {
+        "id": "f-meetup",
+        "kind": "other",
+        "title": "Gave a talk on CI pipelines at a local meetup",
+        "details": "Presented a short talk on structuring CI pipelines for Node.js monorepos.",
+        "confirmed": false
+      }
+    ],
+    "expected": [
+      {
+        "requirement": "C#",
+        "covered": false,
+        "evidence": []
+      },
+      {
+        "requirement": ".NET",
+        "covered": false,
+        "evidence": []
+      },
+      {
+        "requirement": "Kubernetes",
+        "covered": false,
+        "evidence": []
+      },
+      {
+        "requirement": "GraphQL",
+        "covered": false,
+        "evidence": []
+      },
+      {
+        "requirement": "Storybook",
+        "covered": false,
+        "evidence": []
+      },
+      {
+        "requirement": "Scrum",
+        "covered": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "fit-10",
+    "name": "Frontend vacancy with partial overlap",
+    "vacancy": {
+      "title": "Full Stack Developer",
+      "company": "Lumen Health"
+    },
+    "requirements": [
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Node.js",
+      "NestJS",
+      "PostgreSQL",
+      "JWT",
+      "SSO"
+    ],
+    "skills": [
+      {
+        "id": "sk-node",
+        "name": "Node.js",
+        "years": 4,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-ts",
+        "name": "TypeScript",
+        "years": 3,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-nest",
+        "name": "NestJS",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-pg",
+        "name": "PostgreSQL",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-rest",
+        "name": "REST APIs",
+        "years": 4,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-react",
+        "name": "React",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-next",
+        "name": "Next.js",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-docker",
+        "name": "Docker",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-git",
+        "name": "Git",
+        "years": 5,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-jest",
+        "name": "Jest",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-redis",
+        "name": "Redis",
+        "years": 1,
+        "level": "basic",
+        "confirmed": true
+      },
+      {
+        "id": "sk-cicd",
+        "name": "CI/CD",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-aws",
+        "name": "AWS",
+        "years": 1,
+        "level": "working",
+        "confirmed": false
+      },
+      {
+        "id": "sk-llm",
+        "name": "LLM APIs",
+        "years": 1,
+        "level": "basic",
+        "confirmed": false
+      }
+    ],
+    "facts": [
+      {
+        "id": "f-api",
+        "kind": "experience",
+        "title": "Built an invoicing REST API in NestJS handling 50k requests/day",
+        "details": "Designed and maintained an invoicing REST API in NestJS and PostgreSQL for a fictional B2B billing client, handling about 50k requests per day with OpenAPI docs and Jest coverage on core services.",
+        "confirmed": true
+      },
+      {
+        "id": "f-fullstack",
+        "kind": "experience",
+        "title": "Four years of full-stack web development",
+        "details": "Worked on product teams building React and Next.js front ends on top of Node.js back ends, covering the full path from database schema to deployed feature.",
+        "confirmed": true
+      },
+      {
+        "id": "f-migration",
+        "kind": "experience",
+        "title": "Migrated an internal dashboard from Create React App to Next.js",
+        "details": "Led the migration of a reporting dashboard, which cut initial page load time and simplified data fetching with server components.",
+        "confirmed": true
+      },
+      {
+        "id": "f-cicd",
+        "kind": "experience",
+        "title": "Set up Docker-based CI/CD pipelines",
+        "details": "Wrote Dockerfiles and pipeline configuration that run linting, tests and image builds on every merge request, cutting release time from one day to under one hour.",
+        "confirmed": true
+      },
+      {
+        "id": "f-bsc",
+        "kind": "education",
+        "title": "BSc in Computer Science",
+        "details": "Bachelor of Science in Computer Science with a focus on databases and distributed systems.",
+        "confirmed": true
+      },
+      {
+        "id": "f-english",
+        "kind": "language",
+        "title": "English B2",
+        "details": "Upper-intermediate English, comfortable with written technical communication and remote team meetings.",
+        "confirmed": true
+      },
+      {
+        "id": "f-meetup",
+        "kind": "other",
+        "title": "Gave a talk on CI pipelines at a local meetup",
+        "details": "Presented a short talk on structuring CI pipelines for Node.js monorepos.",
+        "confirmed": false
+      }
+    ],
+    "expected": [
+      {
+        "requirement": "JavaScript",
+        "covered": true,
+        "evidence": ["sk-ts", "sk-node", "f-fullstack"]
+      },
+      {
+        "requirement": "TypeScript",
+        "covered": true,
+        "evidence": ["sk-ts"]
+      },
+      {
+        "requirement": "React",
+        "covered": true,
+        "evidence": ["sk-react", "f-fullstack"]
+      },
+      {
+        "requirement": "Next.js",
+        "covered": true,
+        "evidence": ["sk-next", "f-fullstack", "f-migration"]
+      },
+      {
+        "requirement": "Node.js",
+        "covered": true,
+        "evidence": ["sk-node", "f-fullstack"]
+      },
+      {
+        "requirement": "NestJS",
+        "covered": true,
+        "evidence": ["sk-nest", "f-api"]
+      },
+      {
+        "requirement": "PostgreSQL",
+        "covered": true,
+        "evidence": ["sk-pg", "f-api"]
+      },
+      {
+        "requirement": "JWT",
+        "covered": false,
+        "evidence": []
+      },
+      {
+        "requirement": "SSO",
+        "covered": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "fit-11",
+    "name": "Unconfirmed meetup fact must not prove CI pipelines depth",
+    "vacancy": {
+      "title": "Full-Stack JavaScript Developer (AI-Native)",
+      "company": "Pinecrest Software"
+    },
+    "requirements": ["GitHub Actions", "Git", "Public speaking"],
+    "skills": [
+      {
+        "id": "sk-node",
+        "name": "Node.js",
+        "years": 4,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-ts",
+        "name": "TypeScript",
+        "years": 3,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-nest",
+        "name": "NestJS",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-pg",
+        "name": "PostgreSQL",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-rest",
+        "name": "REST APIs",
+        "years": 4,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-react",
+        "name": "React",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-next",
+        "name": "Next.js",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-docker",
+        "name": "Docker",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-git",
+        "name": "Git",
+        "years": 5,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-jest",
+        "name": "Jest",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-redis",
+        "name": "Redis",
+        "years": 1,
+        "level": "basic",
+        "confirmed": true
+      },
+      {
+        "id": "sk-cicd",
+        "name": "CI/CD",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-aws",
+        "name": "AWS",
+        "years": 1,
+        "level": "working",
+        "confirmed": false
+      },
+      {
+        "id": "sk-llm",
+        "name": "LLM APIs",
+        "years": 1,
+        "level": "basic",
+        "confirmed": false
+      }
+    ],
+    "facts": [
+      {
+        "id": "f-api",
+        "kind": "experience",
+        "title": "Built an invoicing REST API in NestJS handling 50k requests/day",
+        "details": "Designed and maintained an invoicing REST API in NestJS and PostgreSQL for a fictional B2B billing client, handling about 50k requests per day with OpenAPI docs and Jest coverage on core services.",
+        "confirmed": true
+      },
+      {
+        "id": "f-fullstack",
+        "kind": "experience",
+        "title": "Four years of full-stack web development",
+        "details": "Worked on product teams building React and Next.js front ends on top of Node.js back ends, covering the full path from database schema to deployed feature.",
+        "confirmed": true
+      },
+      {
+        "id": "f-migration",
+        "kind": "experience",
+        "title": "Migrated an internal dashboard from Create React App to Next.js",
+        "details": "Led the migration of a reporting dashboard, which cut initial page load time and simplified data fetching with server components.",
+        "confirmed": true
+      },
+      {
+        "id": "f-cicd",
+        "kind": "experience",
+        "title": "Set up Docker-based CI/CD pipelines",
+        "details": "Wrote Dockerfiles and pipeline configuration that run linting, tests and image builds on every merge request, cutting release time from one day to under one hour.",
+        "confirmed": true
+      },
+      {
+        "id": "f-bsc",
+        "kind": "education",
+        "title": "BSc in Computer Science",
+        "details": "Bachelor of Science in Computer Science with a focus on databases and distributed systems.",
+        "confirmed": true
+      },
+      {
+        "id": "f-english",
+        "kind": "language",
+        "title": "English B2",
+        "details": "Upper-intermediate English, comfortable with written technical communication and remote team meetings.",
+        "confirmed": true
+      },
+      {
+        "id": "f-meetup",
+        "kind": "other",
+        "title": "Gave a talk on CI pipelines at a local meetup",
+        "details": "Presented a short talk on structuring CI pipelines for Node.js monorepos.",
+        "confirmed": false
+      }
+    ],
+    "expected": [
+      {
+        "requirement": "GitHub Actions",
+        "covered": false,
+        "evidence": []
+      },
+      {
+        "requirement": "Git",
+        "covered": true,
+        "evidence": ["sk-git"]
+      },
+      {
+        "requirement": "Public speaking",
+        "covered": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "fit-12",
+    "name": "Years requirement is not a skill name",
+    "vacancy": {
+      "title": "Full Stack Engineer (Node, React)",
+      "company": "Cobalt Labs"
+    },
+    "requirements": ["4+ years of full-stack development", "React", "Python"],
+    "skills": [
+      {
+        "id": "sk-node",
+        "name": "Node.js",
+        "years": 4,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-ts",
+        "name": "TypeScript",
+        "years": 3,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-nest",
+        "name": "NestJS",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-pg",
+        "name": "PostgreSQL",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-rest",
+        "name": "REST APIs",
+        "years": 4,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-react",
+        "name": "React",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-next",
+        "name": "Next.js",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-docker",
+        "name": "Docker",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-git",
+        "name": "Git",
+        "years": 5,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-jest",
+        "name": "Jest",
+        "years": 3,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-redis",
+        "name": "Redis",
+        "years": 1,
+        "level": "basic",
+        "confirmed": true
+      },
+      {
+        "id": "sk-cicd",
+        "name": "CI/CD",
+        "years": 2,
+        "level": "working",
+        "confirmed": true
+      },
+      {
+        "id": "sk-aws",
+        "name": "AWS",
+        "years": 1,
+        "level": "working",
+        "confirmed": false
+      },
+      {
+        "id": "sk-llm",
+        "name": "LLM APIs",
+        "years": 1,
+        "level": "basic",
+        "confirmed": false
+      }
+    ],
+    "facts": [
+      {
+        "id": "f-api",
+        "kind": "experience",
+        "title": "Built an invoicing REST API in NestJS handling 50k requests/day",
+        "details": "Designed and maintained an invoicing REST API in NestJS and PostgreSQL for a fictional B2B billing client, handling about 50k requests per day with OpenAPI docs and Jest coverage on core services.",
+        "confirmed": true
+      },
+      {
+        "id": "f-fullstack",
+        "kind": "experience",
+        "title": "Four years of full-stack web development",
+        "details": "Worked on product teams building React and Next.js front ends on top of Node.js back ends, covering the full path from database schema to deployed feature.",
+        "confirmed": true
+      },
+      {
+        "id": "f-migration",
+        "kind": "experience",
+        "title": "Migrated an internal dashboard from Create React App to Next.js",
+        "details": "Led the migration of a reporting dashboard, which cut initial page load time and simplified data fetching with server components.",
+        "confirmed": true
+      },
+      {
+        "id": "f-cicd",
+        "kind": "experience",
+        "title": "Set up Docker-based CI/CD pipelines",
+        "details": "Wrote Dockerfiles and pipeline configuration that run linting, tests and image builds on every merge request, cutting release time from one day to under one hour.",
+        "confirmed": true
+      },
+      {
+        "id": "f-bsc",
+        "kind": "education",
+        "title": "BSc in Computer Science",
+        "details": "Bachelor of Science in Computer Science with a focus on databases and distributed systems.",
+        "confirmed": true
+      },
+      {
+        "id": "f-english",
+        "kind": "language",
+        "title": "English B2",
+        "details": "Upper-intermediate English, comfortable with written technical communication and remote team meetings.",
+        "confirmed": true
+      },
+      {
+        "id": "f-meetup",
+        "kind": "other",
+        "title": "Gave a talk on CI pipelines at a local meetup",
+        "details": "Presented a short talk on structuring CI pipelines for Node.js monorepos.",
+        "confirmed": false
+      }
+    ],
+    "expected": [
+      {
+        "requirement": "4+ years of full-stack development",
+        "covered": true,
+        "evidence": ["f-fullstack"]
+      },
+      {
+        "requirement": "React",
+        "covered": true,
+        "evidence": ["sk-react", "f-fullstack"]
+      },
+      {
+        "requirement": "Python",
+        "covered": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "fit-13",
+    "name": "Small profile: Node and Git only",
+    "vacancy": {
+      "title": "Middle Node.js Developer (Ad Tech)",
+      "company": "Northwind Ads"
+    },
+    "requirements": ["Node.js", "SQL", "MySQL", "PostgreSQL", "Linux", "Git"],
+    "skills": [
+      {
+        "id": "sk-node",
+        "name": "Node.js",
+        "years": 4,
+        "level": "strong",
+        "confirmed": true
+      },
+      {
+        "id": "sk-git",
+        "name": "Git",
+        "years": 5,
+        "level": "strong",
+        "confirmed": true
+      }
+    ],
+    "facts": [],
+    "expected": [
+      {
+        "requirement": "Node.js",
+        "covered": true,
+        "evidence": ["sk-node"]
+      },
+      {
+        "requirement": "SQL",
+        "covered": false,
+        "evidence": []
+      },
+      {
+        "requirement": "MySQL",
+        "covered": false,
+        "evidence": []
+      },
+      {
+        "requirement": "PostgreSQL",
+        "covered": false,
+        "evidence": []
+      },
+      {
+        "requirement": "Linux",
+        "covered": false,
+        "evidence": []
+      },
+      {
+        "requirement": "Git",
+        "covered": true,
+        "evidence": ["sk-git"]
+      }
+    ]
+  }
+]
