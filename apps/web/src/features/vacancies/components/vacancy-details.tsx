@@ -61,15 +61,22 @@ export async function VacancyDetails({ id, tab }: { id: string; tab?: string }) 
 
       {active === 'fit' && (
         <>
-          <Section title="requirements">
-            <RequirementsPanel vacancyId={vacancy.id} />
-          </Section>
-          <Section title="the fit analysis">
-            <AnalysisPanel vacancyId={vacancy.id} />
-          </Section>
-          <Section title="cover letters">
-            <CoverLetterPanel vacancyId={vacancy.id} />
-          </Section>
+          {/* the anchors sit outside the Suspense boundaries so a #hash link finds them at once */}
+          <div id="requirements" className="scroll-mt-4">
+            <Section title="requirements">
+              <RequirementsPanel vacancyId={vacancy.id} />
+            </Section>
+          </div>
+          <div id="analysis" className="scroll-mt-4">
+            <Section title="the fit analysis">
+              <AnalysisPanel vacancyId={vacancy.id} />
+            </Section>
+          </div>
+          <div id="cover-letters" className="scroll-mt-4">
+            <Section title="cover letters">
+              <CoverLetterPanel vacancyId={vacancy.id} />
+            </Section>
+          </div>
         </>
       )}
 
