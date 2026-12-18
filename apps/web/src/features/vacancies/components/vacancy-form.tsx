@@ -17,11 +17,11 @@ export function VacancyForm() {
         <Input name="company" placeholder="Company" required />
       </div>
       <Input name="url" type="url" placeholder="Link to the posting (optional)" />
-      <div className="flex gap-2">
-        <Button variant="primary">Save</Button>
+      <div className="flex justify-end gap-2">
         <ButtonLink href="/" size="md">
           Cancel
         </ButtonLink>
+        <Button variant="primary">Save</Button>
       </div>
     </form>
   );
