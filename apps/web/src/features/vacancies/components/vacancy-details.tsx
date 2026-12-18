@@ -3,6 +3,7 @@ import { ButtonLink } from '@/components/ui/button';
 import { Card } from '@/components/ui/page';
 import { getVacancy } from '../api';
 import { Section } from './section';
+import { VacancyDelete } from './vacancy-delete';
 import { VacancyTabs, parseTab } from './vacancy-tabs';
 import {
   AnalysisPanel,
@@ -21,7 +22,10 @@ export async function VacancyDetails({ id, tab }: { id: string; tab?: string }) 
 
   return (
     <div className="space-y-6">
-      <ButtonLink href="/">← All vacancies</ButtonLink>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <ButtonLink href="/">← All vacancies</ButtonLink>
+        <VacancyDelete id={vacancy.id} />
+      </div>
 
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-3">

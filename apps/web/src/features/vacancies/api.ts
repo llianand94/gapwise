@@ -23,3 +23,7 @@ export function createVacancy(input: {
 }) {
   return apiFetch<Vacancy>('/vacancies', { method: 'POST', body: input });
 }
+
+export function deleteVacancy(id: string) {
+  return apiFetch<void>(`/vacancies/${id}`, { method: 'DELETE' });
+}
