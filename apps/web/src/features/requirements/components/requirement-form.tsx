@@ -13,7 +13,10 @@ export function RequirementForm({ vacancyId }: { vacancyId: string }) {
   );
 
   return (
-    <form action={submit} className="flex flex-wrap items-center gap-2">
+    <form
+      action={submit}
+      className="flex flex-wrap items-center gap-2 border-t border-slate-200 pt-3"
+    >
       <input type="hidden" name="vacancyId" value={vacancyId} />
       <Input
         compact

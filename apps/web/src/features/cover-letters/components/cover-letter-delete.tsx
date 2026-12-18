@@ -6,7 +6,7 @@ import { removeCoverLetter } from '../actions';
 
 export function CoverLetterDelete({ id, vacancyId }: { id: string; vacancyId: string }) {
   return (
-    <div className="text-right">
+    <div className="border-t border-slate-200 pt-3 text-right">
       <ConfirmDelete
         title="Delete this cover letter?"
         description="This draft will be removed."

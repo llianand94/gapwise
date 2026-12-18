@@ -1,4 +1,5 @@
 import type { Analysis } from '@gapwise/shared';
+import { historyClass } from '@/components/ui/page';
 import { AnalysisDelete } from './analysis-delete';
 import { VerdictBadge } from './verdict-badge';
 
@@ -58,11 +59,11 @@ export function AnalysisView({
       )}
 
       {showDetails && (
-        <details className="text-sm">
+        <details className={historyClass}>
           <summary className="cursor-pointer text-slate-500">
             Details per requirement ({analysis.requirements.length})
           </summary>
-          <ul className="mt-1 divide-y divide-slate-100">
+          <ul className="mt-2 divide-y divide-slate-100">
             {analysis.requirements.map((r) => (
               <li key={r.requirement} className="flex gap-2 py-1.5">
                 <span className={r.covered ? 'text-green-600' : 'text-red-600'}>
