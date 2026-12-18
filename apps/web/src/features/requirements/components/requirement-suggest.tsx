@@ -52,10 +52,13 @@ export function RequirementSuggest({ vacancyId, title }: { vacancyId: string; ti
         </div>
       </div>
       {suggestion && (
-        <form action={save} className="space-y-2 rounded border border-slate-200 p-3">
+        <form
+          action={save}
+          className="space-y-3 rounded-lg border border-accent-ring bg-accent-soft p-4 shadow-sm"
+        >
           <input type="hidden" name="vacancyId" value={vacancyId} />
           <input type="hidden" name="names" value={selected.join('\n')} />
-          <p className="text-sm text-slate-500">
+          <p className="text-sm font-medium text-accent-text">
             Suggested by {suggestion.source}. Remove what is wrong, then save.
           </p>
           {selected.length === 0 ? (
@@ -69,7 +72,7 @@ export function RequirementSuggest({ vacancyId, title }: { vacancyId: string; ti
               {selected.map((name) => (
                 <li
                   key={name}
-                  className="flex items-center gap-1 rounded-full border border-slate-300 px-3 py-1 text-sm"
+                  className="flex items-center gap-1 rounded-full border border-slate-300 bg-white px-3 py-1 text-sm"
                 >
                   {name}
                   <button
@@ -84,12 +87,12 @@ export function RequirementSuggest({ vacancyId, title }: { vacancyId: string; ti
               ))}
             </ul>
           )}
-          <div className="flex gap-2">
-            <Button variant="primary" disabled={pending || selected.length === 0}>
-              Save {selected.length}
-            </Button>
-            <Button type="button" onClick={() => setSuggestion(null)}>
+          <div className="flex justify-end gap-2">
+            <Button type="button" className="bg-white" onClick={() => setSuggestion(null)}>
               Cancel
+            </Button>
+            <Button variant="primary" size="sm" disabled={pending || selected.length === 0}>
+              Save {selected.length}
             </Button>
           </div>
         </form>
