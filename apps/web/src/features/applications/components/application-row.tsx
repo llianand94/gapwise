@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input, Select } from '@/components/ui/field';
 import { menuItemClass, RowMenu } from '@/components/ui/menu';
+import { ConfirmDelete } from '@/components/ui/confirm-delete';
 import { useSubmit } from '@/lib/use-submit';
 import { changeApplication, removeApplication } from '../actions';
 import { ApplicationStepper } from './application-stepper';
@@ -24,7 +25,6 @@ export function ApplicationRow({
   const [editing, setEditing] = useState(false);
 
   const { submit: save, error } = useSubmit(changeApplication, () => setEditing(false));
-  const remove = useSubmit(removeApplication, undefined, 'Could not delete, try again.');
 
   if (editing) {
     return (
@@ -67,14 +67,17 @@ export function ApplicationRow({
             <button type="button" onClick={() => setEditing(true)} className={menuItemClass}>
               Edit
             </button>
-            <form action={remove.submit}>
-              <input type="hidden" name="id" value={application.id} />
-              <input type="hidden" name="vacancyId" value={application.vacancyId} />
-              <button disabled={remove.pending} className={`${menuItemClass} text-red-600`}>
-                Delete
-              </button>
-            </form>
-            {remove.error && <p className="px-3 py-1.5 text-xs text-red-600">{remove.error}</p>}
+            <ConfirmDelete
+              title="Delete this application?"
+              description="Its status and notes will be removed."
+              action={removeApplication}
+              fields={{ id: application.id, vacancyId: application.vacancyId }}
+              trigger={(open) => (
+                <button type="button" onClick={open} className={`${menuItemClass} text-red-600`}>
+                  Delete
+                </button>
+              )}
+            />
           </RowMenu>
         </div>
       </div>

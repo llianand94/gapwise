@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { menuItemClass, RowMenu } from '@/components/ui/menu';
+import { ConfirmDelete } from '@/components/ui/confirm-delete';
 import { useSubmit } from '@/lib/use-submit';
 import { confirmSkill, removeSkill } from '../actions';
 import { SkillForm } from './skill-form';
@@ -12,7 +13,6 @@ import { SkillForm } from './skill-form';
 export function SkillRow({ skill }: { skill: Skill }) {
   const [editing, setEditing] = useState(false);
   const confirm = useSubmit(confirmSkill, undefined, 'Could not confirm, try again.');
-  const remove = useSubmit(removeSkill, undefined, 'Could not delete, try again.');
   const details = [skill.level, skill.years != null && `${skill.years} y`].filter(Boolean);
 
   if (editing) {
@@ -46,13 +46,17 @@ export function SkillRow({ skill }: { skill: Skill }) {
         <button type="button" onClick={() => setEditing(true)} className={menuItemClass}>
           Edit
         </button>
-        <form action={remove.submit}>
-          <input type="hidden" name="id" value={skill.id} />
-          <button disabled={remove.pending} className={`${menuItemClass} text-red-600`}>
-            Delete
-          </button>
-        </form>
-        {remove.error && <p className="px-3 py-1.5 text-xs text-red-600">{remove.error}</p>}
+        <ConfirmDelete
+          title={`Delete ${skill.name}?`}
+          description="Requirements that matched this skill will show as not covered."
+          action={removeSkill}
+          fields={{ id: skill.id }}
+          trigger={(open) => (
+            <button type="button" onClick={open} className={`${menuItemClass} text-red-600`}>
+              Delete
+            </button>
+          )}
+        />
       </RowMenu>
     </li>
   );

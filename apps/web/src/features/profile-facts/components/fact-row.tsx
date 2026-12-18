@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { menuItemClass, RowMenu } from '@/components/ui/menu';
+import { ConfirmDelete } from '@/components/ui/confirm-delete';
 import { useSubmit } from '@/lib/use-submit';
 import { confirmProfileFact, removeProfileFact } from '../actions';
 import { FactForm } from './fact-form';
@@ -12,7 +13,6 @@ import { FactForm } from './fact-form';
 export function FactRow({ fact }: { fact: ProfileFact }) {
   const [editing, setEditing] = useState(false);
   const confirm = useSubmit(confirmProfileFact, undefined, 'Could not confirm, try again.');
-  const remove = useSubmit(removeProfileFact, undefined, 'Could not delete, try again.');
 
   if (editing) {
     return (
@@ -45,13 +45,17 @@ export function FactRow({ fact }: { fact: ProfileFact }) {
         <button type="button" onClick={() => setEditing(true)} className={menuItemClass}>
           Edit
         </button>
-        <form action={remove.submit}>
-          <input type="hidden" name="id" value={fact.id} />
-          <button disabled={remove.pending} className={`${menuItemClass} text-red-600`}>
-            Delete
-          </button>
-        </form>
-        {remove.error && <p className="px-3 py-1.5 text-xs text-red-600">{remove.error}</p>}
+        <ConfirmDelete
+          title={`Delete "${fact.title}"?`}
+          description="Analyses and cover letters will no longer be able to use this fact."
+          action={removeProfileFact}
+          fields={{ id: fact.id }}
+          trigger={(open) => (
+            <button type="button" onClick={open} className={`${menuItemClass} text-red-600`}>
+              Delete
+            </button>
+          )}
+        />
       </RowMenu>
     </li>
   );
