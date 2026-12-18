@@ -11,15 +11,19 @@ const chipClass = {
 
 /**
  * The letter as a code-snippet style panel: a header with Copy, then the text. The Sources
- * switch shows, under each paragraph, the confirmed entries that back it.
+ * switch shows, under each paragraph, the confirmed entries that back it (all claims grouped into it).
  * `meta` (date and provider) is formatted by the server so it does not depend on the browser.
  */
 export function LetterBlock({ letter, meta }: { letter: CoverLetter; meta: string | null }) {
   const [showSources, setShowSources] = useState(false);
 
-  // a claim's text is exactly one paragraph of the letter; intro and closing have no claim
-  const evidenceOf = (paragraph: string) =>
-    letter.claims.find((claim) => claim.text.trim() === paragraph.trim())?.evidence ?? [];
+  // a paragraph holds one or more claims (related claims are grouped); intro and closing have none
+  const evidenceOf = (paragraph: string) => {
+    const found = letter.claims
+      .filter((claim) => paragraph.includes(claim.text.trim()))
+      .flatMap((claim) => claim.evidence);
+    return found.filter((e, i) => found.findIndex((o) => o.type === e.type && o.id === e.id) === i);
+  };
 
   return (
     <div className="overflow-hidden rounded-lg bg-slate-900 text-slate-100">

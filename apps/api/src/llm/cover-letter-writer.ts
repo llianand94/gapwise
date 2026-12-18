@@ -33,6 +33,8 @@ Rules:
 - Use ONLY the confirmed entries listed in the prompt. Never invent employers, job titles, dates, numbers, projects or skills.
 - Say nothing about the requirements listed as NOT covered: do not claim them, hint at them or promise to learn them.
 - Return the letter as items in order: one "intro", then one or more "claim" items, then one "closing".
+- Each "claim" is one or two sentences about one thing. Group claims that belong together (same theme, such as the backend stack, testing, or how the candidate works with a team) by giving them the same "paragraph" number, so the letter reads as 2 to 4 short flowing paragraphs, not a list of single sentences. Within a paragraph write the sentences so they follow one another naturally: do not start each with "I have" or repeat the same opening.
+- "paragraph" numbers start at 1 and only grow; the "intro" and the "closing" each get their own number and are never shared with a claim.
 - Every "claim" item must list in "refs" the ids (such as S1 or F2) of the entries that support it. A claim without refs is not allowed.
 - "intro" and "closing" items state no facts about the candidate and have empty "refs".
 - Never write ids, brackets or the words "refs" or "entry" inside "text".
@@ -49,8 +51,9 @@ const OUTPUT_SCHEMA = {
           kind: { type: 'string', enum: [...KINDS] },
           text: { type: 'string' },
           refs: { type: 'array', items: { type: 'string' } },
+          paragraph: { type: 'integer' },
         },
-        required: ['kind', 'text', 'refs'],
+        required: ['kind', 'text', 'refs', 'paragraph'],
         additionalProperties: false,
       },
     },
@@ -132,7 +135,8 @@ export class LlmCoverLetterWriter implements CoverLetterWriter {
     }
     if (!Array.isArray(raw.items)) throw new LlmError('LLM returned an unexpected shape');
 
-    const paragraphs: string[] = [];
+    // one entry per paragraph; consecutive claims with the same `paragraph` number share one
+    const paragraphs: { text: string; group: number | null }[] = [];
     const claims: CoverLetterClaim[] = [];
 
     for (const item of raw.items as Record<string, unknown>[]) {
@@ -151,18 +155,24 @@ export class LlmCoverLetterWriter implements CoverLetterWriter {
         if (unique.length === 0) continue;
         const claimText = itemText.replace(REF_TOKEN_GLOBAL, '').trim();
         if (!claimText) continue;
-        paragraphs.push(claimText);
+        const group =
+          typeof item.paragraph === 'number' && Number.isInteger(item.paragraph)
+            ? item.paragraph
+            : null;
+        const last = paragraphs[paragraphs.length - 1];
+        if (group !== null && last?.group === group) last.text += ` ${claimText}`;
+        else paragraphs.push({ text: claimText, group });
         claims.push({ text: claimText, evidence: unique });
       } else {
         // intro and closing carry no facts, so any ref in them is a leak: drop the item
         if (REF_TOKEN.test(itemText)) continue;
-        paragraphs.push(itemText);
+        paragraphs.push({ text: itemText, group: null });
       }
     }
 
     if (claims.length === 0) {
       throw new LlmError('LLM produced no claim backed by a confirmed entry');
     }
-    return { text: paragraphs.join('\n\n'), claims };
+    return { text: paragraphs.map((p) => p.text).join('\n\n'), claims };
   }
 }
