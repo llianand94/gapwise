@@ -21,7 +21,7 @@
     "migration:run": "tsx ./node_modules/typeorm/cli.js migration:run -d src/data-source.ts",
     "migration:run:remote": "DOTENV_CONFIG_PATH=.env.remote tsx ./node_modules/typeorm/cli.js migration:run -d src/data-source.ts",
     "migration:revert": "tsx ./node_modules/typeorm/cli.js migration:revert -d src/data-source.ts",
-    "eval": "tsx evals/run.ts",
+    "eval": "tsx --env-file-if-exists=.env evals/run.ts",
     "seed": "tsx src/seed.ts",
     "seed:remote": "DOTENV_CONFIG_PATH=.env.remote tsx src/seed.ts"
   },

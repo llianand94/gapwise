@@ -25,7 +25,7 @@ pnpm --filter @gapwise/api eval --provider anthropic  # needs ANTHROPIC_API_KEY 
 pnpm --filter @gapwise/api eval --only fit --limit 3
 ```
 
-Keys are read from the environment (not from the database quota). The run refuses to start
+Keys are read from the environment or `apps/api/.env` (not from the database quota). The run refuses to start
 without the key. Results are also written to `results/<timestamp>-<provider>.json` (git-ignored).
 
 LLM modes spend real quota: one call per case (the number is printed before the run), with a 1 s
