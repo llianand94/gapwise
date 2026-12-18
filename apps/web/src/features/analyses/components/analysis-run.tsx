@@ -1,17 +1,13 @@
 'use client';
 
-import { useState, useTransition } from 'react';
 import { Button } from '@/components/ui/button';
-import { runAnalysisAction } from '../actions';
+import { useJob } from '@/lib/use-job';
 
 export function AnalysisRun({ vacancyId, label }: { vacancyId: string; label: string }) {
-  const [error, setError] = useState<string | null>(null);
-  const [pending, startTransition] = useTransition();
-
-  function run() {
-    setError(null);
-    startTransition(async () => setError(await runAnalysisAction(vacancyId)));
-  }
+  const { run, pending, error } = useJob(vacancyId, 'analyze-fit', {
+    badRequest: 'Add requirements to the vacancy first.',
+    failed: 'Could not run the analysis, try again.',
+  });
 
   return (
     <div className="flex items-center gap-3">

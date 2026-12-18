@@ -43,6 +43,24 @@ export class CoverLettersService {
     this.writer = client ? new LlmCoverLetterWriter(client) : null;
   }
 
+  /** The cheap checks `create` starts with, so a job can fail fast before it is queued. */
+  async assertCanCreate(vacancyId: string) {
+    if (!(await this.vacancies.existsBy({ id: vacancyId }))) {
+      throw new NotFoundException(`Vacancy ${vacancyId} not found`);
+    }
+    const [latest] = await this.analyses.findByVacancy(vacancyId);
+    if (!latest) {
+      throw new BadRequestException('Run the fit analysis before drafting a cover letter');
+    }
+    const [skills, facts] = await Promise.all([
+      this.skills.countBy({ confirmed: true }),
+      this.facts.countBy({ confirmed: true }),
+    ]);
+    if (skills === 0 && facts === 0) {
+      throw new BadRequestException('Confirm some skills or facts in your profile first');
+    }
+  }
+
   async create(vacancyId: string) {
     const vacancy = await this.vacancies.findOneBy({ id: vacancyId });
     if (!vacancy) throw new NotFoundException(`Vacancy ${vacancyId} not found`);

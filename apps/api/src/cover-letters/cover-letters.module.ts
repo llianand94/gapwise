@@ -12,5 +12,6 @@ import { CoverLettersService } from './cover-letters.service.js';
   imports: [AnalysesModule, TypeOrmModule.forFeature([CoverLetter, Vacancy, Skill, ProfileFact])],
   controllers: [CoverLettersController],
   providers: [CoverLettersService],
+  exports: [CoverLettersService],
 })
 export class CoverLettersModule {}

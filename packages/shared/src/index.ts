@@ -129,3 +129,26 @@ export interface CoverLetter {
   gaps: string[];
   createdAt: string;
 }
+
+export const JOB_KINDS = ['extract-requirements', 'analyze-fit', 'draft-cover-letter'] as const;
+export type JobKind = (typeof JOB_KINDS)[number];
+
+export const JOB_STATUSES = ['queued', 'running', 'done', 'failed'] as const;
+export type JobStatus = (typeof JOB_STATUSES)[number];
+
+/** Why a job failed, so the client can show a friendly message. */
+export type JobErrorCode = 'quota' | 'no-provider' | 'bad-request' | 'not-found' | 'failed';
+
+/** A background AI task. `result` is the created record (or the suggestion for extraction). */
+export interface Job {
+  id: string;
+  kind: JobKind;
+  vacancyId: string;
+  status: JobStatus;
+  result: unknown;
+  error: string | null;
+  errorCode: JobErrorCode | null;
+  createdAt: string;
+  startedAt: string | null;
+  finishedAt: string | null;
+}

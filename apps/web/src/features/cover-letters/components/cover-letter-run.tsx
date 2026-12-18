@@ -1,17 +1,13 @@
 'use client';
 
-import { useState, useTransition } from 'react';
 import { Button } from '@/components/ui/button';
-import { runCoverLetterAction } from '../actions';
+import { useJob } from '@/lib/use-job';
 
 export function CoverLetterRun({ vacancyId, label }: { vacancyId: string; label: string }) {
-  const [error, setError] = useState<string | null>(null);
-  const [pending, startTransition] = useTransition();
-
-  function run() {
-    setError(null);
-    startTransition(async () => setError(await runCoverLetterAction(vacancyId)));
-  }
+  const { run, pending, error } = useJob(vacancyId, 'draft-cover-letter', {
+    badRequest: 'Run the fit analysis first.',
+    failed: 'Could not draft the letter, try again.',
+  });
 
   return (
     <div className="flex items-center gap-3">

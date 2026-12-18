@@ -5,6 +5,7 @@ import { AppService } from './app.service.js';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { JobsModule } from './jobs/jobs.module.js';
 import { LlmModule } from './llm/llm.module.js';
 import { ExtractionModule } from './extraction/extraction.module.js';
 import { AnalysesModule } from './analyses/analyses.module.js';
@@ -36,6 +37,7 @@ import { VacanciesModule } from './vacancies/vacancies.module.js';
     CoverLettersModule,
     RequirementsModule,
     ExtractionModule,
+    JobsModule,
   ],
   controllers: [AppController],
   providers: [AppService, { provide: APP_GUARD, useClass: ApiKeyGuard }],
