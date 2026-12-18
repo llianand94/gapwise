@@ -70,6 +70,14 @@ The demo runs on free tiers, so a few things behave differently from a paid setu
   shared secret (`x-api-key`) that never reaches the client.
 - **Cost control for a public demo.** Every provider call is counted in the database against a daily
   and a per-minute limit. The demo runs on synthetic data.
+- **Long AI calls run as background jobs.** A button queues a job in a Postgres table and the page
+  polls it, so a slow or cold-starting API never leaves the browser hanging. No Redis: the runner
+  lives in the API process and claims jobs with `FOR UPDATE SKIP LOCKED`.
+- **Transient model errors are retried.** A 503 or 429 from the provider is retried twice with a
+  short pause before the app falls back to the rules.
+- **Quality is measured, not guessed.** An evaluation harness (`apps/api/evals`) scores requirement
+  extraction and fit analysis on hand-labelled cases and checks that no answer cites an unconfirmed
+  entry. See [its README](apps/api/evals/README.md).
 - **Cached reads, targeted invalidation.** API reads go through Next's data cache under the tags
   `vacancies`, `profile` and `vacancy:<id>`. Server actions expire only the tags of what they changed.
 
@@ -104,18 +112,18 @@ To use a model, set `LLM_PROVIDER` to `gemini` or `anthropic` and add the matchi
 
 ## Useful commands
 
-| Command                                                | What it does                                        |
-| ------------------------------------------------------ | --------------------------------------------------- |
-| `pnpm format` / `pnpm format:check`                    | Prettier                                            |
-| `pnpm turbo build` / `pnpm turbo lint`                 | Build and lint every package (what CI runs)         |
-| `pnpm --filter @gapwise/api migration:generate <path>` | Generate a migration from entity changes            |
-| `pnpm --filter @gapwise/api seed --reset`              | Recreate the demo rows (also deletes matching rows) |
-| `pnpm --filter @gapwise/api migration:run:remote`      | Run migrations on the database in `.env.remote`     |
+| Command                                                | What it does                                             |
+| ------------------------------------------------------ | -------------------------------------------------------- |
+| `pnpm format` / `pnpm format:check`                    | Prettier                                                 |
+| `pnpm turbo build` / `pnpm turbo lint`                 | Build and lint every package (what CI runs)              |
+| `pnpm --filter @gapwise/api eval [--provider gemini]`  | Score extraction and fit analysis (LLM modes cost quota) |
+| `pnpm --filter @gapwise/api migration:generate <path>` | Generate a migration from entity changes                 |
+| `pnpm --filter @gapwise/api seed --reset`              | Recreate the demo rows (also deletes matching rows)      |
+| `pnpm --filter @gapwise/api migration:run:remote`      | Run migrations on the database in `.env.remote`          |
 
 ## Status and roadmap
 
 Done: profile, vacancies, requirements, fit analysis, cover letters, applications, demo data, call
-limits, deployment.
+limits, deployment, background jobs for AI calls, evaluation harness.
 
-Not yet: automated tests, a background worker for long LLM jobs, an MCP server, evaluation of the
-analysis quality, user accounts.
+Not yet: automated tests, user accounts.
