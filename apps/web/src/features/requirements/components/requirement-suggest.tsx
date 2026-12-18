@@ -3,24 +3,29 @@
 import type { RequirementSuggestion } from '@gapwise/shared';
 import { useState, useTransition } from 'react';
 import { Button } from '@/components/ui/button';
-import { addRequirementsAction, suggestRequirementsAction } from '../actions';
+import { useJob } from '@/lib/use-job';
+import { addRequirementsAction } from '../actions';
 
 /** The card heading with the AI button on its right, and the suggestion to review below it. */
 export function RequirementSuggest({ vacancyId, title }: { vacancyId: string; title: string }) {
   const [suggestion, setSuggestion] = useState<RequirementSuggestion | null>(null);
   const [selected, setSelected] = useState<string[]>([]);
-  const [error, setError] = useState<string | null>(null);
-  const [pending, startTransition] = useTransition();
-
-  function suggest() {
-    setError(null);
-    startTransition(async () => {
-      const result = await suggestRequirementsAction(vacancyId);
-      if (!result.suggestion) return setError(result.error);
-      setSuggestion(result.suggestion);
-      setSelected(result.suggestion.names);
-    });
-  }
+  const [saving, startTransition] = useTransition();
+  const {
+    run: suggest,
+    pending: suggesting,
+    error,
+  } = useJob(vacancyId, 'extract-requirements', {
+    badRequest: 'Could not get suggestions, add requirements manually.',
+    failed: 'Could not get suggestions, add requirements manually.',
+    refresh: false,
+    onDone: (result) => {
+      const found = result as RequirementSuggestion;
+      setSuggestion(found);
+      setSelected(found.names);
+    },
+  });
+  const pending = saving || suggesting;
 
   function save(formData: FormData) {
     startTransition(async () => {
@@ -42,7 +47,7 @@ export function RequirementSuggest({ vacancyId, title }: { vacancyId: string; ti
             disabled={pending}
             title="Reads the vacancy description, nothing to type"
           >
-            {pending && !suggestion ? 'Suggesting…' : 'Suggest from description'}
+            {suggesting ? 'Suggesting…' : 'Suggest from description'}
           </Button>
         </div>
       </div>

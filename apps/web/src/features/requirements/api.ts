@@ -1,4 +1,4 @@
-import type { RequirementSuggestion, VacancyRequirement } from '@gapwise/shared';
+import type { VacancyRequirement } from '@gapwise/shared';
 import { cache } from 'react';
 import { apiFetch, cacheTag } from '@/lib/http';
 
@@ -18,10 +18,4 @@ export function addRequirements(vacancyId: string, names: string[]) {
 
 export function deleteRequirement(id: string) {
   return apiFetch<void>(`/requirements/${id}`, { method: 'DELETE' });
-}
-
-export function suggestRequirements(vacancyId: string) {
-  return apiFetch<RequirementSuggestion>(`/vacancies/${vacancyId}/requirements/extract`, {
-    method: 'POST',
-  });
 }

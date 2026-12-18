@@ -38,6 +38,16 @@ export class AnalysesService {
     this.analyzer = client ? new LlmFitAnalyzer(client) : this.rules;
   }
 
+  /** The cheap checks `create` starts with, so a job can fail fast before it is queued. */
+  async assertCanCreate(vacancyId: string) {
+    if (!(await this.vacancies.existsBy({ id: vacancyId }))) {
+      throw new NotFoundException(`Vacancy ${vacancyId} not found`);
+    }
+    if (!(await this.requirements.existsBy({ vacancyId }))) {
+      throw new BadRequestException('Add requirements to the vacancy before analysing it');
+    }
+  }
+
   async create(vacancyId: string) {
     const vacancy = await this.vacancies.findOneBy({ id: vacancyId });
     if (!vacancy) throw new NotFoundException(`Vacancy ${vacancyId} not found`);

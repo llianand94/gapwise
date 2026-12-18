@@ -8,5 +8,6 @@ import { ExtractionService } from './extraction.service.js';
   imports: [TypeOrmModule.forFeature([Vacancy])],
   controllers: [ExtractionController],
   providers: [ExtractionService],
+  exports: [ExtractionService],
 })
 export class ExtractionModule {}
