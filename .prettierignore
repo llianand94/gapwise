@@ -5,3 +5,5 @@ node_modules
 pnpm-lock.yaml
 **/migrations
 next-env.d.ts
+.claude/worktrees/
+apps/api/evals/results/
