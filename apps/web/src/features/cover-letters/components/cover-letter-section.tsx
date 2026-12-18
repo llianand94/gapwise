@@ -1,9 +1,8 @@
 import type { CoverLetter } from '@gapwise/shared';
-import { Button } from '@/components/ui/button';
 import { Card, CurrentLabel, historyClass } from '@/components/ui/page';
-import { removeCoverLetter } from '../actions';
 import { formatDate, providerLabel } from '@/features/analyses/components/analysis-view';
 import { LetterBlock } from './letter-block';
+import { CoverLetterDelete } from './cover-letter-delete';
 import { CoverLetterRun } from './cover-letter-run';
 
 /** The latest letter in full, older drafts folded into a history. `letters` is newest first. */
@@ -68,11 +67,7 @@ export function CoverLetterSection({
             {latest.gaps.length > 0 ? latest.gaps.join(', ') : 'none'}
           </p>
 
-          <form action={removeCoverLetter} className="text-right">
-            <input type="hidden" name="id" value={latest.id} />
-            <input type="hidden" name="vacancyId" value={latest.vacancyId} />
-            <Button variant="danger">Delete</Button>
-          </form>
+          <CoverLetterDelete id={latest.id} vacancyId={latest.vacancyId} />
         </div>
       )}
 

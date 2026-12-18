@@ -24,6 +24,7 @@ export function ApplicationRow({
   const [editing, setEditing] = useState(false);
 
   const { submit: save, error } = useSubmit(changeApplication, () => setEditing(false));
+  const remove = useSubmit(removeApplication, undefined, 'Could not delete, try again.');
 
   if (editing) {
     return (
@@ -66,11 +67,14 @@ export function ApplicationRow({
             <button type="button" onClick={() => setEditing(true)} className={menuItemClass}>
               Edit
             </button>
-            <form action={removeApplication}>
+            <form action={remove.submit}>
               <input type="hidden" name="id" value={application.id} />
               <input type="hidden" name="vacancyId" value={application.vacancyId} />
-              <button className={`${menuItemClass} text-red-600`}>Delete</button>
+              <button disabled={remove.pending} className={`${menuItemClass} text-red-600`}>
+                Delete
+              </button>
             </form>
+            {remove.error && <p className="px-3 py-1.5 text-xs text-red-600">{remove.error}</p>}
           </RowMenu>
         </div>
       </div>

@@ -1,6 +1,5 @@
 import type { Analysis } from '@gapwise/shared';
-import { Button } from '@/components/ui/button';
-import { removeAnalysis } from '../actions';
+import { AnalysisDelete } from './analysis-delete';
 import { VerdictBadge } from './verdict-badge';
 
 export function formatDate(iso: string) {
@@ -93,11 +92,7 @@ export function AnalysisView({
         </div>
       )}
 
-      <form action={removeAnalysis} className="text-right">
-        <input type="hidden" name="id" value={analysis.id} />
-        <input type="hidden" name="vacancyId" value={analysis.vacancyId} />
-        <Button variant="danger">Delete</Button>
-      </form>
+      <AnalysisDelete id={analysis.id} vacancyId={analysis.vacancyId} />
     </div>
   );
 }
