@@ -9,10 +9,11 @@ import {
   LlmRequirementExtractor,
   type RequirementExtractor,
 } from '../src/llm/requirement-extractor.js';
+import { RetryLlmClient } from '../src/llm/retry-llm-client.js';
 import { slugify } from '../src/skills/slugify.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const PAUSE_MS = 1000;
+const DEFAULT_PAUSE_MS = 4500; // Gemini free tier allows 15 requests/minute
 
 interface ExtractionCase {
   id: string;
@@ -70,12 +71,16 @@ async function createClient(provider: 'gemini' | 'anthropic'): Promise<LlmClient
     const key = process.env.GEMINI_API_KEY;
     if (!key) fail('GEMINI_API_KEY is not set in the environment; refusing to run.');
     const { GeminiClient } = await import('../src/llm/gemini.client.js');
-    return new GeminiClient(key, process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite');
+    return new RetryLlmClient(
+      new GeminiClient(key, process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite'),
+    );
   }
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) fail('ANTHROPIC_API_KEY is not set in the environment; refusing to run.');
   const { AnthropicClient } = await import('../src/llm/anthropic.client.js');
-  return new AnthropicClient(key, process.env.ANTHROPIC_MODEL || 'claude-opus-5-5');
+  return new RetryLlmClient(
+    new AnthropicClient(key, process.env.ANTHROPIC_MODEL || 'claude-opus-5-5'),
+  );
 }
 
 // ---------- extraction ----------
@@ -117,11 +122,11 @@ function scoreExtraction(c: ExtractionCase, predicted: string[]): ExtractionResu
 async function runExtraction(
   cases: ExtractionCase[],
   extractor: RequirementExtractor,
-  llm: boolean,
+  pauseMs: number,
 ) {
   const results: ExtractionResult[] = [];
   for (const [i, c] of cases.entries()) {
-    if (llm && i > 0) await sleep(PAUSE_MS);
+    if (pauseMs && i > 0) await sleep(pauseMs);
     try {
       results.push(scoreExtraction(c, await extractor.extract(c)));
     } catch (error) {
@@ -213,10 +218,10 @@ async function scoreFit(c: FitCase, analyzer: FitAnalyzer): Promise<FitCaseResul
   };
 }
 
-async function runFit(cases: FitCase[], analyzer: FitAnalyzer, llm: boolean) {
+async function runFit(cases: FitCase[], analyzer: FitAnalyzer, pauseMs: number) {
   const results: FitCaseResult[] = [];
   for (const [i, c] of cases.entries()) {
-    if (llm && i > 0) await sleep(PAUSE_MS);
+    if (pauseMs && i > 0) await sleep(pauseMs);
     try {
       results.push(await scoreFit(c, analyzer));
     } catch (error) {
@@ -259,6 +264,8 @@ async function main() {
       provider: { type: 'string', default: 'dictionary' },
       only: { type: 'string' },
       limit: { type: 'string' },
+      cases: { type: 'string' },
+      pause: { type: 'string' },
     },
   });
   const provider = values.provider as Provider;
@@ -273,10 +280,28 @@ async function main() {
     fail('--limit must be a positive integer.');
   }
 
+  const pause = values.pause ? Number(values.pause) : DEFAULT_PAUSE_MS;
+  if (!Number.isFinite(pause) || pause < 0) fail('--pause must be a non-negative number of ms.');
+  const wanted = values.cases
+    ? new Set(
+        values.cases
+          .split(',')
+          .map((id) => id.trim())
+          .filter(Boolean),
+      )
+    : undefined;
+
   const runExtract = values.only !== 'fit';
   const runFitCases = values.only !== 'extraction';
-  const extractionCases = readCases<ExtractionCase>('extraction.json').slice(0, limit);
-  const fitCases = readCases<FitCase>('fit.json').slice(0, limit);
+  const pick = <T extends { id: string }>(all: T[]) =>
+    (wanted ? all.filter((c) => wanted.has(c.id)) : all).slice(0, limit);
+  const extractionCases = pick(readCases<ExtractionCase>('extraction.json'));
+  const fitCases = pick(readCases<FitCase>('fit.json'));
+  if (wanted) {
+    const known = new Set([...extractionCases, ...fitCases].map((c) => c.id));
+    const unknown = [...wanted].filter((id) => !known.has(id));
+    if (unknown.length) fail(`Unknown or excluded case ids in --cases: ${unknown.join(', ')}`);
+  }
 
   let extractor: RequirementExtractor = new DictionaryExtractor();
   let analyzer: FitAnalyzer = new RulesFitAnalyzer();
@@ -286,7 +311,7 @@ async function main() {
     const client = await createClient(provider);
     console.warn(
       `WARNING: this run makes ${calls} real ${provider} API calls and spends quota/money ` +
-        `(1 s pause between calls).`,
+        `(${pause} ms pause between calls).`,
     );
     extractor = new LlmRequirementExtractor(client);
     analyzer = new LlmFitAnalyzer(client);
@@ -294,10 +319,14 @@ async function main() {
 
   const report: Record<string, unknown> = { provider, startedAt: new Date().toISOString() };
   let violations = 0;
+  let calls = 0;
+  const failedIds: string[] = [];
 
   if (runExtract) {
-    const extraction = await runExtraction(extractionCases, extractor, llm);
+    const extraction = await runExtraction(extractionCases, extractor, llm ? pause : 0);
     report.extraction = extraction;
+    calls += extraction.cases.length;
+    failedIds.push(...extraction.cases.filter((r) => r.error).map((r) => r.id));
     console.log(`\nExtraction (${provider})`);
     printTable(
       ['case', 'precision', 'recall', 'f1', 'missed / false positives'],
@@ -320,8 +349,11 @@ async function main() {
   }
 
   if (runFitCases) {
-    const fit = await runFit(fitCases, analyzer, llm);
+    if (llm && calls > 0 && fitCases.length) await sleep(pause);
+    const fit = await runFit(fitCases, analyzer, llm ? pause : 0);
     report.fit = fit;
+    calls += fit.cases.length;
+    failedIds.push(...fit.cases.filter((r) => r.error).map((r) => r.id));
     violations = fit.summary.groundingViolations;
     console.log(`\nFit (${provider})`);
     printTable(
@@ -345,6 +377,14 @@ async function main() {
         for (const v of r.violations) console.log(`  ${c.id} "${r.requirement}": ${v}`);
       }
     }
+  }
+
+  console.log(`\nerrors: ${failedIds.length} of ${calls} calls`);
+  if (failedIds.length) {
+    console.log(
+      `rerun failed with: pnpm --filter @gapwise/api eval --provider ${provider} ` +
+        `--cases ${failedIds.join(',')}`,
+    );
   }
 
   const dir = join(here, 'results');
