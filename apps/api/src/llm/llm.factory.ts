@@ -5,16 +5,17 @@ import { GeminiClient } from './gemini.client.js';
 import { LlmClient } from './llm-client.js';
 import type { LlmQuota } from './llm-quota.service.js';
 import { QuotaLlmClient } from './quota-llm-client.js';
+import { RetryLlmClient } from './retry-llm-client.js';
 
 const logger = new Logger('Llm');
 
 /**
  * The client picked by LLM_PROVIDER, or null when it is `dictionary`, unknown or has no key.
- * Every call it makes counts against the quota.
+ * Every logical call counts once against the quota; transient failures are retried inside it.
  */
 export function createLlmClient(config: ConfigService, quota: LlmQuota): LlmClient | null {
   const client = createProviderClient(config);
-  return client && new QuotaLlmClient(client, quota);
+  return client && new QuotaLlmClient(new RetryLlmClient(client), quota);
 }
 
 function createProviderClient(config: ConfigService): LlmClient | null {

@@ -1,5 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
-import { JsonRequest, LlmClient, LlmError } from './llm-client.js';
+import { JsonRequest, LlmClient, LlmError, requestFailure } from './llm-client.js';
 
 export class AnthropicClient implements LlmClient {
   readonly source = 'anthropic';
@@ -27,6 +27,7 @@ export class AnthropicClient implements LlmClient {
     } catch (error) {
       throw new LlmError(
         `Anthropic request failed: ${error instanceof Error ? error.message : String(error)}`,
+        requestFailure(error, (error as Anthropic.APIError).headers?.get?.('retry-after')),
       );
     }
     if (response.stop_reason === 'refusal' || response.stop_reason === 'max_tokens') {

@@ -23,13 +23,20 @@ pnpm --filter @gapwise/api eval                          # dictionary + rules, n
 pnpm --filter @gapwise/api eval --provider gemini     # needs GEMINI_API_KEY (GEMINI_MODEL optional)
 pnpm --filter @gapwise/api eval --provider anthropic  # needs ANTHROPIC_API_KEY (ANTHROPIC_MODEL optional)
 pnpm --filter @gapwise/api eval --only fit --limit 3
+pnpm --filter @gapwise/api eval --provider gemini --cases ex-04,fit-01   # only these case ids
+pnpm --filter @gapwise/api eval --provider gemini --pause 6000           # ms between LLM calls
 ```
+
+`--cases` takes a comma-separated list of case ids and combines with `--only` and `--limit`.
+LLM clients are wrapped in the same `RetryLlmClient` as the app (503/429/5xx/network errors are
+retried twice), so the numbers reflect what users see. The run ends with `errors: N of M calls`;
+when N > 0 it also prints a ready-to-paste `--cases` command to rerun only the failed cases.
 
 Keys are read from the environment or `apps/api/.env` (not from the database quota). The run refuses to start
 without the key. Results are also written to `results/<timestamp>-<provider>.json` (git-ignored).
 
-LLM modes spend real quota: one call per case (the number is printed before the run), with a 1 s
-pause between calls.
+LLM modes spend real quota: one call per case (the number is printed before the run), with a
+4500 ms pause between calls by default (Gemini free tier: 15 requests/minute; see `--pause`).
 
 ## Add a case
 
