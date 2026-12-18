@@ -1,7 +1,11 @@
+'use client';
+
 import type { VacancyRequirement } from '@gapwise/shared';
+import { useSubmit } from '@/lib/use-submit';
 import { removeRequirement } from '../actions';
 
 function Chip({ requirement }: { requirement: VacancyRequirement }) {
+  const remove = useSubmit(removeRequirement, undefined, 'Could not delete, try again.');
   const style = requirement.matched
     ? 'border-green-200 bg-green-50 text-green-800'
     : 'border-red-200 bg-red-50 text-red-800';
@@ -11,20 +15,21 @@ function Chip({ requirement }: { requirement: VacancyRequirement }) {
       <span>
         {requirement.matched ? '✓' : '✗'} {requirement.name}
       </span>
-      <form action={removeRequirement}>
+      <form action={remove.submit}>
         <input type="hidden" name="id" value={requirement.id} />
         <input type="hidden" name="vacancyId" value={requirement.vacancyId} />
         <button
+          disabled={remove.pending}
           aria-label={`Remove ${requirement.name}`}
           className="rounded-full px-1.5 hover:bg-black/10"
         >
           ×
         </button>
       </form>
+      {remove.error && <span className="pr-2 text-xs text-red-700">{remove.error}</span>}
     </li>
   );
 }
-
 export function RequirementList({ requirements }: { requirements: VacancyRequirement[] }) {
   if (requirements.length === 0) {
     return (

@@ -5,11 +5,14 @@ import { useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { menuItemClass, RowMenu } from '@/components/ui/menu';
+import { useSubmit } from '@/lib/use-submit';
 import { confirmSkill, removeSkill } from '../actions';
 import { SkillForm } from './skill-form';
 
 export function SkillRow({ skill }: { skill: Skill }) {
   const [editing, setEditing] = useState(false);
+  const confirm = useSubmit(confirmSkill, undefined, 'Could not confirm, try again.');
+  const remove = useSubmit(removeSkill, undefined, 'Could not delete, try again.');
   const details = [skill.level, skill.years != null && `${skill.years} y`].filter(Boolean);
 
   if (editing) {
@@ -31,19 +34,25 @@ export function SkillRow({ skill }: { skill: Skill }) {
       {skill.confirmed ? (
         <Badge tone="green">confirmed</Badge>
       ) : (
-        <form action={confirmSkill}>
-          <input type="hidden" name="id" value={skill.id} />
-          <Button>Confirm</Button>
-        </form>
+        <>
+          <form action={confirm.submit}>
+            <input type="hidden" name="id" value={skill.id} />
+            <Button disabled={confirm.pending}>Confirm</Button>
+          </form>
+          {confirm.error && <span className="text-sm text-red-600">{confirm.error}</span>}
+        </>
       )}
       <RowMenu label={`Actions for ${skill.name}`}>
         <button type="button" onClick={() => setEditing(true)} className={menuItemClass}>
           Edit
         </button>
-        <form action={removeSkill}>
+        <form action={remove.submit}>
           <input type="hidden" name="id" value={skill.id} />
-          <button className={`${menuItemClass} text-red-600`}>Delete</button>
+          <button disabled={remove.pending} className={`${menuItemClass} text-red-600`}>
+            Delete
+          </button>
         </form>
+        {remove.error && <p className="px-3 py-1.5 text-xs text-red-600">{remove.error}</p>}
       </RowMenu>
     </li>
   );
